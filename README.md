@@ -37,8 +37,6 @@ The UI and the features are unchanged.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select `release/build`.
 
-`release/sync-tab-groups.zip` is the package to upload to the Chrome Web Store.
-
 To move your groups from the old extension, import a JSON export or a backup file of the old
 version in **Preferences > Groups > Import**.
 
