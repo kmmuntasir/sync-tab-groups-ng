@@ -417,5 +417,25 @@
   "open_group": {
     "message": "Нажмите, чтобы перейти к этой группе в текущем окне.",
     "description": "Hover help for open group click"
+  },
+
+  "options_theme": {
+    "message": "Тема (страницы и значок на панели инструментов)",
+    "description": ""
+  },
+
+  "theme_system": {
+    "message": "Системная (как в браузере)",
+    "description": ""
+  },
+
+  "theme_light": {
+    "message": "Светлая",
+    "description": ""
+  },
+
+  "theme_dark": {
+    "message": "Тёмная",
+    "description": ""
   }
 }

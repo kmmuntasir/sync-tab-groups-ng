@@ -982,5 +982,25 @@
   "setting_enable_error_log": {
     "message": "Habilitar la extensión para registrar los errores",
     "description": ""
+  },
+
+  "options_theme": {
+    "message": "Tema (páginas e icono de la barra de herramientas)",
+    "description": ""
+  },
+
+  "theme_system": {
+    "message": "Sistema (seguir el navegador)",
+    "description": ""
+  },
+
+  "theme_light": {
+    "message": "Claro",
+    "description": ""
+  },
+
+  "theme_dark": {
+    "message": "Oscuro",
+    "description": ""
   }
 }

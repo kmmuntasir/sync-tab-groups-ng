@@ -982,5 +982,25 @@
   "setting_enable_error_log": {
     "message": "Activer la journalisation des erreurs.",
     "description": ""
+  },
+
+  "options_theme": {
+    "message": "Thème (pages et icône de la barre d'outils)",
+    "description": ""
+  },
+
+  "theme_system": {
+    "message": "Système (suivre le navigateur)",
+    "description": ""
+  },
+
+  "theme_light": {
+    "message": "Clair",
+    "description": ""
+  },
+
+  "theme_dark": {
+    "message": "Sombre",
+    "description": ""
   }
 }

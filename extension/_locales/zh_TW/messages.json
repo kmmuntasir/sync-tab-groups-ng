@@ -522,6 +522,25 @@
   "remove_all_groups": {
     "message": "刪除所有群組",
     "description": ""
-  }
+  },
 
+  "options_theme": {
+    "message": "主題（頁面與工具列圖示）",
+    "description": ""
+  },
+
+  "theme_system": {
+    "message": "系統（跟隨瀏覽器）",
+    "description": ""
+  },
+
+  "theme_light": {
+    "message": "淺色",
+    "description": ""
+  },
+
+  "theme_dark": {
+    "message": "深色",
+    "description": ""
+  }
 }

@@ -29,6 +29,7 @@ The UI and the features are unchanged.
 
 - Theme: **System** (default), **Light** or **Dark**, in **Preferences > Interface**. It applies to
   every page of the extension and to the toolbar icon. It replaces the old "white icon" option.
+  Translated in all the bundled languages.
 
 ## Install from source
 

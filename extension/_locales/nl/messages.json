@@ -12,5 +12,25 @@
   "close_group": {
     "message": "Groep sluiten",
     "description": "Hover help for close button"
+  },
+
+  "options_theme": {
+    "message": "Thema (pagina's en werkbalkpictogram)",
+    "description": ""
+  },
+
+  "theme_system": {
+    "message": "Systeem (de browser volgen)",
+    "description": ""
+  },
+
+  "theme_light": {
+    "message": "Licht",
+    "description": ""
+  },
+
+  "theme_dark": {
+    "message": "Donker",
+    "description": ""
   }
 }

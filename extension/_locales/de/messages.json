@@ -882,6 +882,25 @@
   "notification_update_message": {
     "message": "Auf diese Beanchrichtigung klicken, um die Änderungen anzuzeigen.",
     "description": "Message in the notification displayed when the extension is updated"
-  }
+  },
 
+  "options_theme": {
+    "message": "Design (Seiten und Symbolleisten-Symbol)",
+    "description": ""
+  },
+
+  "theme_system": {
+    "message": "System (dem Browser folgen)",
+    "description": ""
+  },
+
+  "theme_light": {
+    "message": "Hell",
+    "description": ""
+  },
+
+  "theme_dark": {
+    "message": "Dunkel",
+    "description": ""
+  }
 }
