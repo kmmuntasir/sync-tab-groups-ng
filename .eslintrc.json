@@ -22,7 +22,9 @@
     "process": true,
     "$": true,
     "chrome": true,
-    "globalThis": true
+    "globalThis": true,
+    "CompressionStream": true,
+    "DecompressionStream": true
   },
   "settings": {
     "import/resolver": {

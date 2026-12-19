@@ -1002,5 +1002,157 @@
   "theme_dark": {
     "message": "Oscuro",
     "description": ""
+  },
+  "options_sync": {
+    "message": "Sincronización",
+    "description": ""
+  },
+  "sync_title": {
+    "message": "Sincronizar entre dispositivos",
+    "description": ""
+  },
+  "sync_help_profile": {
+    "message": "Cada dispositivo guarda sus grupos en un perfil, con el nombre del dispositivo por defecto.",
+    "description": ""
+  },
+  "sync_help_link": {
+    "message": "Sincroniza con el perfil de otro dispositivo para compartir sus grupos: ambos dispositivos los mantienen al día.",
+    "description": ""
+  },
+  "sync_help_import": {
+    "message": "Importa una copia para añadir una sola vez los grupos de un perfil, sin sincronizar con él.",
+    "description": ""
+  },
+  "sync_help_conflict": {
+    "message": "La sincronización nunca cambia un grupo abierto en una ventana. Si un grupo cerrado se cambió en dos dispositivos, se conservan ambas versiones.",
+    "description": ""
+  },
+  "sync_help_private": {
+    "message": "Los grupos de las ventanas privadas nunca se sincronizan.",
+    "description": ""
+  },
+  "sync_enable": {
+    "message": "Sincronizar mis grupos",
+    "description": ""
+  },
+  "sync_storage": {
+    "message": "Almacenamiento",
+    "description": ""
+  },
+  "sync_backend_chrome": {
+    "message": "Sincronización del navegador (tu cuenta de Google, hasta 100 KB)",
+    "description": ""
+  },
+  "sync_backend_drive": {
+    "message": "Google Drive (carpeta de aplicación oculta)",
+    "description": ""
+  },
+  "sync_backend_bookmarks": {
+    "message": "Marcadores (sincronizados con tus marcadores)",
+    "description": ""
+  },
+  "sync_backend_folder": {
+    "message": "Una carpeta en este equipo",
+    "description": ""
+  },
+  "sync_chrome_help": {
+    "message": "Usa la sincronización del navegador: actívala en la configuración del navegador. No disponible en navegadores sin sincronización de Google.",
+    "description": ""
+  },
+  "sync_drive_signin": {
+    "message": "Iniciar sesión en Google Drive",
+    "description": ""
+  },
+  "sync_drive_not_configured": {
+    "message": "Google Drive no está configurado en esta versión.",
+    "description": ""
+  },
+  "sync_bookmarks_help": {
+    "message": "Guardado en Otros marcadores/SyncTabGroups/_sync. Funciona con cualquier navegador que sincronice los marcadores.",
+    "description": ""
+  },
+  "sync_folder_help": {
+    "message": "Elige una carpeta sincronizada por Dropbox, OneDrive, Syncthing..., o úsala como copia de seguridad sin conexión.",
+    "description": ""
+  },
+  "sync_folder_current": {
+    "message": "Carpeta: $1",
+    "description": ""
+  },
+  "sync_folder_choose": {
+    "message": "Elegir una carpeta",
+    "description": ""
+  },
+  "sync_folder_allow": {
+    "message": "Permitir el acceso de nuevo",
+    "description": ""
+  },
+  "sync_device": {
+    "message": "Nombre de este dispositivo: ",
+    "description": ""
+  },
+  "sync_profile_current": {
+    "message": "Perfil sincronizado: $1",
+    "description": ""
+  },
+  "sync_last": {
+    "message": "Última sincronización: $1",
+    "description": ""
+  },
+  "sync_never": {
+    "message": "nunca",
+    "description": ""
+  },
+  "sync_running": {
+    "message": "Sincronizando...",
+    "description": ""
+  },
+  "sync_now": {
+    "message": "Sincronizar ahora",
+    "description": ""
+  },
+  "sync_error": {
+    "message": "Error: $1",
+    "description": ""
+  },
+  "sync_profiles": {
+    "message": "Perfiles en este almacenamiento",
+    "description": ""
+  },
+  "sync_profiles_empty": {
+    "message": "Todavía no hay perfiles.",
+    "description": ""
+  },
+  "sync_profiles_refresh": {
+    "message": "Actualizar",
+    "description": ""
+  },
+  "sync_link": {
+    "message": "Sincronizar con él",
+    "description": ""
+  },
+  "sync_link_confirm": {
+    "message": "¿Sincronizar este dispositivo con el perfil «$1»? Sus grupos se añaden aquí, y los grupos de este dispositivo se añaden a él.",
+    "description": ""
+  },
+  "sync_import": {
+    "message": "Importar una copia",
+    "description": ""
+  },
+  "sync_this_device": {
+    "message": "(sincronizado aquí)",
+    "description": ""
+  },
+  "sync_by_device": {
+    "message": "Guardado por última vez por $1, $2",
+    "description": ""
+  },
+  "sync_restore_title": {
+    "message": "¿Restaurar tus grupos?",
+    "description": ""
+  },
+  "sync_restore_message": {
+    "message": "Los grupos de «$1» están en la sincronización de tu navegador. Haz clic para restaurarlos.",
+    "description": ""
   }
 }

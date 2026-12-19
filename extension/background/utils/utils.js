@@ -487,7 +487,7 @@ Utils.ensureOffscreen = async function() {
     await chrome.offscreen.createDocument({
       url: "offscreen/offscreen.html",
       reasons: ["BLOBS", "MATCH_MEDIA"],
-      justification: "Create the files for the groups export and backups, and follow the system dark mode for the toolbar icon",
+      justification: "Create the files for the groups export and backups, follow the system dark mode for the toolbar icon, and read/write the sync folder chosen by the user",
     });
   } catch (e) {
     // Created meanwhile by a concurrent call

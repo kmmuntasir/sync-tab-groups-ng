@@ -13,6 +13,10 @@ OPTION_CONSTANTS.CLOSE_HIDDEN = 2;
 OPTION_CONSTANTS.THEME_SYSTEM = 0;
 OPTION_CONSTANTS.THEME_LIGHT = 1;
 OPTION_CONSTANTS.THEME_DARK = 2;
+OPTION_CONSTANTS.SYNC_CHROME = 0;
+OPTION_CONSTANTS.SYNC_DRIVE = 1;
+OPTION_CONSTANTS.SYNC_BOOKMARKS = 2;
+OPTION_CONSTANTS.SYNC_FOLDER = 3;
 OPTION_CONSTANTS.TIMERS = function() {
   return {
     t_5mins: 5*60*1000,
@@ -67,6 +71,12 @@ OPTION_CONSTANTS.TEMPLATE = function() {
         intervalTime: 1,
         maxSave: 48,
       },
+    },
+    sync: {
+      enable: false,
+      backend: OPTION_CONSTANTS.SYNC_CHROME,
+      device: "", // set at the first start
+      profile: "", // the device name by default
     },
     log: {
       enable: true,

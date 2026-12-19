@@ -902,5 +902,157 @@
   "theme_dark": {
     "message": "Dunkel",
     "description": ""
+  },
+  "options_sync": {
+    "message": "Synchronisierung",
+    "description": ""
+  },
+  "sync_title": {
+    "message": "Zwischen Geräten synchronisieren",
+    "description": ""
+  },
+  "sync_help_profile": {
+    "message": "Jedes Gerät speichert seine Gruppen in einem Profil, standardmäßig nach dem Gerät benannt.",
+    "description": ""
+  },
+  "sync_help_link": {
+    "message": "Mit dem Profil eines anderen Geräts synchronisieren, um dessen Gruppen zu teilen: Beide Geräte halten sie aktuell.",
+    "description": ""
+  },
+  "sync_help_import": {
+    "message": "Eine Kopie importieren, um die Gruppen eines Profils einmalig hinzuzufügen, ohne damit zu synchronisieren.",
+    "description": ""
+  },
+  "sync_help_conflict": {
+    "message": "Die Synchronisierung ändert nie eine in einem Fenster geöffnete Gruppe. Wurde eine geschlossene Gruppe auf zwei Geräten geändert, bleiben beide Versionen erhalten.",
+    "description": ""
+  },
+  "sync_help_private": {
+    "message": "Die Gruppen privater Fenster werden nie synchronisiert.",
+    "description": ""
+  },
+  "sync_enable": {
+    "message": "Meine Gruppen synchronisieren",
+    "description": ""
+  },
+  "sync_storage": {
+    "message": "Speicher",
+    "description": ""
+  },
+  "sync_backend_chrome": {
+    "message": "Browser-Synchronisierung (Ihr Google-Konto, bis 100 KB)",
+    "description": ""
+  },
+  "sync_backend_drive": {
+    "message": "Google Drive (versteckter App-Ordner)",
+    "description": ""
+  },
+  "sync_backend_bookmarks": {
+    "message": "Lesezeichen (mit Ihren Lesezeichen synchronisiert)",
+    "description": ""
+  },
+  "sync_backend_folder": {
+    "message": "Ein Ordner auf diesem Computer",
+    "description": ""
+  },
+  "sync_chrome_help": {
+    "message": "Nutzt die Synchronisierung des Browsers: Aktivieren Sie sie in den Browser-Einstellungen. Nicht verfügbar in Browsern ohne Google-Synchronisierung.",
+    "description": ""
+  },
+  "sync_drive_signin": {
+    "message": "Bei Google Drive anmelden",
+    "description": ""
+  },
+  "sync_drive_not_configured": {
+    "message": "Google Drive ist in dieser Version nicht eingerichtet.",
+    "description": ""
+  },
+  "sync_bookmarks_help": {
+    "message": "Gespeichert unter Weitere Lesezeichen/SyncTabGroups/_sync. Funktioniert mit jedem Browser, der Lesezeichen synchronisiert.",
+    "description": ""
+  },
+  "sync_folder_help": {
+    "message": "Wählen Sie einen Ordner, der von Dropbox, OneDrive, Syncthing... synchronisiert wird, oder nutzen Sie ihn als Offline-Sicherung.",
+    "description": ""
+  },
+  "sync_folder_current": {
+    "message": "Ordner: $1",
+    "description": ""
+  },
+  "sync_folder_choose": {
+    "message": "Ordner auswählen",
+    "description": ""
+  },
+  "sync_folder_allow": {
+    "message": "Zugriff erneut erlauben",
+    "description": ""
+  },
+  "sync_device": {
+    "message": "Name dieses Geräts: ",
+    "description": ""
+  },
+  "sync_profile_current": {
+    "message": "Synchronisiertes Profil: $1",
+    "description": ""
+  },
+  "sync_last": {
+    "message": "Letzte Synchronisierung: $1",
+    "description": ""
+  },
+  "sync_never": {
+    "message": "nie",
+    "description": ""
+  },
+  "sync_running": {
+    "message": "Synchronisiere...",
+    "description": ""
+  },
+  "sync_now": {
+    "message": "Jetzt synchronisieren",
+    "description": ""
+  },
+  "sync_error": {
+    "message": "Fehler: $1",
+    "description": ""
+  },
+  "sync_profiles": {
+    "message": "Profile in diesem Speicher",
+    "description": ""
+  },
+  "sync_profiles_empty": {
+    "message": "Noch kein Profil.",
+    "description": ""
+  },
+  "sync_profiles_refresh": {
+    "message": "Aktualisieren",
+    "description": ""
+  },
+  "sync_link": {
+    "message": "Damit synchronisieren",
+    "description": ""
+  },
+  "sync_link_confirm": {
+    "message": "Dieses Gerät mit dem Profil „$1“ synchronisieren? Seine Gruppen werden hier hinzugefügt, und die Gruppen dieses Geräts werden ihm hinzugefügt.",
+    "description": ""
+  },
+  "sync_import": {
+    "message": "Kopie importieren",
+    "description": ""
+  },
+  "sync_this_device": {
+    "message": "(hier synchronisiert)",
+    "description": ""
+  },
+  "sync_by_device": {
+    "message": "Zuletzt gespeichert von $1, $2",
+    "description": ""
+  },
+  "sync_restore_title": {
+    "message": "Ihre Gruppen wiederherstellen?",
+    "description": ""
+  },
+  "sync_restore_message": {
+    "message": "Die Gruppen von „$1“ sind in Ihrer Browser-Synchronisierung. Klicken Sie, um sie wiederherzustellen.",
+    "description": ""
   }
 }

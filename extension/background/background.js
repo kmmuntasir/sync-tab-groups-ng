@@ -15,6 +15,7 @@ import GroupManager from './core/groupmanager'
 import ContextMenu from './core/contextmenus'
 import BackgroundHelper from './core/backgroundHelper'
 import Ready from './utils/ready'
+import SyncManager from './sync/syncManager'
 
 LogManager.LOCATION = LogManager.BACK
 
@@ -41,6 +42,7 @@ async function init() {
 
   Events.Extension.initSendDataEventListener();
   await ContextMenu.initContextMenus();
+  await SyncManager.init();
 
   Ready.set({replay: restart});
   await chrome.storage.session.set({swStarted: true});
@@ -69,6 +71,7 @@ browser.runtime.onInstalled.addListener((details) => {
   // Only when the extension is installed for the first time
   if (details.reason === "install") {
     Events.Install.onNewInstall();
+    Ready.promise.then(() => SyncManager.offerRestore());
     LogManager.information(LogManager.EXTENSION_INSTALLED);
   // Extension update detection
   } else if (details.reason === "update"
@@ -97,6 +100,7 @@ chrome.permissions.onRemoved.addListener(Ready.wait(OptionManager.onPermissionsR
 browser.runtime.onMessage.addListener(Ready.wait(Messenger.Groups.popupMessenger));
 browser.runtime.onMessage.addListener(Ready.wait(Messenger.Options.optionMessenger));
 browser.runtime.onMessage.addListener(Ready.wait(Messenger.Selector.selectorMessenger));
+browser.runtime.onMessage.addListener(Ready.wait(Messenger.Sync.syncMessenger));
 browser.runtime.onMessage.addListener((message)=>{
   if (Utils.UTILS_SHOW_MESSAGES) {
     console.log(message);

@@ -35,6 +35,7 @@ class OptionsStandalone extends React.Component {
       new tab(browser.i18n.getMessage("options_interface"), "interface"),
       new tab(browser.i18n.getMessage("shortcuts"), "shortcuts"),
       new tab(browser.i18n.getMessage("options_groups"), "groups"),
+      new tab(browser.i18n.getMessage("options_sync"), "sync"),
       new tab(browser.i18n.getMessage("options_about"), "about"),
       new tab(browser.i18n.getMessage("options_guide"), ""),
     ];

@@ -815,7 +815,9 @@ GroupManager.addGroups = function(newGroups, {
     g.id = GroupManager.createUniqueGroupId(groups);
     g.windowId = browser.windows.WINDOW_ID_NONE;
     ids.push(g.id);
-    groups.push(Utils.getCopy(g));
+    const copy = Utils.getCopy(g);
+    delete copy.uid; // a new group: the sync gives it its own id
+    groups.push(copy);
   }
 
   if (showNotification) {

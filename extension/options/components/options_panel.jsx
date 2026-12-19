@@ -5,6 +5,7 @@ import SettingsSection from './section_settings'
 import ShortcutsSection from './section_shortcuts'
 import InterfaceSection from './section_interface'
 import SaveSection from './section_save'
+import SyncSection from './section_sync'
 import AboutSection from './section_about'
 
 class OptionsPanel extends React.Component {
@@ -36,6 +37,9 @@ class OptionsPanel extends React.Component {
           onImportBackUp={this.props.onImportBackUp}
           onExportBackUp={this.props.onExportBackUp}
           onBackUpClick={this.props.onBackUpClick}/>
+        <SyncSection
+          options={this.props.options} onOptionChange={this.props.onOptionChange}
+          selected={this.props.selected}/>
         <AboutSection
           selected={this.props.selected}/>
       </div>

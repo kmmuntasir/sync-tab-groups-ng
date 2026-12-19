@@ -437,5 +437,157 @@
   "theme_dark": {
     "message": "Тёмная",
     "description": ""
+  },
+  "options_sync": {
+    "message": "Синхронизация",
+    "description": ""
+  },
+  "sync_title": {
+    "message": "Синхронизация между устройствами",
+    "description": ""
+  },
+  "sync_help_profile": {
+    "message": "Каждое устройство сохраняет свои группы в профиле, по умолчанию названном по имени устройства.",
+    "description": ""
+  },
+  "sync_help_link": {
+    "message": "Синхронизируйтесь с профилем другого устройства, чтобы делиться его группами: оба устройства поддерживают их в актуальном состоянии.",
+    "description": ""
+  },
+  "sync_help_import": {
+    "message": "Импортируйте копию, чтобы один раз добавить группы профиля без синхронизации с ним.",
+    "description": ""
+  },
+  "sync_help_conflict": {
+    "message": "Синхронизация никогда не меняет группу, открытую в окне. Если закрытая группа изменена на двух устройствах, сохраняются обе версии.",
+    "description": ""
+  },
+  "sync_help_private": {
+    "message": "Группы приватных окон никогда не синхронизируются.",
+    "description": ""
+  },
+  "sync_enable": {
+    "message": "Синхронизировать мои группы",
+    "description": ""
+  },
+  "sync_storage": {
+    "message": "Хранилище",
+    "description": ""
+  },
+  "sync_backend_chrome": {
+    "message": "Синхронизация браузера (ваш аккаунт Google, до 100 КБ)",
+    "description": ""
+  },
+  "sync_backend_drive": {
+    "message": "Google Диск (скрытая папка приложения)",
+    "description": ""
+  },
+  "sync_backend_bookmarks": {
+    "message": "Закладки (синхронизируются с вашими закладками)",
+    "description": ""
+  },
+  "sync_backend_folder": {
+    "message": "Папка на этом компьютере",
+    "description": ""
+  },
+  "sync_chrome_help": {
+    "message": "Использует синхронизацию браузера: включите её в настройках браузера. Недоступно в браузерах без синхронизации Google.",
+    "description": ""
+  },
+  "sync_drive_signin": {
+    "message": "Войти в Google Диск",
+    "description": ""
+  },
+  "sync_drive_not_configured": {
+    "message": "Google Диск не настроен в этой версии.",
+    "description": ""
+  },
+  "sync_bookmarks_help": {
+    "message": "Сохраняется в Другие закладки/SyncTabGroups/_sync. Работает в любом браузере, который синхронизирует закладки.",
+    "description": ""
+  },
+  "sync_folder_help": {
+    "message": "Выберите папку, синхронизируемую Dropbox, OneDrive, Syncthing..., или используйте её как офлайн-резервную копию.",
+    "description": ""
+  },
+  "sync_folder_current": {
+    "message": "Папка: $1",
+    "description": ""
+  },
+  "sync_folder_choose": {
+    "message": "Выбрать папку",
+    "description": ""
+  },
+  "sync_folder_allow": {
+    "message": "Снова разрешить доступ",
+    "description": ""
+  },
+  "sync_device": {
+    "message": "Имя этого устройства: ",
+    "description": ""
+  },
+  "sync_profile_current": {
+    "message": "Синхронизируемый профиль: $1",
+    "description": ""
+  },
+  "sync_last": {
+    "message": "Последняя синхронизация: $1",
+    "description": ""
+  },
+  "sync_never": {
+    "message": "никогда",
+    "description": ""
+  },
+  "sync_running": {
+    "message": "Синхронизация...",
+    "description": ""
+  },
+  "sync_now": {
+    "message": "Синхронизировать",
+    "description": ""
+  },
+  "sync_error": {
+    "message": "Ошибка: $1",
+    "description": ""
+  },
+  "sync_profiles": {
+    "message": "Профили в этом хранилище",
+    "description": ""
+  },
+  "sync_profiles_empty": {
+    "message": "Профилей пока нет.",
+    "description": ""
+  },
+  "sync_profiles_refresh": {
+    "message": "Обновить",
+    "description": ""
+  },
+  "sync_link": {
+    "message": "Синхронизировать",
+    "description": ""
+  },
+  "sync_link_confirm": {
+    "message": "Синхронизировать это устройство с профилем «$1»? Его группы будут добавлены сюда, а группы этого устройства — в него.",
+    "description": ""
+  },
+  "sync_import": {
+    "message": "Импортировать копию",
+    "description": ""
+  },
+  "sync_this_device": {
+    "message": "(синхронизируется здесь)",
+    "description": ""
+  },
+  "sync_by_device": {
+    "message": "Последнее сохранение: $1, $2",
+    "description": ""
+  },
+  "sync_restore_title": {
+    "message": "Восстановить ваши группы?",
+    "description": ""
+  },
+  "sync_restore_message": {
+    "message": "Группы «$1» есть в синхронизации вашего браузера. Нажмите, чтобы восстановить их.",
+    "description": ""
   }
 }

@@ -542,5 +542,157 @@
   "theme_dark": {
     "message": "深色",
     "description": ""
+  },
+  "options_sync": {
+    "message": "同步",
+    "description": ""
+  },
+  "sync_title": {
+    "message": "跨裝置同步",
+    "description": ""
+  },
+  "sync_help_profile": {
+    "message": "每部裝置都會將其群組儲存在一個設定檔中，預設以裝置名稱命名。",
+    "description": ""
+  },
+  "sync_help_link": {
+    "message": "與另一部裝置的設定檔同步以共用其群組：兩部裝置都會保持更新。",
+    "description": ""
+  },
+  "sync_help_import": {
+    "message": "匯入副本可一次性加入某個設定檔的群組，而不與其同步。",
+    "description": ""
+  },
+  "sync_help_conflict": {
+    "message": "同步絕不會變更在視窗中開啟的群組。若已關閉的群組在兩部裝置上都被修改，兩個版本都會保留。",
+    "description": ""
+  },
+  "sync_help_private": {
+    "message": "私密視窗的群組永遠不會同步。",
+    "description": ""
+  },
+  "sync_enable": {
+    "message": "同步我的群組",
+    "description": ""
+  },
+  "sync_storage": {
+    "message": "儲存位置",
+    "description": ""
+  },
+  "sync_backend_chrome": {
+    "message": "瀏覽器同步（您的 Google 帳戶，上限 100 KB）",
+    "description": ""
+  },
+  "sync_backend_drive": {
+    "message": "Google 雲端硬碟（隱藏的應用程式資料夾）",
+    "description": ""
+  },
+  "sync_backend_bookmarks": {
+    "message": "書籤（與您的書籤一起同步）",
+    "description": ""
+  },
+  "sync_backend_folder": {
+    "message": "這部電腦上的資料夾",
+    "description": ""
+  },
+  "sync_chrome_help": {
+    "message": "使用瀏覽器的同步功能：請在瀏覽器設定中開啟同步。不支援沒有 Google 同步的瀏覽器。",
+    "description": ""
+  },
+  "sync_drive_signin": {
+    "message": "登入 Google 雲端硬碟",
+    "description": ""
+  },
+  "sync_drive_not_configured": {
+    "message": "此版本未設定 Google 雲端硬碟。",
+    "description": ""
+  },
+  "sync_bookmarks_help": {
+    "message": "儲存在「其他書籤/SyncTabGroups/_sync」。適用於任何會同步書籤的瀏覽器。",
+    "description": ""
+  },
+  "sync_folder_help": {
+    "message": "選擇由 Dropbox、OneDrive、Syncthing 等同步的資料夾，或將其作為離線備份。",
+    "description": ""
+  },
+  "sync_folder_current": {
+    "message": "資料夾：$1",
+    "description": ""
+  },
+  "sync_folder_choose": {
+    "message": "選擇資料夾",
+    "description": ""
+  },
+  "sync_folder_allow": {
+    "message": "再次允許存取",
+    "description": ""
+  },
+  "sync_device": {
+    "message": "這部裝置的名稱：",
+    "description": ""
+  },
+  "sync_profile_current": {
+    "message": "同步的設定檔：$1",
+    "description": ""
+  },
+  "sync_last": {
+    "message": "上次同步：$1",
+    "description": ""
+  },
+  "sync_never": {
+    "message": "從未",
+    "description": ""
+  },
+  "sync_running": {
+    "message": "同步中...",
+    "description": ""
+  },
+  "sync_now": {
+    "message": "立即同步",
+    "description": ""
+  },
+  "sync_error": {
+    "message": "錯誤：$1",
+    "description": ""
+  },
+  "sync_profiles": {
+    "message": "此儲存位置中的設定檔",
+    "description": ""
+  },
+  "sync_profiles_empty": {
+    "message": "尚無設定檔。",
+    "description": ""
+  },
+  "sync_profiles_refresh": {
+    "message": "重新整理",
+    "description": ""
+  },
+  "sync_link": {
+    "message": "與其同步",
+    "description": ""
+  },
+  "sync_link_confirm": {
+    "message": "要將這部裝置與設定檔「$1」同步嗎？其群組會加入此處，而這部裝置的群組也會加入該設定檔。",
+    "description": ""
+  },
+  "sync_import": {
+    "message": "匯入副本",
+    "description": ""
+  },
+  "sync_this_device": {
+    "message": "（在此同步）",
+    "description": ""
+  },
+  "sync_by_device": {
+    "message": "最後由 $1 儲存，$2",
+    "description": ""
+  },
+  "sync_restore_title": {
+    "message": "要還原您的群組嗎？",
+    "description": ""
+  },
+  "sync_restore_message": {
+    "message": "「$1」的群組在您的瀏覽器同步中。按一下即可還原。",
+    "description": ""
   }
 }

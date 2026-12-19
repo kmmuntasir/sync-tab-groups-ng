@@ -32,5 +32,157 @@
   "theme_dark": {
     "message": "Donker",
     "description": ""
+  },
+  "options_sync": {
+    "message": "Synchronisatie",
+    "description": ""
+  },
+  "sync_title": {
+    "message": "Synchroniseren tussen apparaten",
+    "description": ""
+  },
+  "sync_help_profile": {
+    "message": "Elk apparaat bewaart zijn groepen in een profiel, standaard vernoemd naar het apparaat.",
+    "description": ""
+  },
+  "sync_help_link": {
+    "message": "Synchroniseer met het profiel van een ander apparaat om de groepen te delen: beide apparaten houden ze bij.",
+    "description": ""
+  },
+  "sync_help_import": {
+    "message": "Importeer een kopie om de groepen van een profiel één keer toe te voegen, zonder ermee te synchroniseren.",
+    "description": ""
+  },
+  "sync_help_conflict": {
+    "message": "De synchronisatie wijzigt nooit een groep die in een venster open is. Als een gesloten groep op twee apparaten is gewijzigd, blijven beide versies bewaard.",
+    "description": ""
+  },
+  "sync_help_private": {
+    "message": "De groepen van privévensters worden nooit gesynchroniseerd.",
+    "description": ""
+  },
+  "sync_enable": {
+    "message": "Mijn groepen synchroniseren",
+    "description": ""
+  },
+  "sync_storage": {
+    "message": "Opslag",
+    "description": ""
+  },
+  "sync_backend_chrome": {
+    "message": "Browsersynchronisatie (je Google-account, tot 100 KB)",
+    "description": ""
+  },
+  "sync_backend_drive": {
+    "message": "Google Drive (verborgen app-map)",
+    "description": ""
+  },
+  "sync_backend_bookmarks": {
+    "message": "Bladwijzers (gesynchroniseerd met je bladwijzers)",
+    "description": ""
+  },
+  "sync_backend_folder": {
+    "message": "Een map op deze computer",
+    "description": ""
+  },
+  "sync_chrome_help": {
+    "message": "Gebruikt de synchronisatie van de browser: zet synchronisatie aan in de browserinstellingen. Niet beschikbaar in browsers zonder Google-synchronisatie.",
+    "description": ""
+  },
+  "sync_drive_signin": {
+    "message": "Inloggen bij Google Drive",
+    "description": ""
+  },
+  "sync_drive_not_configured": {
+    "message": "Google Drive is niet ingesteld in deze versie.",
+    "description": ""
+  },
+  "sync_bookmarks_help": {
+    "message": "Opgeslagen in Andere bladwijzers/SyncTabGroups/_sync. Werkt met elke browser die de bladwijzers synchroniseert.",
+    "description": ""
+  },
+  "sync_folder_help": {
+    "message": "Kies een map die door Dropbox, OneDrive, Syncthing... wordt gesynchroniseerd, of gebruik hem als offline back-up.",
+    "description": ""
+  },
+  "sync_folder_current": {
+    "message": "Map: $1",
+    "description": ""
+  },
+  "sync_folder_choose": {
+    "message": "Een map kiezen",
+    "description": ""
+  },
+  "sync_folder_allow": {
+    "message": "Toegang opnieuw toestaan",
+    "description": ""
+  },
+  "sync_device": {
+    "message": "Naam van dit apparaat: ",
+    "description": ""
+  },
+  "sync_profile_current": {
+    "message": "Gesynchroniseerd profiel: $1",
+    "description": ""
+  },
+  "sync_last": {
+    "message": "Laatste synchronisatie: $1",
+    "description": ""
+  },
+  "sync_never": {
+    "message": "nooit",
+    "description": ""
+  },
+  "sync_running": {
+    "message": "Synchroniseren...",
+    "description": ""
+  },
+  "sync_now": {
+    "message": "Nu synchroniseren",
+    "description": ""
+  },
+  "sync_error": {
+    "message": "Fout: $1",
+    "description": ""
+  },
+  "sync_profiles": {
+    "message": "Profielen in deze opslag",
+    "description": ""
+  },
+  "sync_profiles_empty": {
+    "message": "Nog geen profiel.",
+    "description": ""
+  },
+  "sync_profiles_refresh": {
+    "message": "Vernieuwen",
+    "description": ""
+  },
+  "sync_link": {
+    "message": "Hiermee synchroniseren",
+    "description": ""
+  },
+  "sync_link_confirm": {
+    "message": "Dit apparaat synchroniseren met het profiel \"$1\"? De groepen ervan worden hier toegevoegd, en de groepen van dit apparaat worden eraan toegevoegd.",
+    "description": ""
+  },
+  "sync_import": {
+    "message": "Een kopie importeren",
+    "description": ""
+  },
+  "sync_this_device": {
+    "message": "(hier gesynchroniseerd)",
+    "description": ""
+  },
+  "sync_by_device": {
+    "message": "Laatst opgeslagen door $1, $2",
+    "description": ""
+  },
+  "sync_restore_title": {
+    "message": "Je groepen herstellen?",
+    "description": ""
+  },
+  "sync_restore_message": {
+    "message": "De groepen van \"$1\" staan in je browsersynchronisatie. Klik om ze te herstellen.",
+    "description": ""
   }
 }

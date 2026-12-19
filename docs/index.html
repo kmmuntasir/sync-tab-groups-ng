@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sync Tab Groups NG: user guide</title>
+  <meta name="description" content="Sync Tab Groups NG keeps each browser window in sync with a named group of tabs. User guide for the Chrome and Chromium extension.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="img/icon-64.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon-64.png" alt="" width="32" height="32">Sync Tab Groups NG</a>
+    <nav>
+      <a href="#install">Install</a>
+      <a href="#guide">Guide</a>
+      <a href="https://github.com/kmmuntasir/sync-tab-groups-ng">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Organize your tabs in groups, one window at a time</h1>
+    <p>Sync Tab Groups NG ties each browser window to a named group of tabs. Switch to a group and its tabs open in the window; switch away and they close but stay saved, ready to come back later.</p>
+    <p>It is a Manifest V3 port of Sync Tab Groups by Eric Masseran (Morikko), for Chrome and other Chromium browsers.</p>
+    <div class="buttons">
+      <!-- TODO: replace "#" with the Chrome Web Store listing URL once it is published -->
+      <a class="button primary" href="#">Chrome Web Store (coming soon)</a>
+      <a class="button secondary" href="#guide">Read the guide</a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section id="install">
+  <h2>Install</h2>
+  <h4>From the Chrome Web Store</h4>
+  <p>The store listing is not available yet. <!-- TODO: link the store listing here too --></p>
+
+  <h4>From source</h4>
+  <ol>
+    <li>Get the code from the <a href="https://github.com/kmmuntasir/sync-tab-groups-ng">GitHub repository</a> (or a build from its <a href="https://github.com/kmmuntasir/sync-tab-groups-ng/releases">Releases page</a>, if one is published).</li>
+    <li>Build it with <code>npm install</code> and then <code>npm run release</code>.</li>
+    <li>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>.</li>
+    <li>Click <strong>Load unpacked</strong> and select the <code>release/build</code> folder.</li>
+  </ol>
+  <p>The full steps are in the <a href="https://github.com/kmmuntasir/sync-tab-groups-ng#install-from-source">README</a>.</p>
+  <div class="note">
+    <p><strong>Coming from the original extension?</strong> Export your groups there (or take one of its backup files), then import the file in <strong>Preferences &gt; Groups &gt; Import Groups</strong>.</p>
+  </div>
+</section>
+
+<section id="guide">
+  <h2>User guide</h2>
+  <p>The menu opens from the extension icon in the toolbar. The screenshots below come from the original extension.</p>
+
+  <nav class="toc" aria-label="Guide contents">
+    <ol>
+      <li><a href="#groups">Groups</a></li>
+      <li><a href="#tabs">Tabs</a></li>
+      <li><a href="#manager">Groups Manager</a></li>
+      <li><a href="#search">Search</a></li>
+      <li><a href="#actions">Actions menu and buttons</a></li>
+      <li><a href="#storage">Backups, import and export</a></li>
+      <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+      <li><a href="#settings">Settings</a></li>
+      <li><a href="#pinned-tabs">Pinned tabs</a></li>
+      <li><a href="#private-windows">Private windows</a></li>
+      <li><a href="#tabs-opening">Tabs opening</a></li>
+      <li><a href="#theme">Theme</a></li>
+      <li><a href="#bookmarks">Bookmarks backup</a></li>
+      <li><a href="#sync">Sync across devices</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================================================== Groups -->
+  <section class="topic" id="groups">
+    <h3>Groups <a class="anchor" href="#groups" aria-label="Link to this section">#</a></h3>
+
+    <h4>In the menu</h4>
+    <figure>
+      <img src="img/guide/groups/group_hovered.png" alt="A group in the menu" width="448" height="35">
+      <figcaption>A group.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/guide/groups/group_tabs_hovered.png" alt="A group with its tabs shown" width="438" height="226">
+      <figcaption>A group with its tabs shown. The chevron button shows or hides the tabs.</figcaption>
+    </figure>
+
+    <h4>States</h4>
+    <div class="states">
+      <img src="img/guide/groups/group_hovered.png" alt="Hovered group" width="448" height="35"><span>Hovered</span>
+      <img src="img/guide/groups/group_focused.png" alt="Group open in the focused window" width="450" height="34"><span>Open in the current window</span>
+      <img src="img/guide/groups/group_opened.png" alt="Group open in another window" width="449" height="34"><span>Open in another window</span>
+      <img src="img/guide/groups/group_closed.png" alt="Closed group" width="450" height="34"><span>Closed</span>
+    </div>
+
+    <h4>Sort the groups</h4>
+    <figure>
+      <img src="img/guide/groups/group_sort.png" alt="Sort options" width="200" height="144">
+    </figure>
+    <p>Choose the order in <strong>Preferences &gt; Interface &gt; Sort Groups</strong>:</p>
+    <ul>
+      <li><strong>Custom</strong>: drag and drop the groups to place them.</li>
+      <li><strong>Alphabetical</strong>: by name.</li>
+      <li><strong>Last Accessed</strong> (default): most recently used first.</li>
+      <li><strong>Old Created First</strong> or <strong>Recent Created First</strong>: by creation date.</li>
+    </ul>
+
+    <h4>Rename a group</h4>
+    <figure>
+      <img src="img/guide/groups/group_edit.png" alt="Editing a group name" width="449" height="33">
+    </figure>
+    <ul>
+      <li>Pencil: start editing.</li>
+      <li>Forbidden sign: cancel.</li>
+      <li>Check mark: save the new name.</li>
+    </ul>
+
+    <h4>Switch to a group</h4>
+    <p>Click the group name (or anywhere on its row).</p>
+    <ul>
+      <li><strong>Closed group</strong>: the current window's group is closed and saved (or, if the window had no group, its tabs are closed). The new group opens in the window and is kept up to date from then on.</li>
+      <li><strong>Group already open</strong>: its window gets the focus.</li>
+      <li>The tab that was active the last time you used the group becomes active again.</li>
+    </ul>
+
+    <h4>Open in a new window</h4>
+    <figure>
+      <img src="img/guide/groups/group_open_new.png" alt="Open in new window button" width="449" height="33">
+    </figure>
+    <ul>
+      <li>The window button is only shown on closed groups. Open groups show a cross instead.</li>
+      <li>A new window opens with the group's tabs. Your current window and its tabs are not changed.</li>
+      <li>A <strong>middle click</strong> on a closed group's name does the same.</li>
+    </ul>
+
+    <h4>Close a group</h4>
+    <p>Click the cross on an open group:</p>
+    <ul>
+      <li><strong>In another window</strong>: that window is closed. If pinned tabs are <a href="#pinned-tabs">excluded</a>, they move to the focused window first.</li>
+      <li><strong>In the current window</strong>: the window stays open with only a new tab.</li>
+    </ul>
+    <p>Closing a browser window yourself also closes its group. The group stays saved, but all the window's tabs close, pinned tabs included.</p>
+
+    <h4>Remove a group</h4>
+    <p>Click the bin. The window behaves as when you close the group, and then the group is deleted.</p>
+
+    <h4>Create a group</h4>
+    <figure>
+      <img src="img/guide/groups/group_create.png" alt="Create new group button" width="452" height="32">
+      <figcaption>The button at the end of the group list.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/guide/groups/group_create_name.png" alt="Typing the name of a new group" width="450" height="30">
+      <figcaption>Type a name and confirm. A middle click on the button creates an unnamed group at once.</figcaption>
+    </figure>
+    <p>New groups are created closed. To keep the tabs of the current window as a new group, see <a href="#settings">New windows</a>.</p>
+
+    <h4>Undo a close or a removal</h4>
+    <figure>
+      <img src="img/guide/groups/group_undo.png" alt="A group waiting to be removed, with an undo button" width="448" height="36">
+    </figure>
+    <ul>
+      <li>Closing or removing a group waits 10 seconds before it happens.</li>
+      <li>Meanwhile the group name is crossed out and grayed.</li>
+      <li>The countdown continues if you close the menu.</li>
+      <li>Click the cross or the bin again to do it now.</li>
+      <li>Click the round arrow to cancel.</li>
+    </ul>
+
+    <h4>Private groups</h4>
+    <figure>
+      <img src="img/guide/groups/group_private.png" alt="A private group, shown in purple" width="449" height="33">
+    </figure>
+    <p>Groups of incognito windows are shown in purple. See <a href="#private-windows">Private windows</a>.</p>
+  </section>
+
+  <!-- ===================================================== Tabs -->
+  <section class="topic" id="tabs">
+    <h3>Tabs <a class="anchor" href="#tabs" aria-label="Link to this section">#</a></h3>
+
+    <h4>States</h4>
+    <div class="states">
+      <img src="img/guide/tabs/tab_hovered.png" alt="Hovered tab" width="428" height="33"><span>Hovered</span>
+      <img src="img/guide/tabs/tab_current.png" alt="Active tab in the current window" width="427" height="35"><span>Active tab of the current window</span>
+      <img src="img/guide/tabs/tab_focused.png" alt="Active tab in another window" width="429" height="36"><span>Active tab of another window</span>
+      <img src="img/guide/tabs/tab_closed.png" alt="Tab of a closed group" width="429" height="35"><span>In a closed group</span>
+    </div>
+
+    <h4>Switch to a tab</h4>
+    <p>Click the tab title (or anywhere on its row).</p>
+    <ul>
+      <li><strong>Tab of a closed group</strong>: the group opens in the current window, as when you <a href="#groups">switch to a group</a>, with this tab active.</li>
+      <li><strong>Tab of an open group</strong>: its window gets the focus and the tab becomes active.</li>
+      <li>A <strong>middle click</strong> opens the tab's group in a new window, with this tab active.</li>
+    </ul>
+
+    <h4>Remove a tab</h4>
+    <p>Click the cross on a tab. It is removed from the group, and closed if it is open.</p>
+
+    <h4>Tab actions menu</h4>
+    <figure>
+      <img src="img/guide/tabs/tab_actions.png" alt="Tab actions menu: move to another group, pin, open in current window" width="427" height="107">
+    </figure>
+    <p>Click the menu button (three lines) on a tab:</p>
+    <ul>
+      <li><strong>Move to another Group</strong>: pick a group, or <strong>Create new group</strong>. Open groups are marked <code>[OPEN]</code>.</li>
+      <li><strong>Pin this tab</strong> / <strong>Unpin this tab</strong>.</li>
+      <li><strong>Open Tab in current window</strong>: open a copy of the tab here without opening its group. The tab stays in its group.</li>
+    </ul>
+
+    <h4>Move tabs with drag and drop</h4>
+    <p>Moves work between open and closed groups, but not between private and normal groups.</p>
+    <figure>
+      <img src="img/guide/tabs/tab_drag_group.png" alt="Dropping a tab on a group" width="442" height="187">
+      <figcaption>Drop on a group: the tab goes to the end of that group. The group turns light blue while you hover it.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/guide/tabs/tab_drag_tab.png" alt="Dropping a tab between tabs" width="454" height="180">
+      <figcaption>Drop on a tab: the tab goes where the blue line is, above or below the hovered tab.</figcaption>
+    </figure>
+    <p>Drop on the <strong>Create new group</strong> button: type a name and confirm (or cancel). A new group is created with the tab.</p>
+
+    <h4>Move the current page from the page menu</h4>
+    <p>Right-click inside a web page and choose <strong>Move to another Group</strong>. The group of the current window is disabled in the list. This also works for a tab of a window that has no group.</p>
+
+    <h4>Pages the extension can't open</h4>
+    <p>Extensions are not allowed to open some addresses directly, such as <code>chrome://</code>, <code>file:</code>, <code>data:</code> or <code>javascript:</code> URLs. When a group contains one, the extension opens a placeholder page with the tab's title and address, and a button to copy the URL. Paste it in the address bar to open it.</p>
+  </section>
+
+  <!-- ===================================================== Manager -->
+  <section class="topic" id="manager">
+    <h3>Groups Manager <a class="anchor" href="#manager" aria-label="Link to this section">#</a></h3>
+    <p>The Groups Manager is a full page for reorganizing your groups. Open it with the <strong>Groups Manager</strong> button in the menu, or from the <a href="#actions">actions menu</a>.</p>
+    <ul>
+      <li>It is wider than the menu and does not close by itself.</li>
+      <li>It works like the menu, except that clicking a group shows or hides its tabs instead of switching to it, and clicking a tab does nothing.</li>
+    </ul>
+    <h4>Split view</h4>
+    <p>Switch to the split view to see two lists side by side. Drag and drop works between them, so you can move tabs between groups that are far apart in the list.</p>
+    <p>Tip: use the <a href="#search">search</a> in each list to filter groups or tabs.</p>
+    <figure>
+      <img src="img/guide/others/manager.png" alt="Groups Manager in split view" width="944" height="923" loading="lazy">
+    </figure>
+  </section>
+
+  <!-- ===================================================== Search -->
+  <section class="topic" id="search">
+    <h3>Search <a class="anchor" href="#search" aria-label="Link to this section">#</a></h3>
+    <figure>
+      <img src="img/guide/search/search.png" alt="Search bar" width="450" height="73">
+    </figure>
+    <h4>Rules</h4>
+    <ul>
+      <li>Separate keywords with spaces. A result must contain all of them.</li>
+      <li>The search ignores case and accents (<code>é</code>, <code>è</code> and <code>e</code> match each other).</li>
+      <li>While you search, groups are expanded and the keywords are highlighted.</li>
+      <li>You can hide the search bar in <strong>Preferences &gt; Interface</strong>.</li>
+    </ul>
+
+    <h4>Search in tab titles</h4>
+    <p>Type the keywords: <code>github issues</code></p>
+    <figure>
+      <img src="img/guide/search/search_tab_title.png" alt="Search in tab titles" width="448" height="129">
+    </figure>
+
+    <h4>Search in group names</h4>
+    <p>Start with <code>g/</code>: <code>g/work</code>. All tabs of the matching groups are shown.</p>
+    <figure>
+      <img src="img/guide/search/search_group.png" alt="Search in group names" width="446" height="264">
+    </figure>
+
+    <h4>Search in both</h4>
+    <p>Use <code>g/group keywords/tab keywords</code>: <code>g/work/github</code>.</p>
+    <figure>
+      <img src="img/guide/search/search_both.png" alt="Search in group names and tab titles" width="446" height="130">
+    </figure>
+  </section>
+
+  <!-- ===================================================== Actions -->
+  <section class="topic" id="actions">
+    <h3>Actions menu and buttons <a class="anchor" href="#actions" aria-label="Link to this section">#</a></h3>
+    <h4>Actions menu</h4>
+    <figure>
+      <img src="img/guide/others/actions_menu.png" alt="Actions menu of the toolbar icon" width="354" height="132">
+    </figure>
+    <p>Right-click the extension icon in the toolbar:</p>
+    <ul>
+      <li><strong>Groups Manager</strong>: open the <a href="#manager">Groups Manager</a> in a tab.</li>
+      <li><strong>Export Groups</strong>: save your groups to a file. See <a href="#storage">Export</a>.</li>
+      <li><strong>Back Up (Manual)</strong>: save a backup file now. See <a href="#storage">Download backup</a>.</li>
+      <li><strong>Preferences</strong>: open the preferences in a tab.</li>
+    </ul>
+
+    <h4>Menu buttons</h4>
+    <figure>
+      <img src="img/guide/others/grouplist_buttons.png" alt="Expand, reduce and resize buttons" width="98" height="33">
+    </figure>
+    <ul>
+      <li>Double chevron down: expand all groups (show the tabs).</li>
+      <li>Double chevron up: reduce all groups (hide the tabs).</li>
+      <li>Arrows: make the menu larger or smaller.</li>
+      <li>Gear: open the preferences.</li>
+      <li><strong>Groups Manager</strong>: open the <a href="#manager">Groups Manager</a>.</li>
+      <li>The button at the bottom left turns the current window into a new group, or removes the window's group and keeps its tabs open. See <a href="#settings">New windows</a>.</li>
+    </ul>
+  </section>
+
+  <!-- ===================================================== Storage -->
+  <section class="topic" id="storage">
+    <h3>Backups, import and export <a class="anchor" href="#storage" aria-label="Link to this section">#</a></h3>
+    <p>All of these are in <strong>Preferences &gt; Groups</strong>. Private groups are never exported or backed up.</p>
+
+    <h4>Export</h4>
+    <ul>
+      <li>Click <strong>Export Groups</strong> (also in the <a href="#actions">actions menu</a>).</li>
+      <li>A page opens where you select the groups and tabs to export.</li>
+      <li>Chrome then asks where to save the JSON file.</li>
+    </ul>
+
+    <h4>Import</h4>
+    <ul>
+      <li>Click <strong>Import Groups</strong> and choose a file exported by Sync Tab Groups, or one of its backup files.</li>
+      <li>Select the groups and tabs to import.</li>
+      <li>Imported groups are added as closed groups. Your existing groups are kept.</li>
+    </ul>
+
+    <h4>Local backup</h4>
+    <ul>
+      <li>On by default. Backups are kept in the extension's own storage, not in files.</li>
+      <li><strong>Interval time</strong> is in hours (default 1). For example, <code>0.5</code> is 30 minutes and <code>24</code> is one day.</li>
+      <li><strong>Max backup</strong> is the number of backups to keep (default 48). The oldest ones are deleted.</li>
+      <li>Select a backup in the list to <strong>Import</strong> it, <strong>Export</strong> it to a file, or <strong>Remove</strong> it.</li>
+    </ul>
+
+    <h4>Download backup</h4>
+    <ul>
+      <li>Off by default. When on, the extension saves a JSON file with all your groups to your download folder.</li>
+      <li>Files go to the <code>synctabgroups-backup/</code> subfolder of your browser's download folder. The browser does not let extensions save anywhere else.</li>
+      <li>The downloads are removed from the download history.</li>
+      <li>Pick the timers you want: every 5 minutes, hour, 4 hours, day or week. Each timer writes its own file and overwrites its previous one.</li>
+      <li>Timers start when the extension starts or when you turn the backup on, and save when their time is up. They restart from zero when you restart the browser or turn the backup or the extension off.</li>
+      <li><strong>Back Up (Manual)</strong> in the <a href="#actions">actions menu</a> writes a separate file, <code>synctabgroups-backup-manual.json</code>, overwritten each time.</li>
+    </ul>
+
+    <h4>Bookmarks</h4>
+    <p>You can also save your groups as bookmarks. See <a href="#bookmarks">Bookmarks backup</a>.</p>
+
+    <h4>Remove all groups</h4>
+    <p><strong>Preferences &gt; Groups &gt; Cleaning</strong> deletes every group after a confirmation. This can't be undone, so make a backup first.</p>
+  </section>
+
+  <!-- ===================================================== Shortcuts -->
+  <section class="topic" id="shortcuts">
+    <h3>Keyboard shortcuts <a class="anchor" href="#shortcuts" aria-label="Link to this section">#</a></h3>
+
+    <h4>Browser-wide shortcuts</h4>
+    <p>These work anywhere in the browser.</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Default keys</th><th>Command</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Ctrl+Shift+Space</kbd><br>(Mac: <kbd>Control+Shift+Space</kbd>)</td><td>Open the menu.</td></tr>
+        <tr><td><kbd>Alt+Shift+Right</kbd></td><td>Switch to the next closed group, in your sort order.</td></tr>
+        <tr><td><kbd>Alt+Shift+Left</kbd></td><td>Switch to the previous closed group, in your sort order.</td></tr>
+        <tr><td><kbd>Alt+Shift+Delete</kbd></td><td>Close and remove the group of the current window.</td></tr>
+        <tr><td>None</td><td>Create a new group and switch to it.</td></tr>
+        <tr><td>None</td><td>Focus the window of the next open group.</td></tr>
+        <tr><td>None</td><td>Focus the window of the previous open group.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul>
+      <li>Only the menu shortcut works out of the box. For the others, turn on <strong>Allow extension shortcuts from anywhere in the browser</strong> in <strong>Preferences &gt; Shortcuts</strong>.</li>
+      <li>To change the keys, or to give keys to the three commands that have none, open <code>chrome://extensions/shortcuts</code>.</li>
+      <li>Chrome does not assign a default key if another extension already uses it. Check that page if a shortcut does nothing.</li>
+    </ul>
+
+    <h4>Navigation shortcuts in the menu</h4>
+    <p>These work in the menu and the Groups Manager. Turn them off in <strong>Preferences &gt; Shortcuts</strong>.</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Keys</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><th colspan="2">General</th></tr>
+        <tr><td><kbd>Down</kbd> / <kbd>Up</kbd></td><td>Next / previous group or tab.</td></tr>
+        <tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>First / last group.</td></tr>
+        <tr><td><kbd>Page Up</kbd> / <kbd>Page Down</kbd></td><td>First / last tab of the group (when a tab is selected).</td></tr>
+        <tr><td><kbd>Shift+Page Up</kbd> / <kbd>Shift+Page Down</kbd></td><td>Reduce / expand all groups.</td></tr>
+        <tr><td><kbd>Insert</kbd></td><td>Create a new group (confirm the name with Enter).</td></tr>
+        <tr><td><kbd>Ctrl+F</kbd></td><td>Focus the search bar.</td></tr>
+        <tr><td><kbd>Escape</kbd></td><td>Close the menu.</td></tr>
+        <tr><th colspan="2">Menu only</th></tr>
+        <tr><td><kbd>Ctrl+M</kbd></td><td>Open the Groups Manager.</td></tr>
+        <tr><td><kbd>Ctrl+P</kbd></td><td>Open the preferences.</td></tr>
+        <tr><td><kbd>Ctrl+O</kbd></td><td>Make the current window a group, or not.</td></tr>
+        <tr><td><kbd>Ctrl+L</kbd></td><td>Make the menu larger or smaller.</td></tr>
+        <tr><th colspan="2">Selected group</th></tr>
+        <tr><td><kbd>Space</kbd></td><td>Show or hide the tabs.</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Open the group (or focus its window).</td></tr>
+        <tr><td><kbd>Shift+Enter</kbd></td><td>Open the group in a new window (or focus its window).</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>Close the group (press again to do it now).</td></tr>
+        <tr><td><kbd>Shift+Delete</kbd></td><td>Remove the group (press again to do it now).</td></tr>
+        <tr><td><kbd>Backspace</kbd></td><td>Undo the close or removal.</td></tr>
+        <tr><td><kbd>Ctrl+E</kbd></td><td>Rename the group (Enter to save, Shift+Backspace to cancel).</td></tr>
+        <tr><td><kbd>Shift+Up</kbd> / <kbd>Shift+Down</kbd></td><td>Move the group up / down (Custom sort only).</td></tr>
+        <tr><th colspan="2">Selected tab</th></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Open the tab (or focus it).</td></tr>
+        <tr><td><kbd>Shift+Enter</kbd></td><td>Open the tab in a new window (or focus it).</td></tr>
+        <tr><td><kbd>Ctrl+Enter</kbd></td><td>Open a copy of the tab in the current window.</td></tr>
+        <tr><td><kbd>Space</kbd></td><td>Select the parent group (press again to hide its tabs).</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td>Close the tab.</td></tr>
+        <tr><td><kbd>Shift+P</kbd></td><td>Pin or unpin the tab.</td></tr>
+        <tr><td><kbd>Shift+Up</kbd> / <kbd>Shift+Down</kbd></td><td>Move the tab up / down.</td></tr>
+        <tr><th colspan="2">Search bar and Create button</th></tr>
+        <tr><td><kbd>Shift+Backspace</kbd></td><td>Clear the search, or cancel the group creation.</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>On the Create button: confirm the name and create the group.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ===================================================== Settings -->
+  <section class="topic" id="settings">
+    <h3>Settings <a class="anchor" href="#settings" aria-label="Link to this section">#</a></h3>
+    <p>Open the preferences with the gear in the menu, or with <strong>Preferences</strong> in the <a href="#actions">actions menu</a>. The <strong>Settings</strong> page controls how windows and tabs are handled.</p>
+
+    <h4>New windows</h4>
+    <p>What happens to a window you open yourself (not through the extension):</p>
+    <ul>
+      <li><strong>Visible</strong> (default): it becomes a new unnamed group.</li>
+      <li><strong>Invisible</strong>: it is not part of any group.</li>
+    </ul>
+    <p>You can change any single window with the button at the bottom left of the menu: make it a new group, or remove its group and keep the tabs open.</p>
+
+    <h4>Pinned tabs, Tabs opening, Private windows</h4>
+    <p>See <a href="#pinned-tabs">Pinned tabs</a>, <a href="#tabs-opening">Tabs opening</a> and <a href="#private-windows">Private windows</a>.</p>
+
+    <h4>Others</h4>
+    <ul>
+      <li><strong>Remove the groups with no tabs automatically</strong> (off by default).</li>
+      <li><strong>Enable the extension to log errors</strong> (on by default), and <strong>Download Error Log</strong> to save the log as a file. Attach it when you report a bug.</li>
+    </ul>
+
+    <h4>Interface</h4>
+    <ul>
+      <li><a href="#theme">Theme</a>.</li>
+      <li><a href="#groups">Sort Groups</a>.</li>
+      <li>Show the number of tabs in brackets after the group name (on by default).</li>
+      <li>Show the search bar in the menu (on by default).</li>
+    </ul>
+  </section>
+
+  <!-- ===================================================== Pinned tabs -->
+  <section class="topic" id="pinned-tabs">
+    <h3>Pinned tabs <a class="anchor" href="#pinned-tabs" aria-label="Link to this section">#</a></h3>
+    <p>In <strong>Preferences &gt; Settings &gt; Pinned Tabs</strong>:</p>
+    <ul>
+      <li><strong>Excluded</strong> (default): pinned tabs are not part of any group. Switching or closing groups leaves them alone. Use it for tabs you always want at hand, such as mail or music.</li>
+      <li><strong>Included</strong>: pinned tabs belong to the window's group. Switching or closing the group closes them and saves them in the group. Use it for tabs that matter to one group.</li>
+    </ul>
+    <p>With <strong>Excluded</strong>, when you close a group in another window, its pinned tabs move to the focused window instead of being closed.</p>
+  </section>
+
+  <!-- ===================================================== Private windows -->
+  <section class="topic" id="private-windows">
+    <h3>Private windows <a class="anchor" href="#private-windows" aria-label="Link to this section">#</a></h3>
+    <p>Chrome lets an extension see incognito windows only if you turn on <strong>Allow in Incognito</strong> on its page in <code>chrome://extensions</code>.</p>
+    <p>Then, in <strong>Preferences &gt; Settings &gt; Private Windows</strong>:</p>
+    <ul>
+      <li><strong>Invisible</strong> (default): incognito windows you open yourself are not part of any group.</li>
+      <li><strong>Private</strong>: an incognito window you open becomes a new private group.</li>
+    </ul>
+    <p>Private groups:</p>
+    <ul>
+      <li>are shown in purple in the menu;</li>
+      <li>are never saved to disk, backed up or exported;</li>
+      <li>are deleted when they are closed, and when the browser restarts.</li>
+    </ul>
+    <p>A group opened in an incognito window is private too. You can still change a single incognito window with the button at the bottom left of the menu. Tabs can't be moved between private and normal groups.</p>
+    <p>In incognito windows, tabs always open fully loaded: the extension's placeholder pages (see <a href="#tabs-opening">Tabs opening</a>) are not used there.</p>
+  </section>
+
+  <!-- ===================================================== Tabs opening -->
+  <section class="topic" id="tabs-opening">
+    <h3>Tabs opening <a class="anchor" href="#tabs-opening" aria-label="Link to this section">#</a></h3>
+    <p>How the tabs of a group load when it opens, in <strong>Preferences &gt; Settings &gt; Tabs Opening</strong>:</p>
+    <ul>
+      <li><strong>Discarded</strong> (default): faster and lighter. Only the active tab loads. The others open as a small placeholder page and load the real page the first time you focus them. After that they stay loaded.</li>
+      <li><strong>Full</strong>: every tab loads at once. This uses more memory and network data.</li>
+    </ul>
+    <p>In both modes, the browser does not restore a tab's back/forward history or unsaved form data.</p>
+
+    <h4>When the extension is updated or disabled</h4>
+    <p>The placeholder pages belong to the extension, so Chrome closes them when the extension is disabled, uninstalled or updated. To keep them:</p>
+    <ul>
+      <li>Click <strong>Load discarded opened tabs</strong> before you disable or reinstall the extension. It loads every placeholder tab, one by one, and then lets Chrome discard them the normal way.</li>
+      <li>Before an automatic update, the extension does this by itself.</li>
+    </ul>
+  </section>
+
+  <!-- ===================================================== Theme -->
+  <section class="topic" id="theme">
+    <h3>Theme <a class="anchor" href="#theme" aria-label="Link to this section">#</a></h3>
+    <p>In <strong>Preferences &gt; Interface &gt; Theme</strong>, choose:</p>
+    <ul>
+      <li><strong>System</strong> (default): follow the browser and the operating system.</li>
+      <li><strong>Light</strong>.</li>
+      <li><strong>Dark</strong>.</li>
+    </ul>
+    <p>The theme applies to every page of the extension (the menu, the Groups Manager, the preferences and the placeholder pages) and to the toolbar icon: a light icon on the dark theme, a dark icon on the light theme. Open pages update at once when you change it.</p>
+  </section>
+
+  <!-- ===================================================== Bookmarks -->
+  <section class="topic" id="bookmarks">
+    <h3>Bookmarks backup <a class="anchor" href="#bookmarks" aria-label="Link to this section">#</a></h3>
+    <p>Save your groups as bookmarks, in <strong>Preferences &gt; Groups &gt; Bookmarks</strong>. It is off by default.</p>
+
+    <h4>Permission</h4>
+    <p>The extension asks for the <strong>bookmarks</strong> permission only when you turn on the automatic save or click <strong>Save Now</strong>. If you refuse, nothing is saved. When you turn the automatic save off, the extension gives the permission back. If you remove the permission in <code>chrome://extensions</code>, the automatic save turns off.</p>
+
+    <h4>Where</h4>
+    <p>The groups are saved in <code>Other bookmarks/SyncTabGroups/&lt;session name&gt;/&lt;group&gt;/&lt;tabs&gt;</code>.</p>
+    <ul>
+      <li>The <strong>session name</strong> (default <code>Default</code>) is the folder for this computer, for example <code>Laptop</code>.</li>
+      <li>You can move the <code>SyncTabGroups</code> folder anywhere in your bookmarks. The extension finds it by name, so don't keep another folder called <code>SyncTabGroups</code>.</li>
+      <li>Private groups are not saved. Tabs whose address can't be bookmarked are skipped.</li>
+    </ul>
+
+    <h4>When</h4>
+    <ul>
+      <li><strong>Save groups in bookmarks automatically</strong>: the groups are saved when they change, at most once every 30 seconds. Nothing is written if they did not change.</li>
+      <li><strong>Save Now</strong>: save at once, even when the automatic save is off.</li>
+    </ul>
+
+    <h4>Safety</h4>
+    <p>Each save writes a new session folder first. The previous one is removed only after the new one is complete, so an interrupted save never leaves you without a backup.</p>
+  </section>
+
+  <!-- ===================================================== Sync -->
+  <section class="topic" id="sync">
+    <h3>Sync across devices <a class="anchor" href="#sync" aria-label="Link to this section">#</a></h3>
+    <p>Keep your groups on all your computers, in <strong>Preferences &gt; Sync</strong>. It is off by default.</p>
+
+    <h4>How it works</h4>
+    <ul>
+      <li>Each device saves its groups in a <strong>profile</strong>. By default the profile has the name of the device, for example <code>Linux 3f2a</code>. You can rename the device.</li>
+      <li><strong>Sync with it</strong>: this device joins the profile of another device. The groups of both devices are put together, and from then on both devices keep the same groups up to date.</li>
+      <li><strong>Import a copy</strong>: add the groups of a profile once, as new groups, without syncing with it.</li>
+      <li>The groups of private windows are never synced.</li>
+      <li>Changes are sent within a minute (two minutes with bookmarks), and the other devices' changes are read every 5 minutes, when the browser starts, and at once with <strong>Sync now</strong>.</li>
+    </ul>
+
+    <h4>A new computer</h4>
+    <ol>
+      <li>Install the extension. With the browser sync, Chrome installs it for you when you sign in.</li>
+      <li>Open <strong>Preferences &gt; Sync</strong>, turn on <strong>Sync my groups</strong> and choose the same storage as on your other computer.</li>
+      <li>In <strong>Profiles in this storage</strong>, click <strong>Sync with it</strong> on the profile of your other computer (for example <code>Desktop</code>).</li>
+    </ol>
+    <p>With the browser sync, a new install finds your profiles by itself and shows a notification to restore them.</p>
+
+    <h4>Two computers at the same time</h4>
+    <ul>
+      <li>A group open in a window is never changed by the sync: the window you are working in stays as it is.</li>
+      <li>A closed group changed on one computer is updated on the other.</li>
+      <li>A closed group changed on both computers: the newest version wins, and the other one is kept as a closed group named <code>&lt;group&gt; (conflict: &lt;device&gt;)</code>. Nothing is lost.</li>
+      <li>A group deleted on one computer is deleted on the other, unless it was changed there after the deletion.</li>
+    </ul>
+
+    <h4>Storage</h4>
+    <ul>
+      <li><strong>Browser sync</strong>: uses the sync of your Google account. Turn on sync in the browser settings. It holds up to 100 KB (several hundred tabs). It does not work in browsers without Google sync, such as Brave or Thorium.</li>
+      <li><strong>Google Drive</strong>: a hidden app folder in your Drive, that only this extension can read. No size limit. Click <strong>Sign in to Google Drive</strong>. The extension asks for the <strong>identity</strong> permission then.</li>
+      <li><strong>Bookmarks</strong>: saved in <code>Other bookmarks/SyncTabGroups/_sync/&lt;profile&gt;</code>, and synced by your browser with your bookmarks. Works with every browser that syncs the bookmarks. The extension asks for the <strong>bookmarks</strong> permission. Don't edit this folder by hand.</li>
+      <li><strong>A folder on this computer</strong>: one file per profile, <code>sync-tab-groups-&lt;profile&gt;.json</code>. Choose a folder synced by Dropbox, OneDrive or Syncthing to share it between computers, or a plain folder for an offline backup. After a browser restart, the browser may ask you to <strong>Allow access again</strong>.</li>
+    </ul>
+
+    <h4>Privacy</h4>
+    <p>Your groups (titles and tab addresses) go only to the storage you choose. The extension has no server of its own.</p>
+  </section>
+
+  <p class="back-top"><a href="#top">Back to top</a></p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Sync Tab Groups NG is a fork of <a href="https://github.com/Morikko/sync-tab-groups">Sync Tab Groups</a>, created by <strong>Eric Masseran (Morikko)</strong> and released under the MIT license. All credit for the extension goes to its original author.</p>
+    <p>This guide is adapted from the <a href="https://github.com/Morikko/synctabgroups">original website</a> (MIT). The screenshots come from the original project and show its original light theme.</p>
+    <p>Fork: <a href="https://github.com/kmmuntasir/sync-tab-groups-ng">github.com/kmmuntasir/sync-tab-groups-ng</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

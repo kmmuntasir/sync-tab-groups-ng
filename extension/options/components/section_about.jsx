@@ -35,7 +35,7 @@ class AboutSection extends React.Component {
             title="Chrome Add-On page">
             <img src="/share/icons/chrome.png" alt=""/>
           </a>
-          <a href="https://morikko.github.io/synctabgroups"
+          <a href="https://kmmuntasir.github.io/sync-tab-groups-ng/"
             title="Sync Tab Groups website">
             <img src="/share/icons/sync-tab-groups.png" alt="extension icon"/>
           </a>

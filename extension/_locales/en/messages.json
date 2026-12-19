@@ -1243,5 +1243,195 @@
   "theme_dark": {
     "message": "Dark",
     "description": ""
+  },
+
+  "options_sync": {
+    "message": "Sync",
+    "description": ""
+  },
+
+  "sync_title": {
+    "message": "Sync across devices",
+    "description": ""
+  },
+
+  "sync_help_profile": {
+    "message": "Each device saves its groups in a profile, named after the device by default.",
+    "description": ""
+  },
+
+  "sync_help_link": {
+    "message": "Sync with the profile of another device to share its groups: both devices keep them up to date.",
+    "description": ""
+  },
+
+  "sync_help_import": {
+    "message": "Import a copy to add the groups of a profile once, without syncing with it.",
+    "description": ""
+  },
+
+  "sync_help_conflict": {
+    "message": "The sync never changes a group open in a window. If a closed group was changed on two devices, both versions are kept.",
+    "description": ""
+  },
+
+  "sync_help_private": {
+    "message": "The groups of private windows are never synced.",
+    "description": ""
+  },
+
+  "sync_enable": {
+    "message": "Sync my groups",
+    "description": ""
+  },
+
+  "sync_storage": {
+    "message": "Storage",
+    "description": ""
+  },
+
+  "sync_backend_chrome": {
+    "message": "Browser sync (your Google account, up to 100 KB)",
+    "description": ""
+  },
+
+  "sync_backend_drive": {
+    "message": "Google Drive (hidden app folder)",
+    "description": ""
+  },
+
+  "sync_backend_bookmarks": {
+    "message": "Bookmarks (synced with your bookmarks)",
+    "description": ""
+  },
+
+  "sync_backend_folder": {
+    "message": "A folder on this computer",
+    "description": ""
+  },
+
+  "sync_chrome_help": {
+    "message": "Uses the sync of the browser: turn on sync in the browser settings. Not available in browsers without Google sync.",
+    "description": ""
+  },
+
+  "sync_drive_signin": {
+    "message": "Sign in to Google Drive",
+    "description": ""
+  },
+
+  "sync_drive_not_configured": {
+    "message": "Google Drive is not configured in this version.",
+    "description": ""
+  },
+
+  "sync_bookmarks_help": {
+    "message": "Saved in Other bookmarks/SyncTabGroups/_sync. Works with every browser that syncs the bookmarks.",
+    "description": ""
+  },
+
+  "sync_folder_help": {
+    "message": "Choose a folder synced by Dropbox, OneDrive, Syncthing..., or keep it as an offline backup.",
+    "description": ""
+  },
+
+  "sync_folder_current": {
+    "message": "Folder: $1",
+    "description": ""
+  },
+
+  "sync_folder_choose": {
+    "message": "Choose a folder",
+    "description": ""
+  },
+
+  "sync_folder_allow": {
+    "message": "Allow access again",
+    "description": ""
+  },
+
+  "sync_device": {
+    "message": "Name of this device: ",
+    "description": ""
+  },
+
+  "sync_profile_current": {
+    "message": "Synced profile: $1",
+    "description": ""
+  },
+
+  "sync_last": {
+    "message": "Last sync: $1",
+    "description": ""
+  },
+
+  "sync_never": {
+    "message": "never",
+    "description": ""
+  },
+
+  "sync_running": {
+    "message": "Syncing...",
+    "description": ""
+  },
+
+  "sync_now": {
+    "message": "Sync now",
+    "description": ""
+  },
+
+  "sync_error": {
+    "message": "Error: $1",
+    "description": ""
+  },
+
+  "sync_profiles": {
+    "message": "Profiles in this storage",
+    "description": ""
+  },
+
+  "sync_profiles_empty": {
+    "message": "No profile yet.",
+    "description": ""
+  },
+
+  "sync_profiles_refresh": {
+    "message": "Refresh",
+    "description": ""
+  },
+
+  "sync_link": {
+    "message": "Sync with it",
+    "description": ""
+  },
+
+  "sync_link_confirm": {
+    "message": "Sync this device with the profile \"$1\"? Its groups are added here, and the groups of this device are added to it.",
+    "description": ""
+  },
+
+  "sync_import": {
+    "message": "Import a copy",
+    "description": ""
+  },
+
+  "sync_this_device": {
+    "message": "(synced here)",
+    "description": ""
+  },
+
+  "sync_by_device": {
+    "message": "Last saved by $1, $2",
+    "description": ""
+  },
+
+  "sync_restore_title": {
+    "message": "Restore your groups?",
+    "description": ""
+  },
+
+  "sync_restore_message": {
+    "message": "The groups of \"$1\" are in your browser sync. Click to restore them.",
+    "description": ""
   }
 }

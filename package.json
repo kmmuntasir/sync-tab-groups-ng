@@ -10,7 +10,8 @@
     "release": "rm -rf release && npm run build:prod && npm run zip",
     "zip": "cd release/build && zip -r ../sync-tab-groups.zip * && cd ../../",
     "clean": "rm -rf build release",
-    "lint": "npx eslint extension --quiet"
+    "lint": "npx eslint extension --quiet",
+    "test": "node --test test/"
   },
   "dependencies": {
     "font-awesome": "^4.7.0"

@@ -35,10 +35,24 @@ The UI and the features are unchanged.
   **Save Now**. The `bookmarks` permission is optional: Chrome asks for it only when you turn the
   feature on, and the extension gives it back when you turn it off. The new backup is written
   before the old one is removed.
+- Sync across devices, off by default, in **Preferences > Sync**. Each device saves its groups in
+  a profile; **Sync with it** joins the profile of another device (both keep the same groups),
+  **Import a copy** adds its groups once. A group open in a window is never changed by the sync;
+  when a closed group was changed on two devices, the older version is kept as a "(conflict)"
+  copy. Storage, chosen by the user:
+  - Browser sync (`chrome.storage.sync`, up to 100 KB, needs Google sync in the browser).
+  - Google Drive hidden app folder: needs an OAuth client ID in the build, see
+    [docs/google-drive-setup.md](docs/google-drive-setup.md).
+  - Bookmarks, synced by the browser with the bookmarks.
+  - A local folder (offline backup, or a Dropbox/OneDrive/Syncthing folder).
+
+  The `bookmarks` and `identity` permissions are asked only for the storage that needs them.
+- [User guide](https://kmmuntasir.github.io/sync-tab-groups-ng/), opened by **Guide** in the
+  extension. Its source is in `docs/`.
 
 ## Install from source
 
-1. Run `npm install`, then `npm run release`.
+1. Run `npm install`, then `npm run release`. `npm test` runs the sync merge tests.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and select `release/build`.
 
@@ -48,6 +62,7 @@ version in **Preferences > Groups > Import**.
 ## Known limits
 
 - Firefox is not a target of this port.
+- Folder sync: after a browser restart, the browser may ask to allow the folder access again.
 
 ---
 

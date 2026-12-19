@@ -366,3 +366,26 @@ input[type=checkbox]:checked ~ label{
   text-align: justify;
 }
 
+
+/* Sync section */
+.sync-status p, .option-section p {
+  margin: 6px 0;
+}
+
+.sync-error {
+  color: var(--dangerous-checked);
+}
+
+.sync-profiles {
+  list-style: none;
+  padding: 0;
+}
+
+.sync-profiles li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
