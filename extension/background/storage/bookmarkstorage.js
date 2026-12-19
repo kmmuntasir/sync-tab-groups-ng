@@ -2,11 +2,11 @@
  * Save the groups as bookmarks for having a back up
  * In : Other bookmarks / Bookmark.ROOT /
  */
-// TODO: TaskManager
 import TaskManager from '../utils/taskManager'
 import Utils from '../utils/utils'
 import LogManager from '../error/logmanager'
 import OptionManager from '../core/optionmanager'
+import GroupManager from '../core/groupmanager'
 
 const BookmarkStorage = {};
 
@@ -20,22 +20,40 @@ BookmarkStorage.getBackupFolderTitle = function() {
 BookmarkStorage.repeatedtask = new TaskManager.RepeatedTask(30000);
 
 
+// Snapshot of the last saved groups: skip the save when nothing changed
+BookmarkStorage.lastSaved = null;
+
 /**
  * Save the groups as bookmarks for having a back up.
- * In : Other bookmarks / Bookmark.ROOT /
- * First create new back up and if succeeded, delete the old backup
- * Use a time out, in order to avoid too many writing in paralel that makes the function not working.
+ * In : Other bookmarks / Bookmark.ROOT / session folder
+ * The new folder is written first; the old one is removed only on success.
+ * Needs the optional "bookmarks" permission: does nothing without it.
  * @param {Array<Group>} groups
+ * @param {boolean} force - save now even if unchanged or throttled
  */
 BookmarkStorage.backUp = function(groups, force=false) {
   // Never do it asynchronously or you can break Firefox
   BookmarkStorage.repeatedtask.add(
     async() => {
       try {
+        if (!chrome.bookmarks) {
+          return "Bookmark.backUp skipped: no permission";
+        }
+        groups = GroupManager.getGroupsWithoutPrivate(groups);
+        const snapshot = JSON.stringify([
+          BookmarkStorage.getBackupFolderTitle(),
+          groups.map(g => [Utils.getGroupTitle(g), g.tabs.map(t => [t.title, t.url])]),
+        ]);
+        if (!force && snapshot === BookmarkStorage.lastSaved) {
+          return "Bookmark.backUp skipped: unchanged";
+        }
         await BookmarkStorage.init();
-        await BookmarkStorage.cleanGroups();
-        await BookmarkStorage.saveGroups(groups);
-
+        const newFolderId = await BookmarkStorage.saveGroups(groups);
+        await BookmarkStorage.cleanGroups(newFolderId);
+        await chrome.bookmarks.update(newFolderId, {
+          title: BookmarkStorage.getBackupFolderTitle(),
+        });
+        BookmarkStorage.lastSaved = snapshot;
         return "Bookmark.backUp done!";
       } catch (e) {
         LogManager.error(e, {args: arguments});
@@ -45,67 +63,51 @@ BookmarkStorage.backUp = function(groups, force=false) {
 }
 
 /**
- * Save the groups as back up bookmarks
- * Format: Other bookmarks / Bookmark.ROOT / Bookmark.BACKUP / Group Title / Each tabs
+ * Save the groups in a new temporary folder
+ * Format: Other bookmarks / Bookmark.ROOT / session folder / Group Title / Each tabs
  * @param {Array<Group>} groups
+ * @returns {string} id of the new folder
  */
 BookmarkStorage.saveGroups = async function(groups) {
-  try {
-    let rootId;
+  const bmRoot = await chrome.bookmarks.create({
+    title: BookmarkStorage.getBackupFolderTitle() + " (saving...)",
+    parentId: BookmarkStorage.ROOT_ID,
+  });
 
-    // 1. Create root
-    const bmRoot = await browser.bookmarks.create({
-      title: BookmarkStorage.getBackupFolderTitle(),
-      parentId: BookmarkStorage.ROOT_ID,
+  for (let g of groups) {
+    const bmGroup = await chrome.bookmarks.create({
+      title: Utils.getGroupTitle(g),
+      parentId: bmRoot.id,
     });
 
-    rootId = bmRoot.id;
-    // For each group
-    for (let g of groups) {
-
-      // 2. Create Group folder
-      const bmGroup = await browser.bookmarks.create({
-        title: Utils.getGroupTitle(g),
-        parentId: rootId,
-      });
-
-      // 3. Create Tabs bookmarks (for is mandatory for keeping order)
-      for (let tab of g.tabs) {
-        await browser.bookmarks.create({
+    // Sequential for keeping the order
+    for (let tab of g.tabs) {
+      try {
+        await chrome.bookmarks.create({
           title: tab.title,
-          index: tab.index,
           url: tab.url,
           parentId: bmGroup.id,
         });
+      } catch (e) {
+        // URL refused by the bookmarks (e.g. javascript:): skip this tab only
       }
-
     }
-
-    return "Bookmark.saveGroups done!";
-  } catch (e) {
-    LogManager.error(e, {args: arguments});
   }
+  return bmRoot.id;
 }
 
 /**
- * Delete the previous bookmarks backup folder in Bookmark.ROOT
+ * Delete the previous backups of this session folder in Bookmark.ROOT
+ * @param {string} keepId - the new backup folder
  */
-BookmarkStorage.cleanGroups = async function() {
-  try {
-    const bookmarks_groups = await browser.bookmarks.getSubTree(
-      BookmarkStorage.ROOT_ID
-    );
-
-    const folderTitle = BookmarkStorage.getBackupFolderTitle();
-    for (let b of bookmarks_groups[0].children) {
-      if (b.title === folderTitle) {
-        await browser.bookmarks.removeTree(b.id);
-      }
+BookmarkStorage.cleanGroups = async function(keepId) {
+  const [root] = await chrome.bookmarks.getSubTree(BookmarkStorage.ROOT_ID);
+  const folderTitle = BookmarkStorage.getBackupFolderTitle();
+  for (let b of root.children || []) {
+    if (b.id !== keepId && !b.url
+        && (b.title === folderTitle || b.title === folderTitle + " (saving...)")) {
+      await chrome.bookmarks.removeTree(b.id);
     }
-
-    return "Bookmark.cleanGroups done!";
-  } catch (e) {
-    LogManager.error(e, {args: arguments});
   }
 }
 
@@ -115,13 +117,13 @@ BookmarkStorage.cleanGroups = async function() {
  */
 BookmarkStorage.init = async function() {
   try {
-    const searchResults = await browser.bookmarks.search({
+    const searchResults = await chrome.bookmarks.search({
       title: BookmarkStorage.ROOT,
     });
     const folderResult = searchResults.find(bm => !bm.url);
 
     if (!folderResult) {
-      const folder = await browser.bookmarks.create({
+      const folder = await chrome.bookmarks.create({
         title: BookmarkStorage.ROOT,
       });
       BookmarkStorage.ROOT_ID = folder.id;

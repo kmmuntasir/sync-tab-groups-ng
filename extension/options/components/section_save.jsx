@@ -47,6 +47,7 @@ class SaveSectionStandalone extends React.Component {
         {this.getImportExportSection()}
         {this.getBackUpLocalSection()}
         {this.getBackUpDownloadSection()}
+        {this.getBookmarksSection()}
         {this.getCleaningSection()}
       </div>
     );
@@ -298,6 +299,58 @@ class SaveSectionStandalone extends React.Component {
     );
   }
 
+  // permissions.request must run in the click handler (user gesture)
+  async onBookmarksSyncChange(id, enable) {
+    if (enable && !(await browser.permissions.request({permissions: ["bookmarks"]}))) {
+      return;
+    }
+    this.props.onOptionChange("bookmarks-sync", enable);
+  }
+
+  async onBookmarksSaveNow() {
+    if (await browser.permissions.request({permissions: ["bookmarks"]})) {
+      this.props.onBackUpClick();
+    }
+  }
+
+  getBookmarksSection() {
+    return (
+      <SubSection
+        title={browser.i18n.getMessage("bookmarks_title")}
+        tooltip={
+          <ul>
+            <li>{browser.i18n.getMessage("bookmark_help_folder")}</li>
+            <li>{browser.i18n.getMessage("bookmark_help_moving")}</li>
+            <li>{browser.i18n.getMessage("bookmark_help_session")}</li>
+            <li>{browser.i18n.getMessage("bookmark_help_precaution")}</li>
+          </ul>
+        }
+        content = {
+          <div>
+            <NiceCheckbox
+              checked= {this.props.options.bookmarks.sync}
+              label= {browser.i18n.getMessage("save_bookmarks_automatically")}
+              onCheckChange= {this.onBookmarksSyncChange.bind(this)}
+              id="bookmarks-sync"
+            />
+            <TextInput
+              label={browser.i18n.getMessage("name_session")}
+              help={browser.i18n.getMessage("examples_session")}
+              id="bookmarks-folder"
+              onChange={this.props.onOptionChange}
+              name={this.props.options.bookmarks.folder}
+            />
+            <OptionButton
+              title= {browser.i18n.getMessage("save_now")}
+              onClick= {this.onBookmarksSaveNow.bind(this)}
+              highlight={true}
+            />
+          </div>
+        }
+      />
+    );
+  }
+
   getCleaningSection() {
     return (
       <SubSection
@@ -342,6 +395,7 @@ const SaveSection = (() => {
 })();
 
 SaveSection.propTypes = {
+  onBackUpClick: PropTypes.func,
   options: PropTypes.object.isRequired,
   onOptionChange: PropTypes.func,
   onImportClick: PropTypes.func,

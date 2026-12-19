@@ -35,7 +35,8 @@ OptionManager.updateOption = async function(optionName, optionValue) {
     optionValue = Math.max(1, optionValue);
     break;
   }
-  if (optionValue === undefined || isNaN(optionValue)) {
+  if (optionValue === undefined
+      || (typeof optionValue === "number" && isNaN(optionValue))) {
     return;
   }
 
@@ -55,6 +56,9 @@ OptionManager.updateOption = async function(optionName, optionValue) {
     break;
   case "groups-removeEmptyGroup":
     OptionManager.onRemoveEmptyGroupChange();
+    break;
+  case "bookmarks-sync":
+    OptionManager.onBookmarksSyncChange(optionValue);
     break;
   case "popup-theme":
     OptionManager.applyIconTheme();
@@ -177,6 +181,24 @@ OptionManager.onShowGroupTitleInWindowChange = function(addTitle) {
  * Change the popup icon according to the preferences
  * @param {boolean} theme - color to apply
  */
+// The "bookmarks" permission is optional: the options page asks for it
+// before enabling; it is given back when the user disables the feature.
+OptionManager.onBookmarksSyncChange = function(enable) {
+  if (enable) {
+    ExtensionStorageManager.Bookmark.backUp(GroupManager.getCopy(), true);
+  } else {
+    chrome.permissions.remove({permissions: ["bookmarks"]}).catch(() => {});
+  }
+}
+
+// Permission removed from chrome://extensions: turn the feature off
+OptionManager.onPermissionsRemoved = function({permissions=[]}) {
+  if (permissions.includes("bookmarks") && OptionManager.options.bookmarks.sync) {
+    OptionManager.updateOption("bookmarks-sync", false);
+    Utils.sendMessage("Option:Changed", {options: OptionManager.options});
+  }
+}
+
 // True when the browser/OS is in dark mode, reported by the offscreen document
 OptionManager.systemDark = false;
 

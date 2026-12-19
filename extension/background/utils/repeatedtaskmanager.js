@@ -55,9 +55,12 @@ RepeatedTaskManager.prototype.add = async function(delayedFunction, force = fals
       this.delayedTasks[refId] = setTimeout(async() => {
         // If asked while waiting, do it now
         if (this.queuing) {
+          // Run the latest task asked, not the first one (stale arguments)
+          const next = this.queuedFunction || delayedFunction;
           this.queuing = false;
+          this.queuedFunction = undefined;
           this.remove(refId);
-          this.add(delayedFunction);
+          this.add(next);
         } else {
           this.remove(refId);
         }
@@ -65,6 +68,7 @@ RepeatedTaskManager.prototype.add = async function(delayedFunction, force = fals
       // Already done; add it to the queue
     } else {
       this.queuing = true;
+      this.queuedFunction = delayedFunction;
     }
   } catch (e) {
     this.remove(refId);

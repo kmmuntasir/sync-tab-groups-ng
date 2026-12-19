@@ -30,6 +30,11 @@ The UI and the features are unchanged.
 - Theme: **System** (default), **Light** or **Dark**, in **Preferences > Interface**. It applies to
   every page of the extension and to the toolbar icon. It replaces the old "white icon" option.
   Translated in all the bundled languages.
+- Bookmarks backup, off by default, in **Preferences > Groups > Bookmarks**. It saves the groups
+  in `Other bookmarks/SyncTabGroups/<session name>`, automatically when they change and with
+  **Save Now**. The `bookmarks` permission is optional: Chrome asks for it only when you turn the
+  feature on, and the extension gives it back when you turn it off. The new backup is written
+  before the old one is removed.
 
 ## Install from source
 

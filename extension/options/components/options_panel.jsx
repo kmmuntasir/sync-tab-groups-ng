@@ -35,8 +35,7 @@ class OptionsPanel extends React.Component {
           onRemoveBackUp={this.props.onRemoveBackUp}
           onImportBackUp={this.props.onImportBackUp}
           onExportBackUp={this.props.onExportBackUp}
-          /* TODO: end of bookmark auto-save
-         onBackUpClick: this.props.onBackUpClick*//>
+          onBackUpClick={this.props.onBackUpClick}/>
         <AboutSection
           selected={this.props.selected}/>
       </div>

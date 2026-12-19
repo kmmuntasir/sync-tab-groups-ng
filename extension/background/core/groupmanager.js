@@ -1029,11 +1029,9 @@ GroupManager.store = function() {
     return;
   }
   ExtensionStorageManager.Local.saveGroups(GroupManager.getCopy());
-  /* TODO - end of bookmark auto-save
   if (OptionManager.options.bookmarks.sync) {
     ExtensionStorageManager.Bookmark.backUp(GroupManager.getCopy());
   }
-  */
 }
 
 GroupManager.initGroupManagerEventListener = function() {

@@ -92,6 +92,8 @@ Events.Windows.initWindowsEventListener();
 Events.Commands.initCommandsEventListener();
 ContextMenu.initContextMenusListeners();
 
+chrome.permissions.onRemoved.addListener(Ready.wait(OptionManager.onPermissionsRemoved));
+
 browser.runtime.onMessage.addListener(Ready.wait(Messenger.Groups.popupMessenger));
 browser.runtime.onMessage.addListener(Ready.wait(Messenger.Options.optionMessenger));
 browser.runtime.onMessage.addListener(Ready.wait(Messenger.Selector.selectorMessenger));
