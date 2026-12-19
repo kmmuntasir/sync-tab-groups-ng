@@ -35,4 +35,6 @@ By contributing you agree your work is licensed under the MIT License.
 
 ## Releases
 
-Maintainers: Actions → **Release** → Run workflow, with `patch`, `minor`, `major` or `x.y.z`. Commit subjects like `feat: ...` and `fix: ...` become changelog entries. A version already present in `CHANGELOG.md` is used as written.
+Maintainers: Actions → **Release** → Run workflow, with `patch`, `minor`, `major` or `x.y.z`. Commit subjects like `feat: ...` and `fix: ...` become changelog entries. An `## [Unreleased]` section in `CHANGELOG.md` is used instead, renamed to the new version with the release date. A version already present is used as written.
+
+The first release keeps the current version: run it with `0.9.0`.

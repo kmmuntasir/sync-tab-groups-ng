@@ -3,9 +3,9 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [0.9.0] - 2026-12-20
+## [Unreleased]
 
-First release of the fork. Based on [Sync Tab Groups](https://github.com/Morikko/sync-tab-groups) 0.8.2 by Eric Masseran (Morikko).
+First release of Sync Tab Groups Next Generation (NG), a fork of the original extension. Based on [Sync Tab Groups](https://github.com/Morikko/sync-tab-groups) 0.8.2 by Eric Masseran (Morikko).
 
 ### Added
 - Sync across devices (Preferences > Sync, off by default): per-device profiles, sync with another device or import a copy, conflict copies. Storage: browser sync, Google Drive, bookmarks or a local folder.

@@ -1,11 +1,11 @@
-# Sync Tab Groups NG
+# Sync Tab Groups Next Generation
 
 [![CI](https://github.com/kmmuntasir/sync-tab-groups-ng/actions/workflows/ci.yml/badge.svg)](https://github.com/kmmuntasir/sync-tab-groups-ng/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Manage your tabs in groups, one window per group. Switch to a group and its tabs open in the
-window; switch away and they close but stay saved. Search, back up and sync your groups across
-devices.
+**Sync Tab Groups Next Generation** (Sync Tab Groups NG) manages your tabs in groups, one window
+per group. Switch to a group and its tabs open in the window; switch away and they close but stay
+saved. Search, back up and sync your groups across devices.
 
 This is a fork of [Sync Tab Groups](https://github.com/Morikko/sync-tab-groups) by
 [Eric Masseran (Morikko)](https://github.com/Morikko), ported to Manifest V3 so it runs on current
@@ -15,6 +15,14 @@ for the extension goes to its original author. Read the story of the project in
 [the article about Sync Tab Groups](https://medium.com/@Morikko/the-story-of-sync-tab-groups-the-web-extension-for-managing-your-tabs-d40ebb1079ec).
 
 **[User guide](https://kmmuntasir.github.io/sync-tab-groups-ng/)**
+
+| Groups in the menu | Dark theme | Search |
+| --- | --- | --- |
+| ![Groups in the menu](docs/screenshots/popup-expanded-light.png) | ![Dark theme](docs/screenshots/popup-expanded-dark.png) | ![Search](docs/screenshots/popup-search-light.png) |
+
+| Groups Manager | Sync across devices |
+| --- | --- |
+| ![Groups Manager](docs/screenshots/manager-light.png) | ![Sync settings](docs/screenshots/sync-light.png) |
 
 ## Install
 

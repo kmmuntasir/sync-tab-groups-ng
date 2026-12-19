@@ -17,7 +17,7 @@ The OAuth redirect URI contains the extension ID, so the ID must not change.
 ## 2. Create the OAuth client
 
 1. Open <https://console.cloud.google.com/> and create a project, for example
-   `Sync Tab Groups NG`.
+   `Sync Tab Groups NG` (project names are limited to 30 characters).
 2. **APIs & Services > Library**: enable the **Google Drive API**.
 3. **APIs & Services > OAuth consent screen**:
    - User type: **External**.

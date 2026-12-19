@@ -4,7 +4,7 @@ Copy each block into the matching dashboard field.
 
 ## Description
 
-Sync Tab Groups NG ties each browser window to a named group of tabs. Switch to a group and its tabs open in the window; switch away and they close but stay saved, ready to come back later.
+Sync Tab Groups Next Generation (NG) ties each browser window to a named group of tabs. Switch to a group and its tabs open in the window; switch away and they close but stay saved, ready to come back later.
 
 It is a Manifest V3 port of Sync Tab Groups by Eric Masseran (Morikko), for Chrome and other Chromium browsers.
 
@@ -42,6 +42,15 @@ Organize the user's browser tabs in named groups, one group per window, so they 
 - Data handled: web history (the addresses and titles of the user's tabs), used only for the extension's function.
 - Nothing collected by the developer. The data stays in the browser, or goes to the sync storage the user chooses (their own Google account, Google Drive, bookmarks or folder).
 - Certify: not sold or transferred to third parties; not used for unrelated purposes; not used for creditworthiness or lending.
+
+## Images
+
+- Screenshots (1280x800): `screenshot-1-groups.png` to `screenshot-5-theme.png`, in this order.
+- Small promo tile (440x280): `promo-tile-440x280.png`.
+- Marquee promo tile (1400x560): `marquee-1400x560.png`.
+- Icon: `extension/share/icons/tabspace-active-128.png`.
+
+The demo groups in the screenshots were injected into a test browser; no personal data.
 
 ## Links
 

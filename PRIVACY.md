@@ -2,7 +2,7 @@
 
 _Last updated: 2026-12-20_
 
-**Sync Tab Groups NG** does not collect, transmit or sell any personal data to the developer or any third party. The developer has no server and receives no data.
+**Sync Tab Groups Next Generation** (Sync Tab Groups NG) does not collect, transmit or sell any personal data to the developer or any third party. The developer has no server and receives no data.
 
 ## What the extension stores
 

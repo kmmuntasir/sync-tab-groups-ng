@@ -1,6 +1,7 @@
 // Usage: node scripts/release.js <patch|minor|major|x.y.z>
 // Bumps extension/manifest.json + package.json (and its lock), adds a CHANGELOG.md section built from
-// commit subjects since the last tag (unless that version already has one),
+// commit subjects since the last tag (unless that version already has one, or
+// an "## [Unreleased]" section exists: it is renamed to the version),
 // and writes the section to release-notes.md.
 const fs = require('fs');
 const { execSync } = require('child_process');
@@ -21,7 +22,12 @@ if (['patch', 'minor', 'major'].includes(arg)) {
 if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error(`Bad version: ${version}`);
 
 let changelog = read('CHANGELOG.md');
-if (!changelog.includes(`## [${version}]`)) {
+const date = new Date().toISOString().slice(0, 10);
+if (changelog.includes('## [Unreleased]')) {
+  // Hand-written notes: they become this version's section
+  changelog = changelog.replace('## [Unreleased]', `## [${version}] - ${date}`);
+  fs.writeFileSync('CHANGELOG.md', changelog);
+} else if (!changelog.includes(`## [${version}]`)) {
   let range = '';
   try { range = `${sh('git describe --tags --abbrev=0')}..HEAD`; } catch { /* no tags yet */ }
   const subjects = sh(`git log ${range} --no-merges --pretty=format:%s`).split('\n')
@@ -32,7 +38,6 @@ if (!changelog.includes(`## [${version}]`)) {
     const [type, text] = m ? [m[1].toLowerCase(), m[2]] : ['', s];
     (type === 'feat' ? groups.Added : type === 'fix' ? groups.Fixed : groups.Changed).push(text);
   }
-  const date = new Date().toISOString().slice(0, 10);
   const body = Object.entries(groups).filter(([, v]) => v.length)
     .map(([k, v]) => `### ${k}\n${v.map((t) => `- ${t}`).join('\n')}`).join('\n\n');
   const section = `## [${version}] - ${date}\n\n${body || '- Maintenance release.'}\n\n`;
