@@ -2,7 +2,7 @@ import TAB_CONSTANTS from '../core/TAB_CONSTANTS'
 
 //const browser.windows.WINDOW_ID_NONE = browser.windows.WINDOW_ID_NONE;
 const Utils = {};
-window.Utils = Utils;
+globalThis.Utils = Utils;
 
 /**
  * Show GroupId, Index, WindowId, Position in as group hover in menu
@@ -56,14 +56,14 @@ Utils.getCopy = function(obj) {
  */
 Utils.setBrowserActionIcon = function(icon_type) {
   if (icon_type === true) { // White
-    browser.browserAction.setIcon({
+    browser.action.setIcon({
       path: {
         16: "/share/icons/tabspace-light-16.png",
         32: "/share/icons/tabspace-light-32.png",
       },
     });
   } else if (icon_type === false) { // Black
-    browser.browserAction.setIcon({
+    browser.action.setIcon({
       path: {
         16: "/share/icons/tabspace-16.png",
         32: "/share/icons/tabspace-32.png",
@@ -161,19 +161,6 @@ Utils.hasWindowTitlePreface = () => Utils.isFirefox();
 Utils.hasHideFunction = () =>  browser.tabs.hide != null;
 
 /**
- * Return true if the browser is Chrome
- * @returns {boolean}
- * @deprecated
- */
-Utils.isChrome = function() {
-  if (browser.sessions.getWindowValue == null &&
-    browser.tabs.discard != null) {
-    return true;
-  }
-  return false;
-}
-
-/**
  * Return true if the browser is FF57 or above
  * @returns {boolean}
  * @deprecated
@@ -213,7 +200,7 @@ Utils.extractLazyUrl = function(url="") {
 }
 
 Utils.getPrivilegedURL = function(title, url, favIconUrl) {
-  return browser.extension.getURL(Utils.PRIV_PAGE_URL) + "?" +
+  return browser.runtime.getURL(Utils.PRIV_PAGE_URL) + "?" +
     "title=" + encodeURIComponent(title|| "") +
     "&url=" + encodeURIComponent(url) +
     "&favIconUrl=" + encodeURIComponent(favIconUrl|| "");
@@ -223,7 +210,7 @@ Utils.getDiscardedURL = function(title, url, favIconUrl) {
   if (url === TAB_CONSTANTS.NEW_TAB || url === "about:blank" || url.includes("chrome://newtab")) {
     return url;
   } else {
-    return browser.extension.getURL(Utils.LAZY_PAGE_URL) + "?" +
+    return browser.runtime.getURL(Utils.LAZY_PAGE_URL) + "?" +
       "title=" + encodeURIComponent(title|| "") +
       "&url=" + encodeURIComponent(url) +
       "&favIconUrl=" + encodeURIComponent(favIconUrl|| "");
@@ -463,14 +450,54 @@ Utils.range = function(N) {
 Utils.createGroupsJsonFile = function(groups,{
   prettify=false,
 }={}) {
-  return URL.createObjectURL(new Blob([
+  return Utils.createFileUrl(
     JSON.stringify({
       version: ["syncTabGroups", 1],
       groups: groups,
     }, null, (prettify?2:0)),
-  ], {
-    type: 'application/json',
-  }))
+    'application/json'
+  );
+}
+
+/**
+ * Return a blob URL for downloads.download
+ * MV3 service worker has no URL.createObjectURL: ask the offscreen document
+ * @returns {Promise<string>}
+ */
+Utils.createFileUrl = async function(content, mimeType) {
+  if (typeof URL.createObjectURL === "function") {
+    return URL.createObjectURL(new Blob([content], {type: mimeType}));
+  }
+  const path = "offscreen/offscreen.html";
+  if (!(await chrome.offscreen.hasDocument())) {
+    try {
+      await chrome.offscreen.createDocument({
+        url: path,
+        reasons: ["BLOBS"],
+        justification: "Create the file for the groups export and backups",
+      });
+    } catch (e) {
+      // Created meanwhile by a concurrent call
+      if (!(await chrome.offscreen.hasDocument())) throw e;
+    }
+  }
+  return chrome.runtime.sendMessage({
+    target: "offscreen",
+    type: "createBlobUrl",
+    content,
+    mimeType,
+  });
+}
+
+Utils.revokeFileUrl = function(url) {
+  if (typeof URL.revokeObjectURL === "function") {
+    return URL.revokeObjectURL(url);
+  }
+  return chrome.runtime.sendMessage({
+    target: "offscreen",
+    type: "revokeBlobUrl",
+    url,
+  });
 }
 
 /**

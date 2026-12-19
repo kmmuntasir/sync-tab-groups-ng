@@ -3,7 +3,7 @@ import GroupManager from './groupmanager'
 import SELECTOR_TYPE from './SELECTOR_TYPE'
 
 const ImportSelector = {};
-window.ImportSelector = ImportSelector
+globalThis.ImportSelector = ImportSelector
 
 ImportSelector.WINDOW_ID = browser.windows.WINDOW_ID_NONE;
 
@@ -24,7 +24,7 @@ ImportSelector.onOpenGroupsSelector = async function({
   if (groups.length === 0 && !force) {
     browser.notifications.create({
       "type": "basic",
-      "iconUrl": browser.extension.getURL("/share/icons/tabspace-active-64.png"),
+      "iconUrl": browser.runtime.getURL("/share/icons/tabspace-active-64.png"),
       "title": type + " " + title,
       "message": "The group list was empty...",
       "eventTime": 4000,
@@ -34,7 +34,7 @@ ImportSelector.onOpenGroupsSelector = async function({
   if (GroupManager.checkCorruptedGroups(groups)) {
     browser.notifications.create({
       "type": "basic",
-      "iconUrl": browser.extension.getURL("/share/icons/tabspace-active-64.png"),
+      "iconUrl": browser.runtime.getURL("/share/icons/tabspace-active-64.png"),
       "title": type + " " + title,
       "message": "The group list is corrupted... It is impossible to load it.",
       "eventTime": 4000,
@@ -43,19 +43,21 @@ ImportSelector.onOpenGroupsSelector = async function({
   }
 
   const preUrl = Utils.SELECTOR_PAGE_URL
-  + "?title=" + type + " " + title
-  + "&type=" + type;
-  const url = browser.extension.getURL(
+  + "?title=" + encodeURIComponent(type + " " + title)
+  + "&type=" + encodeURIComponent(type);
+  const url = browser.runtime.getURL(
     preUrl
   );
 
-  let height = (window.screen.availHeight - 100);
+  // MV3 service worker has no window.screen: center on the focused window
+  const screen = await browser.windows.getLastFocused();
+  let height = (screen.height - 100);
   const windowInfo = {
     height,
-    width: Math.min(window.screen.availWidth, 850),
-    top: 50,
-    left: Math.round((window.screen.availWidth
-      - Math.min(window.screen.availWidth, 850))/2),
+    width: Math.min(screen.width, 850),
+    top: screen.top + 50,
+    left: screen.left + Math.round((screen.width
+      - Math.min(screen.width, 850))/2),
   };
 
   ImportSelector.groups = GroupManager.getGroupsWithoutPrivate(

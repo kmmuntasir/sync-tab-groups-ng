@@ -6,9 +6,11 @@ import LogManager from '../error/logmanager'
 import OptionManager from '../core/optionmanager'
 import GroupManager from '../core/groupmanager'
 import OPTION_CONSTANTS from '../core/OPTION_CONSTANTS'
+import BACKUP_LOCATION from './BACKUP_LOCATION'
 
 const BackupStorage = {};
 
+BackupStorage.LOCATION = BACKUP_LOCATION;
 BackupStorage.TIMERS = Utils.setObjectPropertiesWith(OPTION_CONSTANTS.TIMERS(), undefined);
 
 
@@ -70,7 +72,7 @@ BackupStorage.backup = async function(time, groups=GroupManager.groups) {
       return;
     }
 
-    let url = Utils.createGroupsJsonFile(
+    let url = await Utils.createGroupsJsonFile(
       GroupManager.getGroupsWithoutPrivate(groups)
     );
 
@@ -87,7 +89,7 @@ BackupStorage.backup = async function(time, groups=GroupManager.groups) {
     await browser.downloads.erase({
       id: id,
     });
-    URL.revokeObjectURL(url);
+    Utils.revokeFileUrl(url);
   } catch (e) {
     LogManager.error(e, {args: arguments});
   }

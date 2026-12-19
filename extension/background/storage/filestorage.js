@@ -19,7 +19,7 @@ FileStorage.downloadGroups = async function(groups) {
     });
 
     let d = new Date();
-    let url = Utils.createGroupsJsonFile(export_groups, {prettify: true});
+    let url = await Utils.createGroupsJsonFile(export_groups, {prettify: true});
     let filename = "syncTabGroups-manual-" + d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + "-" + ("0" + d.getHours()).slice(-2) + ("0" + d.getMinutes()).slice(-2) + ("0" + d.getSeconds()).slice(-2) + ".json";
 
     let id = await browser.downloads.download({
@@ -30,7 +30,7 @@ FileStorage.downloadGroups = async function(groups) {
 
     await Utils.waitDownload(id);
 
-    URL.revokeObjectURL(url);
+    Utils.revokeFileUrl(url);
     return true;
 
   } catch (e) {
@@ -61,7 +61,7 @@ FileStorage.importGroupsFromFile = function(content_file) {
   } catch (e) {
     browser.notifications.create({
       "type": "basic",
-      "iconUrl": browser.extension.getURL("/share/icons/tabspace-active-64.png"),
+      "iconUrl": browser.runtime.getURL("/share/icons/tabspace-active-64.png"),
       "title": "Impossible to read the file",
       "message": e.message,
       "eventTime": 4000,

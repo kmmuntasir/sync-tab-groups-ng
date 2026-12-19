@@ -86,7 +86,7 @@ import OPTION_CONSTANTS from '../core/OPTION_CONSTANTS'
 import TAB_CONSTANTS from '../core/TAB_CONSTANTS'
 
 const GroupManager = {};
-window.GroupManager = GroupManager;
+globalThis.GroupManager = GroupManager;
 
 GroupManager.setTabIsHidden = function(tabId, hiddenValue, groups=GroupManager.groups) {
   const tab = groups.map(group => group.tabs)
@@ -714,6 +714,9 @@ GroupManager.updateAllOpenedGroups = async function() {
  * @param {string} title - the new title
  */
 GroupManager.renameGroup = function(groupIndex, title) {
+  if (groupIndex === -1 || !GroupManager.groups[groupIndex]) {
+    return;
+  }
   GroupManager.groups[groupIndex].title = title;
 
   if (GroupManager.groups[groupIndex].windowId !== browser.windows.WINDOW_ID_NONE) {
@@ -818,7 +821,7 @@ GroupManager.addGroups = function(newGroups, {
   if (showNotification) {
     browser.notifications.create({
       "type": "basic",
-      "iconUrl": browser.extension.getURL("/share/icons/tabspace-active-64.png"),
+      "iconUrl": browser.runtime.getURL("/share/icons/tabspace-active-64.png"),
       "title": "Import Groups succeeded",
       "message": newGroups.length + " groups imported.",
       "eventTime": 4000,
@@ -898,10 +901,11 @@ GroupManager.removeEmptyGroup = function({
  * @returns {boolean}
  */
 GroupManager.isGroupIndexInOpenWindow = function(groupIndex) {
-  if (GroupManager.groups[groupIndex].windowId !== browser.windows.WINDOW_ID_NONE)
+  if (groupIndex > -1 && GroupManager.groups[groupIndex] && GroupManager.groups[groupIndex].windowId !== browser.windows.WINDOW_ID_NONE) {
     return true;
-  else
+  } else {
     return false;
+  }
 }
 
 /**
@@ -936,11 +940,30 @@ GroupManager.createUniqueGroupId = function(groups=GroupManager.groups) {
  * Get the saved groups if exist else set empty array
  * @returns {Promise}
  */
-GroupManager.init = async function() {
+GroupManager.init = async function({restart=false}={}) {
   try {
     // 1. Set the data
     let groups = await ExtensionStorageManager.Local.loadGroups();
     GroupManager.groups = GroupManager.check_integrity(groups);
+
+    if (restart) {
+      // MV3: the service worker was stopped and restarted in the same browser
+      // session. Window ids are still valid, so keep the stored bindings
+      // instead of guessing them again from the tabs.
+      const openWindowIds = new Set(
+        (await browser.windows.getAll()).map(w => w.id)
+      );
+      for (const group of GroupManager.groups) {
+        if (!openWindowIds.has(group.windowId)) {
+          group.windowId = browser.windows.WINDOW_ID_NONE;
+        }
+      }
+      // Catch up the changes the last throttled store() may have missed
+      await GroupManager.updateAllOpenedGroups();
+      GroupManager.initGroupManagerEventListener();
+      GroupManager.eventlistener.fire(GroupManager.EVENT_PREPARE);
+      return "GroupManager.init done";
+    }
 
     const previously_open_group = []
     for (let i=0; i<GroupManager.groups.length; i++) {
@@ -962,7 +985,7 @@ GroupManager.init = async function() {
       if (group.windowId === -1) {
         browser.notifications.create(null, {
           "type": "basic",
-          "iconUrl": browser.extension.getURL("/share/icons/tabspace-active-64.png"),
+          "iconUrl": browser.runtime.getURL("/share/icons/tabspace-active-64.png"),
           "title": "Fail to find the window",
           "message": `For the group previously opened named "${Utils.getGroupTitle(group)}".You might check your groups to avoid data loss.`,
         });

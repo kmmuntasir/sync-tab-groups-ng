@@ -4,12 +4,10 @@
       "@babel/preset-env",
       {
         "targets": {
-          "chrome": "56",
-          "firefox": "56"
+          "chrome": "116"
         }
       }
     ],
     "@babel/preset-react"
   ]
 }
-

@@ -26,7 +26,7 @@ env.specFilter = function(spec) {
 
 let currentWindowOnload = window.onload;
 
-window.onload = async function() {
+globalThis.onload = async function() {
   await waitInit;
 
   if (currentWindowOnload) {

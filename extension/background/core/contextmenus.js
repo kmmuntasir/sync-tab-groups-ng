@@ -4,6 +4,7 @@ import GroupManager from '../core/groupmanager'
 import TabManager from '../core/tabmanager/tabManager'
 import BackgroundHelper from '../core/backgroundHelper'
 import TaskManager from '../utils/taskManager'
+import Ready from '../utils/ready'
 
 import readJsonFile from '../utils/readJsonFile'
 import getGroupIndexSortedByPosition from './getGroupIndexSortedByPosition'
@@ -33,7 +34,9 @@ ContextMenu.createMoveTabMenu = async function() {
     for (let id of ContextMenu.MoveTabMenuIds) {
       try {
         await browser.contextMenus.remove(id);
-      } catch (e) {return}
+      } catch (e) {
+        // Ignore if already removed
+      }
     }
     await Utils.wait(100)
     ContextMenu.MoveTabMenuIds.length = 0;
@@ -148,7 +151,7 @@ ContextMenu.createSpecialActionMenu = function() {
   let contextManageGroups = {
     id: ContextMenu.SpecialActionMenu_ID + "manage_groups",
     title: browser.i18n.getMessage("group_manager"),
-    contexts: ['browser_action'],
+    contexts: ['action'],
 
   };
   if (Utils.isFirefox()) {
@@ -162,7 +165,7 @@ ContextMenu.createSpecialActionMenu = function() {
   let contextExportGroups = {
     id: ContextMenu.SpecialActionMenu_ID + "export_groups",
     title: browser.i18n.getMessage("export_groups"),
-    contexts: ['browser_action'],
+    contexts: ['action'],
   };
   if (Utils.isFirefox()) {
     contextExportGroups.icons = {
@@ -175,7 +178,7 @@ ContextMenu.createSpecialActionMenu = function() {
   let contextBackUp = {
     id: ContextMenu.SpecialActionMenu_ID + "backup",
     title: browser.i18n.getMessage("contextmenu_backup"),
-    contexts: ['browser_action'],
+    contexts: ['action'],
   };
   if (Utils.isFirefox()) {
     contextBackUp.icons = {
@@ -188,7 +191,7 @@ ContextMenu.createSpecialActionMenu = function() {
   browser.contextMenus.create({
     id: ContextMenu.SpecialActionMenu_ID + "import_groups",
     title: browser.i18n.getMessage("import_groups"),
-    contexts: ['browser_action'],
+    contexts: ['action'],
     icons: {
       "64": "/share/icons/download-64.png",
       "32": "/share/icons/download-32.png"
@@ -199,7 +202,7 @@ ContextMenu.createSpecialActionMenu = function() {
   browser.contextMenus.create({
     id: ContextMenu.SpecialActionMenu_ID + "save_bookmarks_groups",
     title: browser.i18n.getMessage("save_bookmarks_groups"),
-    contexts: ['browser_action'],
+    contexts: ['action'],
     icons: {
       "64": "/share/icons/star-64.png",
       "32": "/share/icons/star-32.png"
@@ -210,7 +213,7 @@ ContextMenu.createSpecialActionMenu = function() {
   let contextOpenPreferences = {
     id: ContextMenu.SpecialActionMenu_ID + "open_preferences",
     title: browser.i18n.getMessage("contextmenu_preferences"),
-    contexts: ['browser_action'],
+    contexts: ['action'],
   };
   if (Utils.isFirefox()) {
     contextOpenPreferences.icons = {
@@ -224,7 +227,7 @@ ContextMenu.createSpecialActionMenu = function() {
   let contextGuide = {
     id: ContextMenu.SpecialActionMenu_ID + "guide",
     title: browser.i18n.getMessage("options_guide"),
-    contexts: ['browser_action'],
+    contexts: ['action'],
   };
   if (Utils.isFirefox()) { // Incompatible Chrome: "tab" in context menus
     contextGuide.icons = {
@@ -238,7 +241,7 @@ ContextMenu.createSpecialActionMenu = function() {
     let contextTestPreferences = {
       id: ContextMenu.SpecialActionMenu_ID + "open_tests",
       title: "Tests",
-      contexts: ['browser_action'],
+      contexts: ['action'],
     };
     browser.contextMenus.create(contextTestPreferences);
   }
@@ -291,7 +294,7 @@ ContextMenu.SpecialActionMenuListener = function(info, tab) {
       BackgroundHelper.onOpenSettings();
       break;
     case "manage_groups":
-      Utils.openUrlOncePerWindow(browser.extension.getURL(
+      Utils.openUrlOncePerWindow(browser.runtime.getURL(
         "/manage/manage-groups.html"
       ));
       break;
@@ -303,7 +306,7 @@ ContextMenu.SpecialActionMenuListener = function(info, tab) {
       break;
     case "open_tests":
       Utils.openUrlOncePerWindow(
-        browser.extension.getURL("/tests/test-page/test-page.html"),
+        browser.runtime.getURL("/tests/test-page/test-page.html"),
         true,
       );
       break;
@@ -311,9 +314,15 @@ ContextMenu.SpecialActionMenuListener = function(info, tab) {
   }
 };
 
-ContextMenu.initContextMenus = function() {
-  browser.contextMenus.onClicked.addListener(ContextMenu.SpecialActionMenuListener);
-  browser.contextMenus.onClicked.addListener(ContextMenu.MoveTabMenuListener);
+// Must be called synchronously at the service worker top level (MV3)
+ContextMenu.initContextMenusListeners = function() {
+  browser.contextMenus.onClicked.addListener(Ready.wait(ContextMenu.SpecialActionMenuListener));
+  browser.contextMenus.onClicked.addListener(Ready.wait(ContextMenu.MoveTabMenuListener));
+}
+
+ContextMenu.initContextMenus = async function() {
+  // Menus survive service worker restarts: start clean to avoid duplicate ids
+  await browser.contextMenus.removeAll();
   ContextMenu.createMoveTabMenu();
   ContextMenu.createSpecialActionMenu();
 

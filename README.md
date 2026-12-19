@@ -1,4 +1,52 @@
-# The project is no more maintained
+# Sync Tab Groups NG
+
+Manifest V3 port of Sync Tab Groups.
+
+This is a fork of [Sync Tab Groups](https://github.com/Morikko/sync-tab-groups) by
+[Eric Masseran (Morikko)](https://github.com/Morikko), ported to Manifest V3 so it installs and
+runs on current Chrome and other Chromium browsers (Chromium, Brave, Edge, Thorium, Vivaldi...).
+The original extension is MV2, which current Chrome no longer runs.
+
+All the credit for the extension goes to its original author. Read the story of the project in
+[the article about Sync Tab Groups](https://medium.com/@Morikko/the-story-of-sync-tab-groups-the-web-extension-for-managing-your-tabs-d40ebb1079ec).
+The UI and the features are unchanged.
+
+## What changed
+
+- `manifest_version` 3: `action`, service worker background, Firefox-only keys and the
+  `tabHide` permission removed, 16/48/128 icons added.
+- Service worker lifecycle: listeners are registered at top level and wait for the groups to
+  load; a worker restart keeps the window/group bindings (`storage.session` flag) instead of
+  guessing them again; a keep-alive stops Chrome from unloading the in-memory state.
+- Downloads (export, backups, logs): the blob is created in an offscreen document, because
+  service workers have no `URL.createObjectURL`.
+- Build: webpack 5, dart-sass, Babel targeting Chrome 116, `webextension-polyfill` 0.12.
+  It builds on current Node.js.
+- Bug fixes from the [tabs-superpower](https://github.com/officialmmt/tabs-superpower) fork
+  by Melih (MIT), commit `af5899f`.
+
+## Install from source
+
+1. Run `npm install`, then `npm run release`.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select `release/build`.
+
+`release/sync-tab-groups.zip` is the package to upload to the Chrome Web Store.
+
+To move your groups from the old extension, import a JSON export or a backup file of the old
+version in **Preferences > Groups > Import**.
+
+## Known limits
+
+- The Jasmine test pages (`npm run build`, dev mode) still use `getBackgroundPage()`, which MV3
+  does not have. They do not run.
+- Firefox is not a target of this port.
+
+---
+
+# Original README
+
+## The project is no more maintained
 
 Although I used it a lot, I feel less and less need for such an advanced way to manage my tabs. Aside from my full-time job, I have not much time left to put in this project. 
 

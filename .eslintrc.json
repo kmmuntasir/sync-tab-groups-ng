@@ -13,11 +13,18 @@
     "jasmine": true
   },
   "parser": "babel-eslint",
-  "plugins": ["import", "jsdoc", "react", "jasmine"],
+  "plugins": [
+    "import",
+    "jsdoc",
+    "react",
+    "jasmine"
+  ],
   "globals": {
     "browser": true,
     "process": true,
-    "$": true
+    "$": true,
+    "chrome": true,
+    "globalThis": true
   },
   "settings": {
     "import/resolver": {
@@ -27,6 +34,9 @@
           ".jsx"
         ]
       }
+    },
+    "react": {
+      "version": "16.6"
     }
   },
   "extends": [
@@ -43,11 +53,10 @@
     "jsdoc/require-returns-description": 1,
     "jsdoc/require-returns-type": 1,
     "jsdoc/check-types": 1,
-
     "react/prop-types": 0,
-
     "import/no-unresolved": [
-      2, {
+      2,
+      {
         "commonjs": true,
         "ignore": [
           "mailparser|nodemailer"
@@ -79,11 +88,7 @@
       "unix"
     ],
     "keyword-spacing": [
-      "error",
-      {
-        "before": true,
-        "after": true
-      }
+      "error"
     ],
     "space-before-function-paren": [
       "error",
@@ -94,17 +99,18 @@
       "never"
     ],
     "no-unused-vars": [
-      "error", {
+      "error",
+      {
         "vars": "all",
         "args": "none"
       }
     ],
     "space-before-blocks": [
-      "error",
-      "always"
+      "error"
     ],
     "key-spacing": [
-      "error", {
+      "error",
+      {
         "beforeColon": false,
         "afterColon": true,
         "mode": "strict"
@@ -178,10 +184,33 @@
       "error",
       {
         "groups": [
-            ["&", "|", "^", "~", "<<", ">>", ">>>"],
-            ["==", "!=", "===", "!==", ">", ">=", "<", "<="],
-            ["&&", "||"],
-            ["in", "instanceof"]
+          [
+            "&",
+            "|",
+            "^",
+            "~",
+            "<<",
+            ">>",
+            ">>>"
+          ],
+          [
+            "==",
+            "!=",
+            "===",
+            "!==",
+            ">",
+            ">=",
+            "<",
+            "<="
+          ],
+          [
+            "&&",
+            "||"
+          ],
+          [
+            "in",
+            "instanceof"
+          ]
         ],
         "allowSamePrecedence": true
       }
@@ -206,24 +235,9 @@
     "no-label-var": [
       "error"
     ],
-    "brace-style": [
-      "error",
-      "1tbs",
-      { "allowSingleLine": true }
-    ],
-    "implicit-arrow-linebreak":
-    [
+    "implicit-arrow-linebreak": [
       "error",
       "beside"
-    ],
-    "keyword-spacing": [
-      "error"
-    ],
-    "space-before-blocks": [
-      "error"
-    ],
-    "space-before-function-paren": [
-      "error", "never"
     ],
     "no-whitespace-before-property": [
       "error"
@@ -252,7 +266,9 @@
     ],
     "max-depth": [
       "error",
-      { "max": 5 }
+      {
+        "max": 5
+      }
     ],
     "no-use-before-define": [
       "error"

@@ -1,27 +1,16 @@
 const path = require('path');
-const webpack = require('webpack');
-const merge = require('webpack-merge');
+const {merge} = require('webpack-merge');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 
 const devConfig = require('./webpack.dev.config');
 const prodConfig = require('./webpack.prod.config');
 
-function copy(path) {
-  return {
-    from: path,
-    to: path,
-  };
-}
-
-function multipleCopy(...paths) {
-  return paths.map(copy);
-}
-
 const config = {
   context: path.resolve(__dirname, './extension'),
   entry: {
-    'background': './background/background.js',
+    // The MV3 service worker loads a single file: bundle the polyfill in it
+    'background': ['webextension-polyfill-global', './background/background.js'],
     'popup/popup': './popup/popup.js',
     'options/option-page': './options/option-page.js',
     'manage/manage-groups': './manage/manage-groups-controller.jsx',
@@ -29,25 +18,28 @@ const config = {
     'tabpages/privileged-tab/privileged-tab': './tabpages/privileged-tab/privileged-tab.jsx',
     'tabpages/selector-groups/selector-groups-controller': './tabpages/selector-groups/selector-groups-controller.jsx',
     'tabpages/shortcut-help/shortcut-help': './tabpages/shortcut-help/shortcut-help.jsx',
+    'offscreen/offscreen': './offscreen/offscreen.js',
   },
   output: {
     filename: '[name].js',
-    sourceMapFilename: '[name].js.map',
+    // Extension pages may load from any folder: no automatic publicPath
+    publicPath: '/',
   },
   resolve: {
     extensions: ['.js', '.jsx'],
+    alias: {
+      'webextension-polyfill-global': path.resolve(__dirname, './extension/background/polyfill-global.js'),
+    },
   },
+  performance: {hints: false},
   watchOptions: {
     ignored: /node_modules/,
   },
   optimization: {
     minimizer: [
       new TerserPlugin({
-        cache: true,
         parallel: true,
-        sourceMap: true,
         terserOptions: {
-          ecma: 8,
           compress: {
             drop_console: true,
           },
@@ -65,51 +57,44 @@ const config = {
       {
         test: /\.(scss|css)$/,
         use: [
-          require.resolve('style-loader'),
-          //MiniCssExtractPlugin.loader,
+          'style-loader',
+          'css-loader',
           {
-            loader: require.resolve('css-loader'),
-          },
-          {
-            loader: require.resolve('sass-loader'),
+            loader: 'sass-loader',
+            options: {
+              // font-awesome 4 scss uses the legacy @import/division syntax
+              sassOptions: {quietDeps: true, silenceDeprecations: ['import', 'global-builtin', 'slash-div', 'color-functions']},
+            },
           },
         ],
       },
       {
-        test: /.(ttf|otf|eot|svg|woff(2)?)(\?[a-z0-9]+)?$/,
-        use: [{
-          loader: 'file-loader',
-          options: {
-            name: '[name].[ext]',
-            outputPath: '/fonts/',
-            publicPath: '/fonts/',
-          },
-        }],
+        test: /\.(ttf|otf|eot|svg|woff2?)(\?[a-z0-9=.]+)?$/,
+        type: 'asset/resource',
+        generator: {
+          filename: 'fonts/[name][ext]',
+        },
       },
     ],
   },
   plugins: [
-    new CopyWebpackPlugin(
-      multipleCopy('_locales', 'manifest.json')
-        .concat([
-          {from: '**/*.html'},
-          {from: '**/*.css'},
-          {from: '**/*.png'},
-        ])
-    ),
+    new CopyWebpackPlugin({
+      patterns: [
+        {from: '_locales', to: '_locales'},
+        {from: 'manifest.json', to: 'manifest.json'},
+        {from: '**/*.html', globOptions: {ignore: ['**/tests/**']}},
+        {from: '**/*.css', globOptions: {ignore: ['**/tests/**']}},
+        {from: '**/*.png'},
+        {
+          from: path.resolve(__dirname, 'node_modules/webextension-polyfill/dist/browser-polyfill.min.js'),
+          to: 'lib/browser-polyfill.js',
+        },
+      ],
+    }),
   ],
 };
 
 module.exports = (env, argv) => {
-  let envConfig;
-
-  if (argv.mode === 'development') {
-    envConfig = devConfig;
-  }
-
-  if (argv.mode === 'production') {
-    envConfig = prodConfig;
-  }
-
+  const envConfig = argv.mode === 'production' ? prodConfig : devConfig;
   return merge(config, envConfig);
 };
