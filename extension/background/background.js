@@ -45,7 +45,7 @@ async function init() {
   Ready.set({replay: restart});
   await chrome.storage.session.set({swStarted: true});
 
-  Utils.setBrowserActionIcon(OptionManager.options.popup.whiteTheme);
+  OptionManager.initIconTheme();
 
   BackgroundHelper.refreshUi();
   BackgroundHelper.refreshOptionsUI();

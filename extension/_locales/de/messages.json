@@ -314,11 +314,6 @@
     "description": ""
   },
 
-  "icon_option": {
-    "message": "Verwende weiße statt schwarzer Symbole",
-    "description": ""
-  },
-
   "show_tabs_number": {
     "message": "Hinter dem Gruppentitel die Anzahl der Tabs anzeigen",
     "description": ""

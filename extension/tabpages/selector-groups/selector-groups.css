@@ -1,6 +1,6 @@
 body {
-  background-color: #f9f9fa;
-  color: #444;
+  background-color: var(--bg-alt);
+  color: var(--text);
   font-size: 1em;
   font-family: sans-serif;
   margin: 0;
@@ -11,7 +11,7 @@ body {
   display: flex;
   justify-content: space-between;
   width: 100%;
-  color: #c4cdd4;
+  color: var(--header-text);
   height: 60px;
   z-index: 1;
   box-sizing: border-box;
@@ -25,7 +25,7 @@ body {
   align-items: center;
   margin: auto 0;
   font-size: 32px;
-  color: #424f5a;
+  color: var(--title);
 }
 
 #menu .title span {
@@ -50,8 +50,8 @@ body {
 /*** Manage Panel ***/
 #manage-panel {
   width: 100%;
-  border-top: 4px solid #424f5a;
-  border-bottom: 4px solid #424f5a;
+  border-top: 4px solid var(--header-bg);
+  border-bottom: 4px solid var(--header-bg);
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -92,8 +92,8 @@ body {
   height: 100%;
   max-width: 800px;
   min-width: 350px;
-  border-left: 1px solid #424f5a;
-  border-right: 1px solid #424f5a;
+  border-left: 1px solid var(--header-bg);
+  border-right: 1px solid var(--header-bg);
 }
 
 .invisible {

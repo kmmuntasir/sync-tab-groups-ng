@@ -1,6 +1,6 @@
 body {
-  background-color: #f9f9fa;
-  color: #444;
+  background-color: var(--bg-alt);
+  color: var(--text);
   font-size: 1em;
   font-family: sans-serif;
   margin: 0;
@@ -10,9 +10,9 @@ body {
 #menu {
   display: flex;
   justify-content: space-between;
-  border-bottom: 3px solid #424f5a;
+  border-bottom: 3px solid var(--header-bg);
   width: 100%;
-  color: #c4cdd4;
+  color: var(--header-text);
   height: 50px;
   z-index: 1;
   box-sizing: border-box;
@@ -26,7 +26,7 @@ body {
   align-items: center;
   margin: auto 0;
   font-size: 32px;
-  color: #424f5a;
+  color: var(--title);
 }
 
 #menu .title span {
@@ -101,8 +101,8 @@ body {
   display: inline-block;
   max-width: 800px;
   min-width: 350px;
-  border-left: 1px solid #424f5a;
-  border-right: 1px solid #424f5a;
+  border-left: 1px solid var(--header-bg);
+  border-right: 1px solid var(--header-bg);
 }
 
 .group-list {
@@ -121,7 +121,7 @@ body {
 .belowActions {
   height: 50px;
   width: 100%;
-  border-top: 4px solid #424f5a;
+  border-top: 4px solid var(--header-bg);
   background-color: var(--not-checked);
 }
 

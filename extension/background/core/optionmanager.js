@@ -56,8 +56,8 @@ OptionManager.updateOption = async function(optionName, optionValue) {
   case "groups-removeEmptyGroup":
     OptionManager.onRemoveEmptyGroupChange();
     break;
-  case "popup-whiteTheme":
-    OptionManager.onPopupThemeChange(optionValue);
+  case "popup-theme":
+    OptionManager.applyIconTheme();
     break;
   case "groups-showGroupTitleInWindow":
     OptionManager.onShowGroupTitleInWindowChange(optionValue);
@@ -177,8 +177,34 @@ OptionManager.onShowGroupTitleInWindowChange = function(addTitle) {
  * Change the popup icon according to the preferences
  * @param {boolean} theme - color to apply
  */
-OptionManager.onPopupThemeChange = function(theme) {
-  Utils.setBrowserActionIcon(theme);
+// True when the browser/OS is in dark mode, reported by the offscreen document
+OptionManager.systemDark = false;
+
+// Light toolbar icon on dark theme, dark icon on light theme
+OptionManager.applyIconTheme = function() {
+  const theme = OptionManager.options.popup.theme;
+  Utils.setBrowserActionIcon(
+    theme === OPTION_CONSTANTS.THEME_DARK
+    || (theme === OPTION_CONSTANTS.THEME_SYSTEM && OptionManager.systemDark)
+  );
+}
+
+OptionManager.onSystemDarkChange = function(dark) {
+  OptionManager.systemDark = dark;
+  OptionManager.applyIconTheme();
+}
+
+OptionManager.initIconTheme = async function() {
+  try {
+    await Utils.ensureOffscreen();
+    OptionManager.systemDark = await chrome.runtime.sendMessage({
+      target: "offscreen",
+      type: "isSystemDark",
+    }) === true;
+  } catch (e) {
+    LogManager.error(e);
+  }
+  OptionManager.applyIconTheme();
 }
 
 /**

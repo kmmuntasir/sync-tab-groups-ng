@@ -15,6 +15,33 @@ class InterfaceSection extends React.Component {
           {browser.i18n.getMessage("options_interface")}
         </h1>
         <SubSection
+          title={browser.i18n.getMessage("options_theme")}
+          content={
+            <div>
+              <OptionSelect
+                selected= {this.props.options.popup.theme}
+                label=""
+                onValueChange= {this.props.onOptionChange}
+                id="popup-theme"
+                choices= { [
+                  {
+                    value: OPTION_CONSTANTS.THEME_SYSTEM,
+                    label: browser.i18n.getMessage("theme_system"),
+                  },
+                  {
+                    value: OPTION_CONSTANTS.THEME_LIGHT,
+                    label: browser.i18n.getMessage("theme_light"),
+                  },
+                  {
+                    value: OPTION_CONSTANTS.THEME_DARK,
+                    label: browser.i18n.getMessage("theme_dark"),
+                  },
+                ]}
+              />
+            </div>
+          }
+        />
+        <SubSection
           title={browser.i18n.getMessage("label_select_sorting_type")}
           content={
             <div>
@@ -79,12 +106,6 @@ class InterfaceSection extends React.Component {
                 label= {browser.i18n.getMessage("show_search_bar")}
                 onCheckChange= {this.props.onOptionChange}
                 id="popup-showSearchBar"
-              />
-              <NiceCheckbox
-                checked= {this.props.options.popup.whiteTheme}
-                label= {browser.i18n.getMessage("icon_option")}
-                onCheckChange= {this.props.onOptionChange}
-                id="popup-whiteTheme"
               />
             </div>
           }

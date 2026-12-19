@@ -339,11 +339,6 @@
     "description": ""
   },
 
-  "icon_option": {
-    "message": "Используйте белый значок вместо черного",
-    "description": ""
-  },
-
   "show_tabs_number": {
     "message": "Показывать количество вкладок в скобках после названия группы",
     "description": ""

@@ -25,6 +25,11 @@ The UI and the features are unchanged.
 - Bug fixes from the [tabs-superpower](https://github.com/officialmmt/tabs-superpower) fork
   by Melih (MIT), commit `af5899f`.
 
+## Added features
+
+- Theme: **System** (default), **Light** or **Dark**, in **Preferences > Interface**. It applies to
+  every page of the extension and to the toolbar icon. It replaces the old "white icon" option.
+
 ## Install from source
 
 1. Run `npm install`, then `npm run release`.

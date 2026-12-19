@@ -255,10 +255,6 @@
     "message": "Menu de la barre d'outils",
     "description": ""
   },
-  "icon_option": {
-    "message": "Utiliser une icône blanche",
-    "description": ""
-  },
   "show_tabs_number": {
     "message": "Afficher le nombre d'onglets à côté de chaque groupe",
     "description": ""

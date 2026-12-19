@@ -319,11 +319,6 @@
     "description": ""
   },
 
-  "icon_option": {
-    "message": "Use white icon instead of black",
-    "description": ""
-  },
-
   "show_tabs_number": {
     "message": "Show Tabs number in brackets after the Group title",
     "description": ""
@@ -1227,6 +1222,26 @@
 
   "setting_enable_error_log": {
     "message": "Enable the extension to log errors.",
+    "description": ""
+  },
+
+  "options_theme": {
+    "message": "Theme (pages and toolbar icon)",
+    "description": ""
+  },
+
+  "theme_system": {
+    "message": "System (follow the browser)",
+    "description": ""
+  },
+
+  "theme_light": {
+    "message": "Light",
+    "description": ""
+  },
+
+  "theme_dark": {
+    "message": "Dark",
     "description": ""
   }
 }

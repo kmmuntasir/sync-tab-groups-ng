@@ -20,7 +20,7 @@ body {
 /*** Main bar ***/
 
 .mainbar {
-  border-top: #ccc solid 2px;
+  border-top: var(--border) solid 2px;
   background-color: var(--not-checked);
   position: relative;
   height: 34px;
@@ -34,7 +34,7 @@ body {
   display: inline-flex;
   cursor: pointer;
   background-color: var(--not-checked);
-  color: #444;
+  color: var(--text);
   font-size: 12px;
 }
 
@@ -60,7 +60,7 @@ body {
   justify-content: center;
   text-align: center;
   margin: auto 0;
-  border-left: #ccc solid 1px;
+  border-left: var(--border) solid 1px;
   cursor: pointer;
 }
 
@@ -78,7 +78,7 @@ body {
   display: inline-block;
   opacity: 0.7;
   height: 100%;
-  border-left: #ccc solid 1px;
+  border-left: var(--border) solid 1px;
 }
 
 .mainbar i {
@@ -99,7 +99,7 @@ body {
 }
 
 .addButton {
-  border-top: #ccc solid 2px;
+  border-top: var(--border) solid 2px;
   height: 30px;
 }
 

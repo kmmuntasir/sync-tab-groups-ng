@@ -1,19 +1,20 @@
+/* Theme palette. Light is the original look.
+ * theme "system": follows prefers-color-scheme (pure CSS, no flash)
+ * theme "light"/"dark": <html data-theme="..."> set by share/theme.js */
 :root {
-    --group-open: #b3d5ff;
-    --group-focus: #4d9dff;
-    --group-hover: #1a81ff; /*99c7ff;*/
-    --group-highlight: #005ccc;
-    --action-hover: #66abff;
-    --private-debug: #f5e6ff;
-    --private-open: #ebccff;
-    --private-focus: #d699ff;
-    --private-hover: #c266ff;
-    --private-highlight: #a31aff;
-    --group-odd: hsl(211, 100%, 96%); /* #fff2e6 */
-    --group-even: hsl(211, 100%, 98%); /* e6f2ff */
-}
-
-:root {
+  color-scheme: light;
+  --group-open: #b3d5ff;
+  --group-focus: #4d9dff;
+  --group-hover: #1a81ff;
+  --group-highlight: #005ccc;
+  --action-hover: #66abff;
+  --private-debug: #f5e6ff;
+  --private-open: #ebccff;
+  --private-focus: #d699ff;
+  --private-hover: #c266ff;
+  --private-highlight: #a31aff;
+  --group-odd: hsl(211, 100%, 96%);
+  --group-even: hsl(211, 100%, 98%);
   --checked: #2aa1c0;
   --checked-hover: #0e647d;
   --dangerous-checked: #ff4d4d;
@@ -22,4 +23,107 @@
   --not-checked: #e6e6e6;
   --not-checked-hover: #ccc;
   --disabled: #7b7b7b;
+  --bg: #fff;
+  --bg-alt: #f9f9fa;
+  --surface: #fff;
+  --page-text: #000;
+  --text: #444;
+  --text-strong: #000;
+  --text-muted: #999;
+  --border: #ccc;
+  --border-strong: #a6a6a6;
+  --tooltip-bg: #f1f1f1;
+  --header-bg: #424f5a;
+  --header-text: #c4cdd4;
+  --title: #424f5a;
+  --accent: #2aa1c0;
+  --drop-bg: #c0e7f1;
+  --error-bg: #ffe6e6;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --group-open: #1e3a5f;
+  --group-focus: #2f6fbf;
+  --group-hover: #3d8bff;
+  --group-highlight: #3d7fd9;
+  --action-hover: #2a5d99;
+  --private-debug: #2d2238;
+  --private-open: #3d2a52;
+  --private-focus: #5a3a7a;
+  --private-hover: #7a4ca3;
+  --private-highlight: #9b3ef0;
+  --group-odd: #24272b;
+  --group-even: #202124;
+  --checked: #2aa1c0;
+  --checked-hover: #3bb9da;
+  --dangerous-checked: #e04848;
+  --dangerous-checked-hover: #ff6b6b;
+  --dangerous-checked-disabled: #5c2b2b;
+  --not-checked: #3c4043;
+  --not-checked-hover: #50545a;
+  --disabled: #8a8f94;
+  --bg: #202124;
+  --bg-alt: #292a2d;
+  --surface: #2b2c30;
+  --page-text: #e8eaed;
+  --text: #d5d7da;
+  --text-strong: #f1f3f4;
+  --text-muted: #9aa0a6;
+  --border: #4a4c50;
+  --border-strong: #5f6368;
+  --tooltip-bg: #3c4043;
+  --header-bg: #2b333a;
+  --header-text: #c4cdd4;
+  --title: #c4cdd4;
+  --accent: #3bb4d4;
+  --drop-bg: #1d4a57;
+  --error-bg: #4a1f1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --group-open: #1e3a5f;
+    --group-focus: #2f6fbf;
+    --group-hover: #3d8bff;
+    --group-highlight: #3d7fd9;
+    --action-hover: #2a5d99;
+    --private-debug: #2d2238;
+    --private-open: #3d2a52;
+    --private-focus: #5a3a7a;
+    --private-hover: #7a4ca3;
+    --private-highlight: #9b3ef0;
+    --group-odd: #24272b;
+    --group-even: #202124;
+    --checked: #2aa1c0;
+    --checked-hover: #3bb9da;
+    --dangerous-checked: #e04848;
+    --dangerous-checked-hover: #ff6b6b;
+    --dangerous-checked-disabled: #5c2b2b;
+    --not-checked: #3c4043;
+    --not-checked-hover: #50545a;
+    --disabled: #8a8f94;
+    --bg: #202124;
+    --bg-alt: #292a2d;
+    --surface: #2b2c30;
+    --page-text: #e8eaed;
+    --text: #d5d7da;
+    --text-strong: #f1f3f4;
+    --text-muted: #9aa0a6;
+    --border: #4a4c50;
+    --border-strong: #5f6368;
+    --tooltip-bg: #3c4043;
+    --header-bg: #2b333a;
+    --header-text: #c4cdd4;
+    --title: #c4cdd4;
+    --accent: #3bb4d4;
+    --drop-bg: #1d4a57;
+    --error-bg: #4a1f1f;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--page-text);
 }

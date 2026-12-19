@@ -1,3 +1,4 @@
+import '../share/theme'
 import ReactDOM from 'react-dom'
 import React from 'react'
 import * as ReactRedux from 'react-redux'

@@ -10,6 +10,9 @@ OPTION_CONSTANTS.SORT_CUSTOM = 4;
 OPTION_CONSTANTS.CLOSE_NORMAL = 0;
 OPTION_CONSTANTS.CLOSE_ALIVE = 1;
 OPTION_CONSTANTS.CLOSE_HIDDEN = 2;
+OPTION_CONSTANTS.THEME_SYSTEM = 0;
+OPTION_CONSTANTS.THEME_LIGHT = 1;
+OPTION_CONSTANTS.THEME_DARK = 2;
 OPTION_CONSTANTS.TIMERS = function() {
   return {
     t_5mins: 5*60*1000,
@@ -46,7 +49,7 @@ OPTION_CONSTANTS.TEMPLATE = function() {
     },
     popup: {
       maximized: false,
-      whiteTheme: false,
+      theme: OPTION_CONSTANTS.THEME_SYSTEM,
       showTabsNumber: true,
       showSearchBar: true,
     },

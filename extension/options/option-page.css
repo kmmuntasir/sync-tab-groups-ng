@@ -7,7 +7,7 @@ html {
 .option-section:not([hidden])~.option-section {
   margin-top: 32px;
   padding-top: 15px;
-  border-top: 1px solid rgba(12, 12, 13, 0.15);
+  border-top: 1px solid var(--border);
 }
 */
 
@@ -38,9 +38,9 @@ body {
   position: fixed;
   top: 0px;
   left: 0px;
-  background-color: #424f5a;
+  background-color: var(--header-bg);
   width: 100%;
-  color: #c4cdd4;
+  color: var(--header-text);
   z-index: 1;
 }
 
@@ -50,7 +50,7 @@ body {
   padding-left: 10px;
   padding-right: 10px;
   height: 50px;
-  color: #2aa1c0;
+  color: var(--accent);
 }
 
 .logo span {
@@ -77,7 +77,7 @@ body {
   cursor: pointer;
   text-decoration: none;
   outline: 0;
-  color: #c4cdd4;
+  color: var(--header-text);
 }
 
 .web-icon {
@@ -85,7 +85,7 @@ body {
 }
 
 .selected {
-  border-top: solid #2aa1c0 5px;
+  border-top: solid var(--accent) 5px;
   box-sizing: border-box;
   line-height: 40px;
   padding-bottom: 5px;
@@ -155,7 +155,7 @@ input[type=checkbox]:checked ~ label{
   top: 50px;
   width: 95%;
   margin: auto;
-  color: #484848;
+  color: var(--text);
   padding-bottom: 50px;
 }
 
@@ -168,7 +168,7 @@ input[type=checkbox]:checked ~ label{
   margin-bottom: 30px;
   margin-top: 20px;
   font-size: 2em;
-  border-bottom: #2aa1c0 solid 2px;
+  border-bottom: var(--accent) solid 2px;
 }
 
 .option-button, .button-file {
@@ -230,7 +230,7 @@ input[type=checkbox]:checked ~ label{
     margin-top: -5px;
     border-width: 5px;
     border-style: solid;
-    border-color: transparent black transparent transparent;
+    border-color: transparent var(--text-strong) transparent transparent;
 }
 
 .tooltiptext.tooltip-top::after {
@@ -287,7 +287,7 @@ input[type=checkbox]:checked ~ label{
 
 .command_description {
   padding-left: 15px;
-  border-left: 1px solid black;
+  border-left: 1px solid var(--text-strong);
 }
 /**** End Shortcuts *****/
 
@@ -361,8 +361,8 @@ input[type=checkbox]:checked ~ label{
   padding: 5px;
   border-radius: 3px;
   box-shadow: 0 0 5px red;
-  background-color: #ffe6e6;
-  color: black;
+  background-color: var(--error-bg);
+  color: var(--text-strong);
   text-align: justify;
 }
 

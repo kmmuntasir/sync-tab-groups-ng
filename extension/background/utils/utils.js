@@ -468,25 +468,31 @@ Utils.createFileUrl = async function(content, mimeType) {
   if (typeof URL.createObjectURL === "function") {
     return URL.createObjectURL(new Blob([content], {type: mimeType}));
   }
-  const path = "offscreen/offscreen.html";
-  if (!(await chrome.offscreen.hasDocument())) {
-    try {
-      await chrome.offscreen.createDocument({
-        url: path,
-        reasons: ["BLOBS"],
-        justification: "Create the file for the groups export and backups",
-      });
-    } catch (e) {
-      // Created meanwhile by a concurrent call
-      if (!(await chrome.offscreen.hasDocument())) throw e;
-    }
-  }
+  await Utils.ensureOffscreen();
   return chrome.runtime.sendMessage({
     target: "offscreen",
     type: "createBlobUrl",
     content,
     mimeType,
   });
+}
+
+/**
+ * MV3: one offscreen document for what a service worker can't do:
+ * blob URLs for downloads and prefers-color-scheme for the toolbar icon
+ */
+Utils.ensureOffscreen = async function() {
+  if (await chrome.offscreen.hasDocument()) return;
+  try {
+    await chrome.offscreen.createDocument({
+      url: "offscreen/offscreen.html",
+      reasons: ["BLOBS", "MATCH_MEDIA"],
+      justification: "Create the files for the groups export and backups, and follow the system dark mode for the toolbar icon",
+    });
+  } catch (e) {
+    // Created meanwhile by a concurrent call
+    if (!(await chrome.offscreen.hasDocument())) throw e;
+  }
 }
 
 Utils.revokeFileUrl = function(url) {

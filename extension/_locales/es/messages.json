@@ -255,10 +255,6 @@
     "message": "Menú de herramientas",
     "description": ""
   },
-  "icon_option": {
-    "message": "Usar ícono blanco en vez de negro.",
-    "description": ""
-  },
   "show_tabs_number": {
     "message": "Mostrar número de pestañas entre paréntesis despues del título del grupo.",
     "description": ""

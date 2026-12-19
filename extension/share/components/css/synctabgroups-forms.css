@@ -12,7 +12,7 @@
 
 .radio-button .left, .radio-button .right{
   background-color: var(--not-checked);
-  color: #aaa;
+  color: var(--text-muted);
   height: 100%;
   border-radius: 3px;
   cursor: pointer;
@@ -61,7 +61,7 @@
   display: block;
   padding: 15px;
   background: var(--not-checked);
-  color: #666;
+  color: var(--text-muted);
   font-size: 1em;
   transition: all .4s;
   cursor: pointer;
@@ -163,7 +163,7 @@
 }
 
 .control.disabled span {
-  color: #ccc;
+  color: var(--text-muted);
 }
 
 /* Check mark */
@@ -242,7 +242,7 @@
   width: 200px;
   padding: 10px 15px;
   cursor: pointer;
-  color: #2a2a2a;
+  color: var(--text-strong);
   border: 0;
   border-radius: 0;
   outline: 0;
@@ -266,7 +266,7 @@
 
 .select select:hover,
 .select select:focus {
-	color: #000;
+	color: var(--text-strong);
 	background: var(--not-checked-hover);
 }
 
@@ -285,11 +285,11 @@
 	pointer-events: none;
 	border-width: 8px 5px 0 5px;
 	border-style: solid;
-	border-color: #3c3c3c transparent transparent transparent;
+	border-color: var(--text) transparent transparent transparent;
 }
 .select select:hover ~ .select__arrow,
 .select select:focus ~ .select__arrow {
-	border-top-color: #000;
+	border-top-color: var(--text-strong);
 }
 
 .select select:disabled ~ .select__arrow {

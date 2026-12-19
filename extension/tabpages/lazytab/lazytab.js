@@ -1,3 +1,4 @@
+import '../../share/theme'
 /* Page example
   /tabpages/lazytab/lazytab.html?title=Gmail %E2%80%93 La messagerie avec espace de stockage gratuit de Google&url=https%3A//www.google.com/intl/fr/gmail/about/&favIconUrl=https%3A//www.google.com/gmail/about/images/favicon.ico
 

@@ -7,6 +7,9 @@ const OptionsMessenger = {};
 
 OptionsMessenger.optionMessenger = function(message) {
   switch (message.task) {
+  case "Theme:SystemDark":
+    OptionManager.onSystemDarkChange(message.params.dark);
+    break;
   case "Option:Ask":
     BackgroundHelper.refreshOptionsUI();
     break;
