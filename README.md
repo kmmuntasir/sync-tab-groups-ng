@@ -38,13 +38,13 @@ version in **Preferences > Groups > Import**.
 
 ## Known limits
 
-- The Jasmine test pages (`npm run build`, dev mode) still use `getBackgroundPage()`, which MV3
-  does not have. They do not run.
 - Firefox is not a target of this port.
 
 ---
 
 # Original README
+
+Kept for history. The build, test and Firefox notes below apply to the original MV2 version only.
 
 ## The project is no more maintained
 

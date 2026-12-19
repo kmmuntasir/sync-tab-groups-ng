@@ -6,7 +6,6 @@ import BackgroundHelper from '../core/backgroundHelper'
 import TaskManager from '../utils/taskManager'
 import Ready from '../utils/ready'
 
-import readJsonFile from '../utils/readJsonFile'
 import getGroupIndexSortedByPosition from './getGroupIndexSortedByPosition'
 import ExtensionStorageManager from '../storage/storageManager'
 
@@ -237,14 +236,6 @@ ContextMenu.createSpecialActionMenu = function() {
   }
   browser.contextMenus.create(contextGuide);
   */
-  if (Utils.DEBUG_MODE) {
-    let contextTestPreferences = {
-      id: ContextMenu.SpecialActionMenu_ID + "open_tests",
-      title: "Tests",
-      contexts: ['action'],
-    };
-    browser.contextMenus.create(contextTestPreferences);
-  }
 }
 
 ContextMenu.MoveTabMenuListener = function(info, tab) {
@@ -262,30 +253,12 @@ ContextMenu.MoveTabMenuListener = function(info, tab) {
   }
 };
 
-function onImportGroup() {
-  const fileInput = document.createElement('input');
-  fileInput.type = 'file';
-  fileInput.accept = '.json';
-  fileInput.acceptCharset = 'utf-8';
-  fileInput.onchange = () => {
-    readJsonFile(fileInput.files[0]).then((jsonContent) => {
-      BackgroundHelper.onImportGroups({
-        content_file: jsonContent,
-      });
-    });
-  };
-  fileInput.click();
-}
-
 ContextMenu.SpecialActionMenuListener = function(info, tab) {
   if (info.menuItemId.includes(ContextMenu.SpecialActionMenu_ID)) {
     let order = info.menuItemId.substring(ContextMenu.SpecialActionMenu_ID.length, info.menuItemId.length);
     switch (order) {
     case "export_groups":
       BackgroundHelper.onExportGroups();
-      break;
-    case "import_groups":
-      onImportGroup();
       break;
     case "save_bookmarks_groups":
       BackgroundHelper.onBookmarkSave();
@@ -303,12 +276,6 @@ ContextMenu.SpecialActionMenuListener = function(info, tab) {
       break;
     case "guide":
       BackgroundHelper.onOpenGuide();
-      break;
-    case "open_tests":
-      Utils.openUrlOncePerWindow(
-        browser.runtime.getURL("/tests/test-page/test-page.html"),
-        true,
-      );
       break;
     }
   }

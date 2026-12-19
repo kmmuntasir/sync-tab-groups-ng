@@ -9,25 +9,6 @@ import OptionManager from '../core/optionmanager'
 
 const InstallEvents = {};
 
-InstallEvents.DEV_TABS = [
-  "/tests/test-page/unit.html",
-  "/tests/test-page/integration.html",
-  "/options/option-page.html#settings",
-  //"/tests/test-page/integration.html?spec=Selector%20-%20",
-]
-
-InstallEvents.onDevelopmentInstall = function() {
-  InstallEvents.DEV_TABS.forEach((url)=>{
-    browser.tabs.create({
-      active: false,
-      url: browser.runtime.getURL(url),
-    });
-  });
-
-  /*** Add extra code you want to be done in Development ***/
-  //Selector.onOpenGroupsSelector({force: true});
-}
-
 
 InstallEvents.onNewInstall = function() {
   BackgroundHelper.install = true;

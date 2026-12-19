@@ -9,15 +9,13 @@
   "env": {
     "browser": true,
     "node": false,
-    "es6": true,
-    "jasmine": true
+    "es6": true
   },
   "parser": "babel-eslint",
   "plugins": [
     "import",
     "jsdoc",
-    "react",
-    "jasmine"
+    "react"
   ],
   "globals": {
     "browser": true,
@@ -41,8 +39,7 @@
   },
   "extends": [
     "eslint:recommended",
-    "plugin:react/recommended",
-    "plugin:jasmine/recommended"
+    "plugin:react/recommended"
   ],
   "rules": {
     "jsdoc/check-param-names": 2,

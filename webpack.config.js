@@ -82,8 +82,8 @@ const config = {
       patterns: [
         {from: '_locales', to: '_locales'},
         {from: 'manifest.json', to: 'manifest.json'},
-        {from: '**/*.html', globOptions: {ignore: ['**/tests/**']}},
-        {from: '**/*.css', globOptions: {ignore: ['**/tests/**']}},
+        {from: '**/*.html'},
+        {from: '**/*.css'},
         {from: '**/*.png'},
         {
           from: path.resolve(__dirname, 'node_modules/webextension-polyfill/dist/browser-polyfill.min.js'),

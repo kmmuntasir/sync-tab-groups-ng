@@ -70,11 +70,6 @@ browser.runtime.onInstalled.addListener((details) => {
   if (details.reason === "install") {
     Events.Install.onNewInstall();
     LogManager.information(LogManager.EXTENSION_INSTALLED);
-  // Development mode detection
-  } else if (Utils.DEBUG_MODE && ((Utils.isFirefox() && details.temporary)
-      || (Utils.isChrome() && details.reason === "update" && (browser.runtime.getManifest()).version === details.previousVersion))) {
-
-    Events.Install.onDevelopmentInstall();
   // Extension update detection
   } else if (details.reason === "update"
       && (browser.runtime.getManifest()).version !== details.previousVersion) {
