@@ -1235,7 +1235,7 @@ GroupManager.checkCorruptedGroups = function(groups=GroupManager.groups, {
 
   if (areGroupsCorrupted) {
     LogManager.error(
-      `Sync Tab Groups has detected a corruption in your groups: ${corruptedMessage}`
+      `Sync Tab Groups NG has detected a corruption in your groups: ${corruptedMessage}`
     );
     // Don't fix data in debug mode for allowing to analyze
     if (!Utils.DEBUG_MODE && shouldBefixed) {
@@ -1244,7 +1244,7 @@ GroupManager.checkCorruptedGroups = function(groups=GroupManager.groups, {
     }
   } else if (corruptedMessage.length > 0) {
     LogManager.information(
-      `Sync Tab Groups has detected a corruption in your groups and fixed it: ${corruptedMessage}`
+      `Sync Tab Groups NG has detected a corruption in your groups and fixed it: ${corruptedMessage}`
     );
   }
   return withMessage

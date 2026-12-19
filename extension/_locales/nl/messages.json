@@ -184,5 +184,9 @@
   "sync_restore_message": {
     "message": "De groepen van \"$1\" staan in je browsersynchronisatie. Klik om ze te herstellen.",
     "description": ""
+  },
+  "extension_description": {
+    "message": "Beheer je tabbladen in groepen, één groep per venster. Wissel, zoek, maak back-ups en synchroniseer je groepen tussen apparaten.",
+    "description": ""
   }
 }

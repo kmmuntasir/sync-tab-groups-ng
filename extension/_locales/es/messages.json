@@ -1,6 +1,6 @@
 {
   "extension_description": {
-    "message": "Sync Tab Groups es una extensión que provee una manera fácil de organizar las pestañas basadas en un mismo asunto. Puedes agrupar, organizar, buscar y activar las pestañas fácilmente.",
+    "message": "Gestiona tus pestañas en grupos, un grupo por ventana. Cambia, busca, respalda y sincroniza tus grupos entre dispositivos.",
     "description": "Description of the extension"
   },
   "add_group": {
@@ -192,7 +192,7 @@
     "description": ""
   },
   "privileged_url_help_reason": {
-    "message": "Sync Tab Groups no puede abrir directamente URLs privilegiadas por cuestiones de seguridad:",
+    "message": "Sync Tab Groups NG no puede abrir directamente URLs privilegiadas por cuestiones de seguridad:",
     "description": ""
   },
   "open_url_help_method_part_1": {
@@ -240,7 +240,7 @@
     "description": ""
   },
   "command_description__execute_browser_action": {
-    "message": "Abrir menú de Sync Tab Groups.",
+    "message": "Abrir menú de Sync Tab Groups NG.",
     "description": ""
   },
   "command_shortcuts": {
@@ -356,23 +356,23 @@
     "description": "Right click on extension icon, the title for doing a backup."
   },
   "options_about_start": {
-    "message": "¡Bienvenido a Sync Tab Groups! Te recomiendo que comiences mirando las distintas opciones. Deberías poder personalizar Sync Tab Groups para que cumpla tus expectativas. Además, entenderás cómo usar la extensión de forma correcta, dado que cada opción está explicada.",
+    "message": "¡Bienvenido a Sync Tab Groups NG! Te recomiendo que comiences mirando las distintas opciones. Deberías poder personalizar Sync Tab Groups NG para que cumpla tus expectativas. Además, entenderás cómo usar la extensión de forma correcta, dado que cada opción está explicada.",
     "description": ""
   },
   "options_about_further": {
-    "message": "Para más información, hecha un vistazo a la guía (usa el link en la barra de navegación), en el sitio web de Sync Tab Groups.",
+    "message": "Para más información, hecha un vistazo a la guía (usa el link en la barra de navegación), en el sitio web de Sync Tab Groups NG.",
     "description": "Not used yet!"
   },
   "options_about_enjoy": {
-    "message": "Espero que estés disfrutando de tu experiencia con Sync Tab Groups. De ser así, por favor recuerda agregar una buena revisión en el sitio de la extensión.",
+    "message": "Espero que estés disfrutando de tu experiencia con Sync Tab Groups NG. De ser así, por favor recuerda agregar una buena revisión en el sitio de la extensión.",
     "description": "Message in the about section of the Preferences"
   },
   "options_about_contribute": {
-    "message": "Además de usar la extensión, puedes contribuir. Encontrando defectos, sugiriendo nuevas funcionalidades, or simplemente traduciendola en tu idioma. Por cualquier cuestión, no dudes en contactarme.",
+    "message": "Puedes ayudar: informa de errores, sugiere nuevas funciones o traduce la extensión a tu idioma, en GitHub.",
     "description": "Message in the about section of the Preferences"
   },
   "options_about_dev": {
-    "message": "Sync Tab Groups es una extensión que estoy desarrollando en mi tiempo libre. Estoy haciendo el mejor esfuerzo para proveer la mejor extensión. Si encuentras un defecto, te pido disculpas por anticipado.",
+    "message": "Sync Tab Groups NG es un fork de Sync Tab Groups de Eric Masseran (Morikko). Gracias al autor original, y a todos los colaboradores y traductores de la extensión original.",
     "description": "Message in the about section of the Preferences"
   },
   "options_help_title": {
@@ -384,7 +384,7 @@
     "description": ""
   },
   "options_behaviors_help_invisible": {
-    "message": "Nuevas ventanas abiertas sin Sync Tab Groups son invisibles",
+    "message": "Nuevas ventanas abiertas sin Sync Tab Groups NG son invisibles",
     "description": ""
   },
   "options_behaviors_help_title_visible": {
@@ -392,7 +392,7 @@
     "description": ""
   },
   "options_behaviors_help_visible_new": {
-    "message": "Nuevas ventanas abiertas sin usar Sync Tab Groups son visibles en un grupo sin nombre.",
+    "message": "Nuevas ventanas abiertas sin usar Sync Tab Groups NG son visibles en un grupo sin nombre.",
     "description": ""
   },
   "options_behaviors_help_change_visibility": {
@@ -480,7 +480,7 @@
     "description": "Behavior of the Private windows"
   },
   "options_behaviors_private_visible": {
-    "message": "Nuevas ventanas privadas abiertas sin usar Sync Tab Groups son visibles como nuevos grupos privados.",
+    "message": "Nuevas ventanas privadas abiertas sin usar Sync Tab Groups NG son visibles como nuevos grupos privados.",
     "description": ""
   },
   "options_behaviors_private_groups": {
@@ -504,7 +504,7 @@
     "description": "Behavior of the Private windows"
   },
   "options_behaviors_private_invisible_creation": {
-    "message": "Nuevas ventanas privadas abiertas sin Sync Tab Groups son invisibles.",
+    "message": "Nuevas ventanas privadas abiertas sin Sync Tab Groups NG son invisibles.",
     "description": ""
   },
   "options_behaviors_private_changestate": {
@@ -710,7 +710,7 @@
     "description": "Shortcuts available from anywhere in the browser"
   },
   "notification_update_title": {
-    "message": "Sync Tab Groups se ha actualizado a la versión",
+    "message": "Sync Tab Groups NG se ha actualizado a la versión",
     "description": "Title in the notification displayed when the extension is updated"
   },
   "notification_update_message": {

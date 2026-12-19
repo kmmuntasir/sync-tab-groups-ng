@@ -240,7 +240,7 @@
   },
 
   "privileged_url_help_reason": {
-    "message": "Sync Tab Groups can't open directly privileged URLs for security reason:",
+    "message": "Sync Tab Groups NG can't open directly privileged URLs for security reason:",
     "description": ""
   },
 
@@ -444,27 +444,27 @@
   },
 
   "options_about_start": {
-    "message": "Welcome to Sync Tab Groups! I highly recommend you to start checking the different options. You will make Sync Tab Groups fit your expectation. Also, you will understand how to use the extension well, as each option is explained.",
+    "message": "Welcome to Sync Tab Groups NG! I highly recommend you to start checking the different options. You will make Sync Tab Groups NG fit your expectation. Also, you will understand how to use the extension well, as each option is explained.",
     "description": ""
   },
 
   "options_about_further": {
-    "message": "For further information, check the guide (link in the navigation bar) on the Sync Tab Groups Website.",
+    "message": "For further information, check the guide (link in the navigation bar) on the Sync Tab Groups NG Website.",
     "description": "Not used yet!"
   },
 
   "options_about_enjoy": {
-    "message": "I hope you are loving your experience with Sync Tab Groups. If so, don't hesitate to add a nice review on the extension download page for sharing it.",
+    "message": "I hope you are loving your experience with Sync Tab Groups NG. If so, don't hesitate to add a nice review on the extension download page for sharing it.",
     "description": "Message in the about section of the Preferences"
   },
 
   "options_about_contribute": {
-    "message": "Beyond to use it, you can contribute. Like finding bugs, suggesting great new features to add or simply translating it in your language. For any reasons, don't hesitate to contact me.",
+    "message": "You can help: report bugs, suggest new features or translate the extension in your language, on GitHub.",
     "description": "Message in the about section of the Preferences"
   },
 
   "options_about_dev": {
-    "message": "Sync Tab Groups is an extension I am developing in my free time. I am doing everything to provide you the best extension. For those who came across bugs, I apologize for the disagreement.",
+    "message": "Sync Tab Groups NG is a fork of Sync Tab Groups by Eric Masseran (Morikko). Thanks to the original author, and to all the contributors and translators of the original extension.",
     "description": "Message in the about section of the Preferences"
   },
 
@@ -479,7 +479,7 @@
   },
 
   "options_behaviors_help_invisible": {
-    "message": "New windows opened without Sync Tab Groups are Invisible.",
+    "message": "New windows opened without Sync Tab Groups NG are Invisible.",
     "description": ""
   },
 
@@ -489,7 +489,7 @@
   },
 
   "options_behaviors_help_visible_new": {
-    "message": "New windows opened without Sync Tab Groups are Visible as a new unnamed group.",
+    "message": "New windows opened without Sync Tab Groups NG are Visible as a new unnamed group.",
     "description": ""
   },
 
@@ -599,7 +599,7 @@
   },
 
   "options_behaviors_private_visible": {
-    "message": "New private windows opened without Sync Tab Groups are visible as a new private groups.",
+    "message": "New private windows opened without Sync Tab Groups NG are visible as a new private groups.",
     "description": ""
   },
 
@@ -629,7 +629,7 @@
   },
 
   "options_behaviors_private_invisible_creation": {
-    "message": "New private windows opened without Sync Tab Groups are Invisible.",
+    "message": "New private windows opened without Sync Tab Groups NG are Invisible.",
     "description": ""
   },
 
@@ -885,7 +885,7 @@
   },
 
   "notification_update_title": {
-    "message": "Sync Tab Groups has been updated to version",
+    "message": "Sync Tab Groups NG has been updated to version",
     "description": "Title in the notification displayed when the extension is updated"
   },
 

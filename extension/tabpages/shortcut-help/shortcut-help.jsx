@@ -6,7 +6,7 @@ import Utils from '../../background/utils/utils'
 
 document.addEventListener("DOMContentLoaded", async() => {
 
-  document.title = "Shortcuts List for Sync Tab Groups";
+  document.title = "Shortcuts List for Sync Tab Groups NG";
   // Set tab icon
   Utils.setIcon("../../share/icons/tabspace-active-64.png");
 
@@ -17,11 +17,11 @@ document.addEventListener("DOMContentLoaded", async() => {
       <div className="title">
         <img
           src="../../share/icons/tabspace-active-64.png"
-          alt="Sync Tab Groups icon"
+          alt="Sync Tab Groups NG icon"
           width="64"
           height="64"
         />
-        Sync Tab Groups
+        Sync Tab Groups NG
       </div>
       <div className="help">
         <h1 className="shortcut-list">

@@ -95,7 +95,7 @@ LogManager.warning = function(message, data=null, {
 LogManager.error = function(error, data = null, {
   print=Utils.DEBUG_MODE,
   logs=LogManager.logs,
-  showNotification=true&&!Utils.DEBUG_MODE,
+  showNotification=!Utils.DEBUG_MODE,
   enable=LogManager.isEnable(),
 }={}) {
   if (!enable) return;
@@ -230,8 +230,8 @@ LogManager.showErrorNotification = function() {
   browser.notifications.create(LogManager.NOTIFICATION_ID, {
     type: 'basic',
     iconUrl: browser.runtime.getURL("/share/icons/tabspace-active-64.png"),
-    title: "Error caught in Sync Tab Groups",
-    message: "An unexpected behavior happened in Sync Tab Groups. In order to improve the extension, could you send me the error back. Click on this notification to open the explanation on how to do it.",
+    title: "Error caught in Sync Tab Groups NG",
+    message: "An unexpected error happened in Sync Tab Groups NG. Click here to save the error log in the preferences and report it on GitHub.",
   });
 }
 

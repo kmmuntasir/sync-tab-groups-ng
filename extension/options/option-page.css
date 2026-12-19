@@ -343,6 +343,13 @@ input[type=checkbox]:checked ~ label{
   margin-bottom: 30px;
 }
 
+.about-links {
+  list-style: none;
+  padding: 0;
+  text-align: center;
+  line-height: 1.8;
+}
+
 .row-about-center img {
   padding: 0 30px;
   height: 92px;

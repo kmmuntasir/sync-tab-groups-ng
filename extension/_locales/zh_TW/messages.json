@@ -410,7 +410,7 @@
   },
 
   "notification_update_title": {
-    "message": "Sync Tab Groups 已更新版本",
+    "message": "Sync Tab Groups NG 已更新版本",
     "description": "Title in the notification displayed when the extension is updated"
   },
 
@@ -693,6 +693,10 @@
   },
   "sync_restore_message": {
     "message": "「$1」的群組在您的瀏覽器同步中。按一下即可還原。",
+    "description": ""
+  },
+  "extension_description": {
+    "message": "以群組管理分頁，每個視窗一個群組。切換、搜尋、備份群組，並在裝置間同步。",
     "description": ""
   }
 }
