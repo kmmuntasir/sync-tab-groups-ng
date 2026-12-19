@@ -6,6 +6,7 @@ import Utils from '../../utils/utils'
  * Any tab with a beforeunload event set will not be discardable...
  */
 async function undiscardAll(globalCount = 0, callbackAfterFirstUndiscard=undefined) {
+  // eslint-disable-next-line no-async-promise-executor -- original code, works as is
   return new Promise(async function(resolve, reject) {
     let queue = Promise.resolve();
 

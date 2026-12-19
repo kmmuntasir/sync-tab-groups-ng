@@ -23,7 +23,10 @@ const PERMISSION = {
 class SyncSection extends React.Component {
   constructor(props) {
     super(props);
-    this.state = {status: null, profiles: [], profilesError: null, folderState: "none"};
+    this.state = {status: null,
+      profiles: [],
+      profilesError: null,
+      folderState: "none"};
     this.onMessage = this.onMessage.bind(this);
   }
 
@@ -51,7 +54,8 @@ class SyncSection extends React.Component {
       if (old && old.lastSyncAt !== message.params.status.lastSyncAt) this.refreshProfiles();
     } else if (message.task === "Sync:Profiles"
         && message.params.backend === this.props.options.sync.backend) {
-      this.setState({profiles: message.params.profiles, profilesError: message.params.error || null});
+      this.setState({profiles: message.params.profiles,
+        profilesError: message.params.error || null});
     }
   }
 
@@ -95,7 +99,8 @@ class SyncSection extends React.Component {
 
   async onChooseFolder() {
     try {
-      const handle = await window.showDirectoryPicker({id: "stg-sync", mode: "readwrite"});
+      const handle = await window.showDirectoryPicker({id: "stg-sync",
+        mode: "readwrite"});
       await setFolderHandle(handle);
     } catch (e) {
       return; // Picker closed
@@ -218,10 +223,14 @@ class SyncSection extends React.Component {
                 onValueChange={this.onBackendChange.bind(this)}
                 id="sync-backend"
                 choices={[
-                  {value: OPTION_CONSTANTS.SYNC_CHROME, label: msg("sync_backend_chrome")},
-                  {value: OPTION_CONSTANTS.SYNC_DRIVE, label: msg("sync_backend_drive")},
-                  {value: OPTION_CONSTANTS.SYNC_BOOKMARKS, label: msg("sync_backend_bookmarks")},
-                  {value: OPTION_CONSTANTS.SYNC_FOLDER, label: msg("sync_backend_folder")},
+                  {value: OPTION_CONSTANTS.SYNC_CHROME,
+                    label: msg("sync_backend_chrome")},
+                  {value: OPTION_CONSTANTS.SYNC_DRIVE,
+                    label: msg("sync_backend_drive")},
+                  {value: OPTION_CONSTANTS.SYNC_BOOKMARKS,
+                    label: msg("sync_backend_bookmarks")},
+                  {value: OPTION_CONSTANTS.SYNC_FOLDER,
+                    label: msg("sync_backend_folder")},
                 ]}/>
               {this.getBackendHelp()}
               <TextInput

@@ -177,10 +177,6 @@ OptionManager.onShowGroupTitleInWindowChange = function(addTitle) {
   }
 }
 
-/**
- * Change the popup icon according to the preferences
- * @param {boolean} theme - color to apply
- */
 // The "bookmarks" permission is optional: the options page asks for it
 // before enabling; it is given back when the user disables the feature.
 OptionManager.onBookmarksSyncChange = function(enable) {

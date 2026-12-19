@@ -278,7 +278,7 @@ class Group extends React.Component {
     const openedIcon = (this.state.opened && this.props.selectionFilter == null)
       ? (
         <span className="window-open">
-        OPEN
+          OPEN
         </span>
       )
       : null;
@@ -503,21 +503,21 @@ class Group extends React.Component {
           });
         }
       } else
-      if (pos <= height / 2 && pos > 0) {
-        if (!this.state.dragOnTop || this.state.dragOnBottom) {
-          this.setState({
-            dragOnTop: true,
-            dragOnBottom: false,
-          });
+        if (pos <= height / 2 && pos > 0) {
+          if (!this.state.dragOnTop || this.state.dragOnBottom) {
+            this.setState({
+              dragOnTop: true,
+              dragOnBottom: false,
+            });
+          }
+        } else {
+          if (this.state.dragOnTop || this.state.dragOnBottom) {
+            this.setState({
+              dragOnTop: false,
+              dragOnBottom: false,
+            });
+          }
         }
-      } else {
-        if (this.state.dragOnTop || this.state.dragOnBottom) {
-          this.setState({
-            dragOnTop: false,
-            dragOnBottom: false,
-          });
-        }
-      }
     }
     if (sharedVariable.dragType === "tab") {
       this.setState({
