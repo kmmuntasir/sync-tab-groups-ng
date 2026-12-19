@@ -156,7 +156,7 @@ Utils.isChrome = () => !Utils.isFirefox();
 
 
 Utils.hasDiscardFunction = () => browser.tabs.discard != null;
-Utils.hasSessionWindowValue = () => browser.sessions.getWindowValue != null;
+Utils.hasSessionWindowValue = () => browser.sessions?.getWindowValue != null;
 Utils.hasWindowTitlePreface = () => Utils.isFirefox();
 Utils.hasHideFunction = () =>  browser.tabs.hide != null;
 
@@ -166,7 +166,7 @@ Utils.hasHideFunction = () =>  browser.tabs.hide != null;
  * @deprecated
  */
 Utils.isFF57 = function() {
-  if (browser.sessions.getWindowValue !== undefined) {
+  if (browser.sessions?.getWindowValue !== undefined) {
     return true;
   }
   return false;

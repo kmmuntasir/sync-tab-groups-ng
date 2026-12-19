@@ -1,8 +1,7 @@
 {
   "name": "sync-tab-groups-ng",
-  "version": "1.0.0",
-  "description": "Packages necessary for compiling the project.",
-  "main": "index.js",
+  "version": "0.9.0",
+  "description": "Sync Tab Groups NG: manage your tabs in groups (Manifest V3 browser extension).",
   "scripts": {
     "build": "rm -rf build && webpack --mode development",
     "watch": "npm run build -- --watch",
@@ -54,5 +53,6 @@
   "bugs": {
     "url": "https://github.com/kmmuntasir/sync-tab-groups-ng/issues"
   },
-  "homepage": "https://github.com/kmmuntasir/sync-tab-groups-ng#readme"
+  "homepage": "https://kmmuntasir.github.io/sync-tab-groups-ng/",
+  "private": true
 }

@@ -242,7 +242,7 @@ LogManager.init = function() {
     if (notificationId === LogManager.NOTIFICATION_ID) {
       BackgroundHelper.onOpenSettings(true);
       Utils.openUrlOncePerWindow(
-        "https://github.com/Morikko/sync-tab-groups/wiki/How-to-help-me-solve-bugs"
+        "https://github.com/kmmuntasir/sync-tab-groups-ng/issues"
       );
     }
   }
