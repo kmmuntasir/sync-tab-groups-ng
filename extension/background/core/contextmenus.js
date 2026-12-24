@@ -41,9 +41,6 @@ ContextMenu.createMoveTabMenu = async function() {
     ContextMenu.MoveTabMenuIds.length = 0;
 
     const contexts = ["page"];
-    if (!Utils.isChrome()) { // Incompatible Chrome: "tab" in context menus
-      contexts.push("tab");
-    }
 
     let parentId = ContextMenu.MoveTabMenu_ID + "title";
     ContextMenu.MoveTabMenuIds.push(parentId);
@@ -53,12 +50,6 @@ ContextMenu.createMoveTabMenu = async function() {
       title: browser.i18n.getMessage("move_tab_group"),
       contexts: contexts,
     };
-    if (!Utils.isChrome()) {
-      contextManageGroups.icons = {
-        "64": "/share/icons/tabspace-active-64.png",
-        "32": "/share/icons/tabspace-active-32.png",
-      };
-    }
     await browser.contextMenus.create(contextManageGroups);
 
 

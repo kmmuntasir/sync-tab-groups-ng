@@ -156,10 +156,6 @@
     "description": ""
   },
 
-  "show_title_window": {
-    "message": "在視窗標題前顯示群組名稱。",
-    "description": ""
-  },
 
   "group_name": {
     "message": "名稱",
@@ -296,10 +292,6 @@
     "description": "Option section for the groups interface"
   },
 
-  "options_interface_windows": {
-    "message": "視窗",
-    "description": "Option subsection for the groups interface"
-  },
 
   "options_interface_groups": {
     "message": "群組",

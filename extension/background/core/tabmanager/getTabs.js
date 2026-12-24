@@ -14,16 +14,10 @@ import WindowManager from '../../core/windowmanager'
 async function getTabsInWindowId(windowId, {
   withoutRealUrl = true,
   withPinned = OptionManager.options.pinnedTab.sync,
-  hidden = (Utils.hasHideFunction() ? false : undefined),
 }={}) {
   let selector = {
     windowId,
   };
-
-
-  if (hidden !== undefined) {
-    selector["hidden"] = hidden;
-  }
 
   // Pinned tab
   if (!withPinned) {
@@ -35,16 +29,8 @@ async function getTabsInWindowId(windowId, {
   if (withoutRealUrl) {
     tabs.forEach((tab) => {
       tab.url = Utils.extractTabUrl(tab.url);
-      if (tab.hasOwnProperty('isArticle') && tab.isArticle === undefined) {
-        tab.isArticle = false;
-      }
     });
   }
-
-  // Remove sharingState field that could be undefined
-  tabs.forEach((tab) => {
-    if (tab["sharingState"]) delete tab["sharingState"]
-  })
 
   return tabs;
 }

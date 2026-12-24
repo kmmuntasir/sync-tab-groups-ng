@@ -302,10 +302,6 @@
     "description": ""
   },
 
-  "show_title_window": {
-    "message": "Name der Gruppe in allen Fenstern als Präfix des Titels anzeigen",
-    "description": ""
-  },
 
   "group_name": {
     "message": "Name",
@@ -608,10 +604,6 @@
     "description": "Option section for the groups interface"
   },
 
-  "options_interface_windows": {
-    "message": "Fenster",
-    "description": "Option subsection for the groups interface"
-  },
 
   "options_interface_groups": {
     "message": "Gruppen",

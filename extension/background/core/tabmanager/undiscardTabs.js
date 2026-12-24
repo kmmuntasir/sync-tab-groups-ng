@@ -1,9 +1,7 @@
 import Utils from '../../utils/utils'
 
 /**
- * WARNING: this funtion is not working well on firefox
- * https://bugzilla.mozilla.org/show_bug.cgi?id=1420681
- * Any tab with a beforeunload event set will not be discardable...
+ * Load every placeholder (lazy) tab, one by one, then let the browser discard them
  */
 async function undiscardAll(globalCount = 0, callbackAfterFirstUndiscard=undefined) {
   // eslint-disable-next-line no-async-promise-executor -- original code, works as is

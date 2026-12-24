@@ -239,10 +239,6 @@
     "message": "Autoriser les raccourcis dans le navigateur",
     "description": ""
   },
-  "show_title_window": {
-    "message": "Préfixer le titre des fenêtres avec le nom des groupes ouverts",
-    "description": ""
-  },
   "group_name": {
     "message": "Nom",
     "description": ""
@@ -482,10 +478,6 @@
   "options_interface": {
     "message": "Interface",
     "description": "Option section for the groups interface"
-  },
-  "options_interface_windows": {
-    "message": "Fenêtres",
-    "description": "Option subsection for the groups interface"
   },
   "options_interface_groups": {
     "message": "Groupes",
@@ -893,46 +885,6 @@
   },
   "remove_all_groups": {
     "message": "Supprimer tous les groupes",
-    "description": ""
-  },
-  "switch_hidden_disable_sync_pinned": {
-    "message": "Les onglets cachés ne peuvent fonctionner si les onglets épinglés sont inclus dans les groupes. Si vous activez cette option, les onglets épinglés ne seront plus inclus dans les groupes. Continuer ?",
-    "description": ""
-  },
-  "switch_pinned_included_disable_hidden": {
-    "message": "Les onglets cachés ne peuvent fonctionner si les onglets épinglés sont inclus dans les groupes. Si vous activez cette option, les onglets épinglés seront inclus dans les groupes mais vos onglets ne pourront plus être cachés. Continuer ?",
-    "description": ""
-  },
-  "close_hidden_tab": {
-    "message": "Fermer cet onglet caché",
-    "description": "From tab context menu"
-  },
-  "close_hidden_tabs_in_group": {
-    "message": "Fermer les onglets cachés de ce groupe",
-    "description": "From tab context menu"
-  },
-  "setting_discard_hidden_tab": {
-    "message": "Mettre les onglets en veille lorsqu'ils sont cachés",
-    "description": ""
-  },
-  "setting_remove_unknown_hidden_tabs": {
-    "message": "Supprimer automatiquement les onglets cachés n'appartenant à aucun groupe",
-    "description": ""
-  },
-  "setting_confirm_unknown_hidden_tabs": {
-    "message": "Êtes-vous sûr de vouloir fermer tous les onglets cachés n'appartenant à aucun groupe ?",
-    "description": ""
-  },
-  "setting_close_all_hidden_tabs": {
-    "message": "Fermer *TOUS* les onglets cachés du navigateur",
-    "description": ""
-  },
-  "setting_confirm_close_all_hidden_tabs": {
-    "message": "Êtes-vous sûr de vouloir fermer tous les onglets cachés du navigateur ?",
-    "description": ""
-  },
-  "setting_nothin_close_all_hidden_tabs": {
-    "message": "Aucun onglet caché n'est ouvert",
     "description": ""
   },
   "setting_download_error_log": {

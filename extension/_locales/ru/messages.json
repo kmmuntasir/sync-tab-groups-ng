@@ -327,10 +327,6 @@
     "description": ""
   },
 
-  "show_title_window": {
-    "message": "Отображение имени группы в качестве префикса заголовка во всех окнах",
-    "description": ""
-  },
 
   "group_name": {
     "message": "Имя",

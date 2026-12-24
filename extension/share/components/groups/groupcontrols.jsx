@@ -122,7 +122,6 @@ class GroupControls extends React.Component {
       && this.props.controlsEnable && !this.props.editing) {
 
       const actions = [this.getEditActionTooltip()]
-      if (this.props.hasHiddenTabs) actions.push(this.getHiddenRemoveActionTooltip())
 
       return (
         <ActionsMenu
@@ -137,16 +136,6 @@ class GroupControls extends React.Component {
     return this.props.expanded
       ? browser.i18n.getMessage("hide_tabs")
       : browser.i18n.getMessage("show_tabs");
-  }
-
-  getHiddenRemoveActionTooltip() {
-    return new Action({
-      key: "hidden_remove",
-      action: this.props.onRemoveHiddenTabsInGroup.bind(null, this.props.groupId),
-      close: true,
-      icon: <i className="fa fa-fw fa-eye-slash" />,
-      message: browser.i18n.getMessage("close_hidden_tabs_in_group"),
-    })
   }
 
   getEditActionTooltip() {

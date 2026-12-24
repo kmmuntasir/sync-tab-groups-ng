@@ -81,9 +81,8 @@ browser.runtime.onInstalled.addListener((details) => {
   }
 });
 
-if (Utils.isChrome()) { // Extension tabs are closed on update
-  browser.runtime.onUpdateAvailable.addListener(TabManager.undiscardAll);
-}
+// Extension tabs are closed on update
+browser.runtime.onUpdateAvailable.addListener(TabManager.undiscardAll);
 
 // MV3: makes Chrome start the worker with the browser, so the restored
 // windows are bound to their groups right away (init does the work)

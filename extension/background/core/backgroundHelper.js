@@ -7,7 +7,6 @@ import OptionManager from './optionmanager'
 import GroupManager from './groupmanager'
 import WindowManager from './windowmanager'
 import ImportSelector from './importSelector'
-import TabHidden from '../core/tabhidden'
 import SELECTOR_TYPE from './SELECTOR_TYPE'
 import TASKMANAGER_CONSTANTS from '../utils/TASKMANAGER_CONSTANTS'
 
@@ -37,21 +36,6 @@ BackgroundHelper.refreshUi = function() {
     groups: GroupManager.groups,
     delayedTasks: TaskManager.fromUI,
   });
-};
-
-BackgroundHelper.onRemoveHiddenTab = function({tabId}) {
-  TabHidden.closeHiddenTabs(tabId);
-};
-
-BackgroundHelper.onRemoveHiddenTabsInGroup = function({groupId}) {
-  const groupIndex = GroupManager.getGroupIndexFromGroupId(groupId);
-  if (groupIndex === -1) return;
-  const tabIds = GroupManager.groups[groupIndex].tabs
-    .filter(tab => tab.hidden)
-    .map(({id}) => id);
-  if (tabIds.length > 0) {
-    TabHidden.closeHiddenTabs(tabIds);
-  }
 };
 
 BackgroundHelper.onOpenGroupInNewWindow = function({groupId}) {

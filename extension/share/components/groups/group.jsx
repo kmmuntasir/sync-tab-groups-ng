@@ -179,8 +179,6 @@ class Group extends React.Component {
         onUndoCloseClick={this.handleGroupCloseAbortClick}
         onOpenInNewWindow={this.handleOpenInNewWindowClick}
         controlsEnable={this.props.controlsEnable}
-        onRemoveHiddenTabsInGroup={this.props.onRemoveHiddenTabsInGroup}
-        hasHiddenTabs={this.props.group.tabs.filter(tab => tab.hidden).length > 0}
         groupId={this.props.group.id}
       />
     );
@@ -200,7 +198,6 @@ class Group extends React.Component {
         opened={this.state.opened}
         onCloseTab={this.props.onCloseTab}
         onOpenTab={this.props.onOpenTab}
-        onRemoveHiddenTab={this.props.onRemoveHiddenTab}
         searchTabsResults={(
           this.props.searchGroupResult
             ? this.props.searchGroupResult.searchTabsResults

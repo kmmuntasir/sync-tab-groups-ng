@@ -55,8 +55,10 @@ version in **Preferences > Groups > Import**.
 
 ## What changed from the original
 
-- `manifest_version` 3: `action`, service worker background; the Firefox-only keys and the
-  `sessions` and `tabHide` permissions removed; 16/48/128 icons added.
+- `manifest_version` 3: `action`, service worker background; 16/48/128 icons added.
+- Chrome and Chromium only. The Firefox code is removed: hidden tabs (`tabHide`), the group
+  name in the window title, and the `sessions` window binding. Firefox still runs the original
+  extension.
 - Service worker lifecycle: listeners are registered at top level and wait for the groups to
   load; a worker restart keeps the window/group bindings (`storage.session` flag) instead of
   guessing them again; a keep-alive stops Chrome from unloading the in-memory state.
@@ -70,7 +72,6 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## Known limits
 
-- Firefox is not a target of this port.
 - Folder sync: after a browser restart, the browser may ask to allow the folder access again.
 - A group open in windows on two devices at once is not merged: each window keeps its tabs.
 

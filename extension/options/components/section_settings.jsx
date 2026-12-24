@@ -5,7 +5,6 @@ import Utils from '../../background/utils/utils'
 import SubSection from './subsection'
 import OptionButton from '../../share/components/forms/optionbutton'
 import NiceCheckbox from '../../share/components/forms/nicecheckbox'
-import OPTION_CONSTANTS from '../../background/core/OPTION_CONSTANTS'
 
 class SettingsSection extends React.Component {
   constructor(props) {
@@ -17,8 +16,6 @@ class SettingsSection extends React.Component {
     this.clickOnIncluded = this.clickOnIncluded.bind(this);
     this.clickOnPrivate = this.clickOnPrivate.bind(this);
     this.clickOnPrivateInvisible = this.clickOnPrivateInvisible.bind(this);
-    this.handleRemoveUnknownHiddenTabsCheckboxChange =
-      this.handleRemoveUnknownHiddenTabsCheckboxChange.bind(this);
   }
   render() {
     return (
@@ -32,7 +29,6 @@ class SettingsSection extends React.Component {
         {this.getPinnedSubsection()}
         {this.getOpeningSubsection()}
         {this.getPrivateWindowsSubsection()}
-        {Utils.hasHideFunction() && this.getClosingSubsection()}
         {this.getOthersSubsection()}
       </div>
     );
@@ -178,69 +174,6 @@ class SettingsSection extends React.Component {
     );
   }
 
-  getClosingSubsection() {
-    return (
-      <SubSection
-        title={"Closing Behavior"}
-        tooltip={
-          <div>
-            Still experimental, read the manual page.
-          </div>
-        }
-        content={
-          <div>
-            <div className="double-buttons">
-              <OptionButton
-                title= {"Close"}
-                onClick= {this.clickOnClosingClose.bind(this)}
-                key="closing-close"
-                highlight={this.props.options.groups.closingState === OPTION_CONSTANTS.CLOSE_NORMAL}
-              />
-              <OptionButton
-                title= {"Hidden"}
-                onClick= {this.clickOnClosingHidden.bind(this)}
-                key="closing-hidden"
-                highlight={this.props.options.groups.closingState === OPTION_CONSTANTS.CLOSE_HIDDEN}
-              />
-            </div>
-            <NiceCheckbox
-              checked= {this.props.options.groups.discardedHide}
-              label= {browser.i18n.getMessage("setting_discard_hidden_tab")}
-              onCheckChange= {this.props.onOptionChange}
-              id= "groups-discardedHide"
-            />
-            <NiceCheckbox
-              checked= {this.props.options.groups.removeUnknownHiddenTabs}
-              label= {browser.i18n.getMessage("setting_remove_unknown_hidden_tabs")}
-              onCheckChange= {
-                this.handleRemoveUnknownHiddenTabsCheckboxChange
-              }
-              id="groups-removeUnknownHiddenTabs"
-            />
-            <div className="double-buttons">
-              <OptionButton
-                title= {
-                  browser.i18n.getMessage("setting_close_all_hidden_tabs")
-                }
-                onClick= {this.handleClickOnCloseAllHiddenTabs.bind(this)}
-                highlight={true}
-              />
-            </div>
-          </div>
-        }
-      />
-    );
-  }
-
-  handleRemoveUnknownHiddenTabsCheckboxChange(id, val) {
-    const msg = browser.i18n.getMessage("setting_confirm_unknown_hidden_tabs")
-    if (val && !confirm(msg)) {
-      this.props.onOptionChange(id, !val);
-      return;
-    }
-    this.props.onOptionChange(id, val);
-  }
-
   getPrivateWindowsSubsection() {
     return (
       <SubSection
@@ -344,23 +277,6 @@ class SettingsSection extends React.Component {
 
   }
 
-  async handleClickOnCloseAllHiddenTabs() {
-    const hiddenTabs = await browser.tabs.query({hidden: true});
-
-    if (hiddenTabs.length > 0) {
-      if (confirm(browser.i18n.getMessage("setting_confirm_close_all_hidden_tabs"))) {
-        this.props.onCloseAllHiddenTabs();
-      }
-    } else {
-      browser.notifications.create("CLOSE_HIDDEN_TABS", {
-        "type": "basic",
-        "iconUrl": browser.runtime.getURL("/share/icons/tabspace-active-64.png"),
-        "title": "Sync Tab Groups NG",
-        "message": browser.i18n.getMessage("setting_nothin_close_all_hidden_tabs"),
-      });
-    }
-  }
-
   clickOnVisible() {
     this.props.onOptionChange("groups-syncNewWindow", true);
   }
@@ -374,15 +290,7 @@ class SettingsSection extends React.Component {
   }
 
   clickOnIncluded() {
-    if (this.props.options.groups.closingState === OPTION_CONSTANTS.CLOSE_HIDDEN) {
-      if (confirm(
-        browser.i18n.getMessage("switch_pinned_included_disable_hidden"))
-      ) {
-        this.props.onOptionChange("pinnedTab-sync", true);
-      }
-    } else {
-      this.props.onOptionChange("pinnedTab-sync", true);
-    }
+    this.props.onOptionChange("pinnedTab-sync", true);
   }
 
   clickOnPrivate() {
@@ -401,23 +309,6 @@ class SettingsSection extends React.Component {
     this.props.onOptionChange("groups-discardedOpen", true);
   }
 
-  clickOnClosingClose() {
-    this.props.onOptionChange("groups-closingState", OPTION_CONSTANTS.CLOSE_NORMAL);
-  }
-
-  clickOnClosingAlive() {
-    this.props.onOptionChange("groups-closingState", OPTION_CONSTANTS.CLOSE_ALIVE);
-  }
-
-  clickOnClosingHidden() {
-    if (this.props.options.pinnedTab.sync) {
-      if (confirm(browser.i18n.getMessage("switch_hidden_disable_sync_pinned"))) {
-        this.props.onOptionChange("groups-closingState", OPTION_CONSTANTS.CLOSE_HIDDEN);
-      }
-    } else {
-      this.props.onOptionChange("groups-closingState", OPTION_CONSTANTS.CLOSE_HIDDEN);
-    }
-  }
 }
 
 SettingsSection.propTypes = {

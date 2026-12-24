@@ -59,9 +59,6 @@ const Actions = {
     Utils.sendMessage("Option:UndiscardLazyTabs", {});
   },
 
-  onCloseAllHiddenTabs: function() {
-    Utils.sendMessage("Option:CloseAllHiddenTabs", {});
-  },
 
   onRemoveBackUp: function(id) {
     Utils.sendMessage("Option:RemoveBackUp", {
@@ -102,7 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
         onReloadGroups: Actions.onReloadGroups,
         onOpenGuide: Actions.onOpenGuide,
         onUndiscardLazyTabs: Actions.onUndiscardLazyTabs,
-        onCloseAllHiddenTabs: Actions.onCloseAllHiddenTabs,
         onRemoveBackUp: Actions.onRemoveBackUp,
         onImportBackUp: Actions.onImportBackUp,
         onExportBackUp: Actions.onExportBackUp,

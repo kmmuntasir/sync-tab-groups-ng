@@ -16,7 +16,7 @@ First release of Sync Tab Groups Next Generation (NG), a fork of the original ex
 ### Changed
 - Manifest V3: service worker background, `action`, offscreen document for downloads.
 - Build: webpack 5, dart-sass, Babel targeting Chrome 116.
-- Removed the Firefox-only `sessions` and `tabHide` permissions.
+- Chrome and Chromium only: removed the Firefox code and settings (hidden tabs, group name in the window title) and the `sessions` and `tabHide` permissions.
 
 ### Fixed
 - The window/group bindings survive a service worker restart.

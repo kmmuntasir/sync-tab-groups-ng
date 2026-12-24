@@ -8,7 +8,6 @@ function getTabFactory(tab) {
     title: "New Tab",
     url: TAB_CONSTANTS.NEW_TAB,
     favIconUrl: "chrome://branding/content/icon32.png",
-    hidden: false,
     lastAccessed: 0,
     pinned: false,
     windowId: browser.windows.WINDOW_ID_NONE,

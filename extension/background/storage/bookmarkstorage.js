@@ -32,7 +32,7 @@ BookmarkStorage.lastSaved = null;
  * @param {boolean} force - save now even if unchanged or throttled
  */
 BookmarkStorage.backUp = function(groups, force=false) {
-  // Never do it asynchronously or you can break Firefox
+  // Queued: one bookmarks save at a time
   BookmarkStorage.repeatedtask.add(
     async() => {
       try {

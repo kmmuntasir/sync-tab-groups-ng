@@ -88,15 +88,6 @@ import TAB_CONSTANTS from '../core/TAB_CONSTANTS'
 const GroupManager = {};
 globalThis.GroupManager = GroupManager;
 
-GroupManager.setTabIsHidden = function(tabId, hiddenValue, groups=GroupManager.groups) {
-  const tab = groups.map(group => group.tabs)
-    .reduce((allTabs, tabs) => allTabs.concat(tabs), [])
-    .filter(tab => tab.id === tabId)
-  if (tab.length > 0) {
-    tab[0].hidden = hiddenValue;
-  }
-}
-
 // Done after a group modification to assure integrity
 GroupManager.EVENT_PREPARE = 'groups-prepare';
 // Done after a group modification when groups are safe
@@ -575,8 +566,6 @@ GroupManager.detachWindow = async function(windowId, {
     // Remove private group on close
     if (GroupManager.groups[groupIndex].incognito) {
       await GroupManager.removeGroupFromId(GroupManager.groups[groupIndex].id);
-    } else {
-      await WindowManager.desassociateGroupIdToWindow(windowId);
     }
 
     if (fireEvent) {
@@ -614,10 +603,6 @@ GroupManager.removeGroupFromId = async function(groupId) {
   let groupIndex;
   try {
     groupIndex = GroupManager.getGroupIndexFromGroupId(groupId);
-
-    if (GroupManager.groups[groupIndex].windowId !== browser.windows.WINDOW_ID_NONE) {
-      await WindowManager.desassociateGroupIdToWindow(GroupManager.groups[groupIndex].windowId);
-    }
 
     GroupManager.groups.splice(groupIndex, 1);
     GroupManager.eventlistener.fire(GroupManager.EVENT_PREPARE);
@@ -718,10 +703,6 @@ GroupManager.renameGroup = function(groupIndex, title) {
     return;
   }
   GroupManager.groups[groupIndex].title = title;
-
-  if (GroupManager.groups[groupIndex].windowId !== browser.windows.WINDOW_ID_NONE) {
-    WindowManager.setWindowPrefixGroupTitle(GroupManager.groups[groupIndex].windowId, GroupManager.groups[groupIndex]);
-  }
 
   GroupManager.eventlistener.fire(GroupManager.EVENT_PREPARE);
 }
@@ -1103,10 +1084,6 @@ GroupManager.setUniqueTabIds = function(groups=GroupManager.groups) {
 
     let newIds = {};
     group.tabs.forEach((tab, index)=>{
-      if (Utils.hasHideFunction() && tab.hidden === true) {
-        return;
-      }
-
       // Update ids
       if ((!tab.id || !tab.id.length)) {
         let oldId = tab.id;
@@ -1135,15 +1112,7 @@ GroupManager.checkCorruptedTab = function(tab, index) {
     "pinned": false,
     "windowId": browser.windows.WINDOW_ID_NONE,
     "active": false,
-  }
-  if (Utils.hasDiscardFunction() || Utils.isFF57()) {
-    properties["discarded"] = false;
-  }
-  if (Utils.isFirefox()) {
-    properties["lastAccessed"] = 0;
-  }
-  if (Utils.hasHideFunction()) {
-    properties["hidden"] = false;
+    "discarded": false,
   }
   return Utils.ojectPropertiesAreUndefined(
     tab,

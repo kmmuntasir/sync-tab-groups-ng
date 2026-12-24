@@ -3,9 +3,7 @@ import LogManager from '../error/logmanager'
 import GroupManager from '../core/groupmanager'
 import TaskManager from '../utils/taskManager'
 import EventListener from '../utils/eventlistener'
-import WindowManager from './windowmanager'
 import OPTION_CONSTANTS from './OPTION_CONSTANTS'
-import TabHidden from '../core/tabhidden'
 import ExtensionStorageManager from '../storage/storageManager'
 
 const OptionManager = {};
@@ -63,9 +61,6 @@ OptionManager.updateOption = async function(optionName, optionValue) {
   case "popup-theme":
     OptionManager.applyIconTheme();
     break;
-  case "groups-showGroupTitleInWindow":
-    OptionManager.onShowGroupTitleInWindowChange(optionValue);
-    break;
   case "groups-sortingType":
     GroupManager.eventlistener.fire(GroupManager.EVENT_PREPARE);
     break;
@@ -80,12 +75,6 @@ OptionManager.updateOption = async function(optionName, optionValue) {
     break;
   case "backup-local-maxSave":
     await ExtensionStorageManager.Local.respectMaxBackUp();
-    break;
-  case "groups-closingState":
-    await OptionManager.onClosingStateChange(optionValue);
-    break;
-  case "groups-removeUnknownHiddenTabs":
-    await OptionManager.onRemoveUnknownHiddenTabsChange(optionValue);
     break;
   }
   if (optionName.startsWith("backup-download-time-") || optionName.startsWith("backup-time-")) {
@@ -103,26 +92,6 @@ OptionManager.getOptionValue = function(optionName) {
   }, OptionManager.options);
   return optionValue;
 }
-
-/**
-  * Init or stop the automatic back up process
-  */
-OptionManager.onClosingStateChange = async function(value) {
-  if (value === OPTION_CONSTANTS.CLOSE_NORMAL) {
-    await TabHidden.closeAllHiddenTabsInGroups(GroupManager.groups);
-  } else if (value === OPTION_CONSTANTS.CLOSE_HIDDEN) {
-    await OptionManager.updateOption("pinnedTab-sync", false);
-  }
-}
-
-OptionManager.onRemoveUnknownHiddenTabsChange = async function(value) {
-  if (value) {
-    await TabHidden.startCleaningUnknownHiddenTabsProcess({doItNow: true});
-  } else {
-    TabHidden.stopCleaningUnknownHiddenTabsProcess();
-  }
-}
-
 
 /**
   * Init or stop the automatic back up process
@@ -151,29 +120,6 @@ OptionManager.onBackUpTimerChange = function(timer, value) {
     ExtensionStorageManager.Backup.startTimer(timer);
   } else {
     ExtensionStorageManager.Backup.stopTimer(timer);
-  }
-}
-
-/**
- * Add/Remove title prefix in window
- * @param {boolean} addTitle
- */
-OptionManager.onShowGroupTitleInWindowChange = function(addTitle) {
-  if (!Utils.hasWindowTitlePreface()) {
-    return;
-  }
-  for (let g of GroupManager.groups) {
-    if (g.windowId !== browser.windows.WINDOW_ID_NONE) {
-      if (addTitle) {
-        WindowManager.setWindowPrefixGroupTitle(g.windowId, g);
-      } else {
-        browser.windows.update(
-          g.windowId, {
-            titlePreface: " ",
-          }
-        );
-      }
-    }
   }
 }
 
@@ -249,12 +195,6 @@ OptionManager.onPrivateWindowSyncChange = async function(state) {
  * Pinned tabs in closed groups are not removed
  */
 OptionManager.onPinnedTabSyncChange = async function(value) {
-  if (value
-    && OptionManager.options.groups.closingState === OPTION_CONSTANTS.CLOSE_HIDDEN) {
-    await OptionManager.updateOption(
-      "groups-closingState", OPTION_CONSTANTS.CLOSE_NORMAL
-    );
-  }
   try {
     await GroupManager.updateAllOpenedGroups();
     return "OptionManager.onPinnedTabSyncChange done!";
@@ -341,15 +281,6 @@ OptionManager.checkCorruptedOptions = function(options=OptionManager.options) {
     }
   }
   return isCorrupted;
-}
-
-OptionManager.isClosingAlived = function() {
-  //return OptionManager.options.groups.closingState === OPTION_CONSTANTS.CLOSE_ALIVE;
-  return false;
-}
-
-OptionManager.isClosingHidden = function() {
-  return OptionManager.options.groups.closingState === OPTION_CONSTANTS.CLOSE_HIDDEN;
 }
 
 export default OptionManager

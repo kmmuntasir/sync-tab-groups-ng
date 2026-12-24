@@ -2,7 +2,6 @@ import Utils from '../../utils/utils'
 import OptionManager from '../../core/optionmanager'
 import LogManager from '../../error/logmanager'
 import TAB_CONSTANTS from '../TAB_CONSTANTS'
-import TabHidden from '../tabhidden'
 import {countPinnedTabs} from './utilsTabs'
 import {getTabsInWindowId} from './getTabs'
 import {removeTabs} from './removeTabs'
@@ -19,24 +18,10 @@ async function openTab(
   index,
   tabIdsCrossRef=undefined
 ) {
-  if (OptionManager.isClosingHidden()) {
-    const wasShown = await TabHidden.showTab(tab.id, windowId, index);
-    if (wasShown) {
-      if (tab.active) await browser.tabs.update(tab.id, {active: true});
-      return await browser.tabs.get(tab.id);
-    }
-  }
-
   let url = tab.url;
 
-  let incognitoAllowed = true;
-  /*
-   * TODO: Chrome seems to not be able to open extension pages in Incognito window
-   * Is it the facts that the extension is not able to work in incognito ?
-   */
-  if (Utils.isChrome()) {
-    incognitoAllowed = !(await browser.windows.get(windowId)).incognito;
-  }
+  // Extension pages (placeholder tabs) can not open in incognito windows
+  const incognitoAllowed = !(await browser.windows.get(windowId)).incognito;
 
   if (Utils.isPrivilegedURL(url) && incognitoAllowed) {
     url = Utils.getPrivilegedURL(tab.title, url, tab.favIconUrl)
@@ -92,7 +77,6 @@ async function openListOfTabs(tabsToOpen, windowId, {
   forceOpenNewTab = false, // Force to open a new tab even if already one
   pendingTab = undefined, // @deprecated
   remove_pinned = OptionManager.options.pinnedTab.sync,
-  forceClosing = false,
 }={}) {
   try {
     if (windowId == null) throw new Error("Impossible to compute openListOfTabs: windowId is null.")
@@ -180,7 +164,7 @@ async function openListOfTabs(tabsToOpen, windowId, {
       if (pendingTab) {
         pendingTab = undefined;
 
-        await removeTabs(tabsToRemove.map(tab => tab.id), {forceClosing});
+        await removeTabs(tabsToRemove.map(tab => tab.id));
       }
 
       // Update current Index

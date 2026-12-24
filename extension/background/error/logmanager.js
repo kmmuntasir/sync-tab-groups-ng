@@ -88,7 +88,6 @@ LogManager.warning = function(message, data=null, {
 
 /**
  * Something that shouldn't happened
- * From async trace enable in Firefox: javascript.options.asyncstack
  * @param {Error|string} error
  * @param {Object} data added to the log
  */
@@ -115,14 +114,6 @@ LogManager.error = function(error, data = null, {
     data: Utils.getCopy(data),
   }
 
-  if (!Utils.isChrome()) {
-    Object.assign(errorLog, {
-      fileName: fullError.fileName.replace(extensionPrefix, '/'),
-      lineNumber: fullError.lineNumber,
-      columnNumber: fullError.lineNumber,
-    });
-  }
-
   if (logs) LogManager.addLog(errorLog, {logs,
     print,
     enable});
@@ -138,15 +129,9 @@ LogManager.error = function(error, data = null, {
 
 // Parse the stack trace to be better readable
 LogManager.getStack = function(stack) {
-  if (!Utils.isChrome()) {
-    return stack.split('@')
-      .map(line => line.replace(extensionPrefix, '/'))
-      .map(line => line.replace('\n', ' => '))
-  } else {
-    return stack.split('at ')
-      .map(line => line.replace(extensionPrefix, '/'))
-      .map(line => line.replace('\n', ''))
-  }
+  return stack.split('at ')
+    .map(line => line.replace(extensionPrefix, '/'))
+    .map(line => line.replace('\n', ''))
 }
 
 // Add the log to the array
@@ -192,9 +177,7 @@ LogManager.addWindowOnErrorListener = function({
 LogManager.downloadLog = async function downloadLog(logs=LogManager.logs) {
   try {
     let d = new Date();
-    const browserInfo = Utils.isChrome()
-      ? "Chrome"
-      : await browser.runtime.getBrowserInfo()
+    const browserInfo = navigator.userAgent;
     let url = await Utils.createFileUrl(
       JSON.stringify({
         version: {

@@ -307,10 +307,6 @@
     "description": ""
   },
 
-  "show_title_window": {
-    "message": "Display the Group Name as a title prefix in all the windows",
-    "description": ""
-  },
 
   "group_name": {
     "message": "Name",
@@ -613,10 +609,6 @@
     "description": "Option section for the groups interface"
   },
 
-  "options_interface_windows": {
-    "message": "Windows",
-    "description": "Option subsection for the groups interface"
-  },
 
   "options_interface_groups": {
     "message": "Groups",
@@ -1125,55 +1117,15 @@
     "description": ""
   },
 
-  "switch_hidden_disable_sync_pinned": {
-    "message": "Hidden tabs are not compatible with keeping pinned tabs in groups. If you continue pinned tabs are not going to be part of groups any more.\nDo you want to continue ?",
-    "description": ""
-  },
 
-  "switch_pinned_included_disable_hidden": {
-    "message": "Hidden tabs are not compatible with keeping pinned tabs in groups. If you continue pinned tabs are going to be part of your groups but your tabs are not going to be hidden any more.\nDo you want to continue ?",
-    "description": ""
-  },
 
-  "close_hidden_tab": {
-    "message": "Close the hidden tab",
-    "description": "From tab context menu"
-  },
 
-  "close_hidden_tabs_in_group": {
-    "message": "Close the hidden tabs in the group",
-    "description": "From tab context menu"
-  },
 
-  "setting_discard_hidden_tab": {
-    "message": "Discard the tabs on hiding",
-    "description": ""
-  },
 
-  "setting_remove_unknown_hidden_tabs": {
-    "message": "Remove the hidden tabs not part of any groups automatically",
-    "description": ""
-  },
 
-  "setting_confirm_unknown_hidden_tabs": {
-    "message": "Are you sure, do you want to close all the hidden tabs not in any groups ?",
-    "description": ""
-  },
 
-  "setting_close_all_hidden_tabs": {
-    "message": "Close ALL the hidden tabs in Firefox.",
-    "description": ""
-  },
 
-  "setting_confirm_close_all_hidden_tabs": {
-    "message": "Are you sure, do you want to close all the hidden tabs in Firefox ?",
-    "description": ""
-  },
 
-  "setting_nothin_close_all_hidden_tabs": {
-    "message": "There is no open hidden tab in Firefox.",
-    "description": ""
-  },
 
   "setting_download_error_log": {
     "message": "Download Error Log",

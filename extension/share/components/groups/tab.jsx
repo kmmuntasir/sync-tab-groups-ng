@@ -116,12 +116,6 @@ class Tab extends React.Component {
       ? (<i className="pinned-icon fa fa-fw fa-thumb-tack"></i>)
       : null;
 
-    const hiddenIcon = this.props.tab.hidden
-      ? (<i className="hidden-icon fa fa-fw fa-eye-slash"
-        title="This tab is hidden."
-      ></i>)
-      : null;
-
     const tabTitleSpan = (
       <span className={"tab-title"}>
         {this.props.tab.title}
@@ -134,7 +128,6 @@ class Tab extends React.Component {
         onCloseTab={this.handleCloseTabClick}
         onOpenTab={this.handleOpenTabClick}
         onPinChange={this.handleChangePin}
-        onRemoveHiddenTab={this.props.onRemoveHiddenTab}
         isPinned={this.props.tab.pinned}
         groups={this.props.groups}
         group={this.props.group}
@@ -182,7 +175,6 @@ class Tab extends React.Component {
       >
         {checkbox}
         {pinnedIcon}
-        {hiddenIcon}
         {favicon}
         {hasFocusIcon}
         {tabTitleSpan}

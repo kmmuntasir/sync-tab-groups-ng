@@ -1,35 +1,16 @@
 import Utils from '../../utils/utils'
 import OptionManager from '../optionmanager'
-import GroupManager from '../groupmanager'
-import TabHidden from '../tabhidden'
 import LogManager from '../../error/logmanager'
 import {getTabsInWindowId} from './getTabs'
 import {openListOfTabs} from './openTabs'
 import {waitTabsToBeClosed} from './utilsTabs'
 
 /**
- * Remove tabs
- * If can hide: hide
- * Else: close
+ * Close tabs
  */
-async function removeTabs(tabIdsToRemove, {
-  forceClosing=false,
-}={}) {
+async function removeTabs(tabIdsToRemove) {
   try {
-    let ids = Utils.getCopy(tabIdsToRemove);
-
-    if (OptionManager.isClosingHidden() && !forceClosing) {
-      const results = await Promise.all(
-        ids.map(id => TabHidden.hideTab(id))
-      );
-      ids.filter((id, index) => results[index]).forEach((id) => GroupManager.setTabIsHidden(id, true));
-      ids = ids.filter((id, index) => !results[index]);
-
-      if (ids.length === 0) {
-        return;
-      }
-    }
-
+    const ids = Utils.getCopy(tabIdsToRemove);
     if (ids.length > 0) {
       await browser.tabs.remove(ids);
       await waitTabsToBeClosed(ids);

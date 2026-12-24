@@ -37,10 +37,6 @@ class TabControls extends React.Component {
       this.getTabOpenAction(),
       this.getTabPinAction(),
     ]
-    if (this.props.tab.hidden) {
-      actions.push(this.getHiddenRemoveAction())
-    }
-
     return (
       <ActionsMenu
         key="tooltip"
@@ -51,16 +47,6 @@ class TabControls extends React.Component {
         customClassNames="tab-edit"
       />
     )
-  }
-
-  getHiddenRemoveAction() {
-    return new Action({
-      key: "hidden_remove",
-      action: this.props.onRemoveHiddenTab.bind(null, this.props.tab.id),
-      close: true,
-      icon: <i className="fa fa-fw fa-eye-slash" />,
-      message: browser.i18n.getMessage("close_hidden_tab"),
-    })
   }
 
   getMoveAction() {

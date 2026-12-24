@@ -8,7 +8,6 @@ import getGroupIndexSortedByPosition from './getGroupIndexSortedByPosition'
 const WindowManager = {};
 globalThis.WindowManager = WindowManager;
 
-WindowManager.WINDOW_GROUPID = "groupId";
 
 WindowManager.WINDOW_CURRENTLY_SWITCHING = {};
 WindowManager.GROUP_CURRENTLY_SWITCHING = {};
@@ -25,9 +24,7 @@ WindowManager.WINDOW_EXCLUDED = {};
  * @param {number} windowId - the window id where to do it
  * @returns {Promise}
  */
-WindowManager.openGroupInWindow = async function(newGroupId, windowId, {
-  forceClosing = false,
-}={}) {
+WindowManager.openGroupInWindow = async function(newGroupId, windowId) {
   try {
     let newGroupIndex = GroupManager.getGroupIndexFromGroupId(
       newGroupId
@@ -39,7 +36,6 @@ WindowManager.openGroupInWindow = async function(newGroupId, windowId, {
       GroupManager.groups[newGroupIndex].tabs, windowId, {
         openAtLeastOne: true,
         pendingTab: true, // for compatibility
-        forceClosing,
       });
 
     await GroupManager.attachWindowWithGroupId(newGroupId, windowId);
@@ -168,7 +164,6 @@ WindowManager.switchGroupInCurrentWindow = async function(newGroupId) {
   let snapOldGroup;
   try {
     const currentWindow = await browser.windows.getLastFocused();
-    let forceClosing = true;
     snapNewGroup = makeSnapOfGroup(
       GroupManager.getGroupFromGroupId(newGroupId)
     );
@@ -180,9 +175,8 @@ WindowManager.switchGroupInCurrentWindow = async function(newGroupId) {
         )
       );
       await GroupManager.detachWindow(currentWindow.id, {fireEvent: false});
-      forceClosing = false;
     }
-    await WindowManager.openGroupInWindow(newGroupId, currentWindow.id, {forceClosing});
+    await WindowManager.openGroupInWindow(newGroupId, currentWindow.id);
 
     checkGroupMatchSnap(snapNewGroup);
     if (snapOldGroup) checkGroupMatchSnap(snapOldGroup);
@@ -473,33 +467,7 @@ WindowManager.openGroupInNewWindow = async function(groupId) {
 }
 
 /**
- * Change the prefix of the window with the group title
- * @param {number} windowId
- * @param {Group} group
- */
-WindowManager.setWindowPrefixGroupTitle = async function(windowId, group) {
-  if (!group || !Utils.hasWindowTitlePreface()) {
-    return;
-  }
-  try {
-    if (windowId === browser.windows.WINDOW_ID_NONE) {
-      return;
-    }
-    await browser.windows.update(
-      windowId, {
-        titlePreface: "[" +
-          Utils.getGroupTitle(group) +
-          "] ",
-      }
-    );
-  } catch (e) {
-    LogManager.error(e, {args: arguments});
-  }
-};
-
-/**
- * Use sessions tools to associate the groupId to window.
- * If window is restored, even if windowId change, the value is still associated with the window.
+ * Mark the group as accessed when a window is bound to it
  * @param {number} windowId
  * @param {number} groupId
  * @returns {Promise}
@@ -507,24 +475,6 @@ WindowManager.setWindowPrefixGroupTitle = async function(windowId, group) {
 WindowManager.associateGroupIdToWindow = async function(windowId, groupId) {
   try {
     GroupManager.setLastAccessed(groupId, Date.now());
-    if (Utils.hasWindowTitlePreface()) {
-      if (OptionManager.options.groups.showGroupTitleInWindow) {
-        let groupIndex = GroupManager.getGroupIndexFromGroupId(
-          groupId, {error: false}
-        );
-        if (groupIndex > -1) {
-          let group = GroupManager.groups[groupIndex];
-          WindowManager.setWindowPrefixGroupTitle(windowId, group);
-        }
-      }
-    }
-    if (Utils.hasSessionWindowValue()) {
-      await browser.sessions.setWindowValue(
-        windowId, // integer
-        WindowManager.WINDOW_GROUPID, // string
-        groupId.toString()
-      );
-    }
     return "WindowManager.associateGroupIdToWindow done";
   } catch (e) {
     LogManager.error(e, {args: arguments});
@@ -536,37 +486,6 @@ WindowManager.isWindowIdOpen = async function(windowId) {
     const windows = await browser.windows.getAll();
     return windows.filter(w => w.id === windowId).length>0;
 
-  } catch (e) {
-    LogManager.error(e, {args: arguments});
-  }
-}
-
-/**
- * Remove groupId stored with the window
- * @param {number} windowId
- * @returns {Promise}
- */
-WindowManager.desassociateGroupIdToWindow = async function(windowId) {
-  try {
-    if (!(await WindowManager.isWindowIdOpen(windowId))) {
-      return;
-    }
-    if (Utils.hasWindowTitlePreface()) {
-      if (OptionManager.options.groups.showGroupTitleInWindow) {
-        browser.windows.update(
-          windowId, {
-            titlePreface: " ",
-          }
-        );
-      }
-    }
-    if (Utils.hasSessionWindowValue()) {
-      await browser.sessions.removeWindowValue(
-        windowId, // integer
-        WindowManager.WINDOW_GROUPID, // string
-      );
-    }
-    return "WindowManager.desassociateGroupIdToWindow done";
   } catch (e) {
     LogManager.error(e, {args: arguments});
   }
@@ -616,24 +535,6 @@ WindowManager.integrateWindowWithTabsComparaison = async function(windowId, {
 }
 
 /**
-  * @returns {number} groupId matched or -1
-  */
-WindowManager.integrateWindowWithSession = async function(windowId, {
-  even_new_one = OptionManager.options.groups.syncNewWindow,
-}={}) {
-  const key = await browser.sessions.getWindowValue(
-    windowId, // integer
-    WindowManager.WINDOW_GROUPID // string
-  );
-
-  let id = -1;
-  if (key !== undefined && GroupManager.getGroupIndexFromGroupId(parseInt(key, 10), {error: false}) !== -1) { // Update Group
-    await GroupManager.attachWindowWithGroupId(parseInt(key, 10), windowId);
-    id = parseInt(key, 10);
-  }
-  return id;
-}
-/**
  * Link an existing window to the groups
  * 1. If already linked, update the link
  * 2. If new window, add group
@@ -660,18 +561,10 @@ WindowManager.integrateWindow = async function(windowId, {
       return -1;
     }
 
-    let id;
-    if (Utils.hasSessionWindowValue()) {
-      id = await WindowManager.integrateWindowWithSession(
-        windowId,
-        {even_new_one}
-      )
-    } else { // Others
-      id = await WindowManager.integrateWindowWithTabsComparaison(
-        windowId,
-        {even_new_one}
-      )
-    }
+    let id = await WindowManager.integrateWindowWithTabsComparaison(
+      windowId,
+      {even_new_one}
+    );
 
     if (id === -1) { // No match
       if (even_new_one ||
@@ -692,9 +585,7 @@ WindowManager.integrateWindow = async function(windowId, {
 }
 
 WindowManager.isErrorWindowNotExists = function(err, windowId) {
-  if (err.message.includes("No window with id") // Chrome
-      || err.message.includes("Invalid window ID") // Firefox
-  ) {
+  if (err.message.includes("No window with id")) {
     LogManager.warning("The window to integrate doesn't exist any more.",
       {windowId}
     );

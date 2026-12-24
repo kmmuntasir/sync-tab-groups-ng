@@ -1,6 +1,6 @@
 import '../../share/theme'
 /** Page Example
-  moz-extension://68ddee50-febc-45b5-bd3d-f7c6264e02a5/tabpages/privileged-tab/privileged-tab.html?title=Debugging%20with%20Firefox%20Developer%20Tools&url=about%3Adebugging&favIconUrl=undefined
+  /tabpages/privileged-tab/privileged-tab.html?title=Extensions&url=chrome%3A%2F%2Fextensions%2F&favIconUrl=undefined
  */
 import React from 'react'
 import ReactDOM from 'react-dom'
@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <li>javascript: URLs</li>
             <li>data: URLs</li>
             <li>file: URLs (i.e., files on the filesystem)</li>
-            <li>privileged about: URLs (for example, about:config, about:addons, about:debugging)</li>
+            <li>about: URLs (for example, about:settings)</li>
           </ul>
           <li className="help_2">{open_url_help_method}</li>
           <ol>

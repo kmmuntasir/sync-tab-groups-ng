@@ -239,10 +239,6 @@
     "message": "Permitir atajos de teclado desde cualquier lugar del navegador.",
     "description": ""
   },
-  "show_title_window": {
-    "message": "Mostrar el nombre del grupo como prefijo de todas las ventanas",
-    "description": ""
-  },
   "group_name": {
     "message": "Nombre",
     "description": ""
@@ -482,10 +478,6 @@
   "options_interface": {
     "message": "Interfaz",
     "description": "Option section for the groups interface"
-  },
-  "options_interface_windows": {
-    "message": "Ventanas",
-    "description": "Option subsection for the groups interface"
   },
   "options_interface_groups": {
     "message": "Grupos",
@@ -893,46 +885,6 @@
   },
   "remove_all_groups": {
     "message": "Remover todos los grupos.",
-    "description": ""
-  },
-  "switch_hidden_disable_sync_pinned": {
-    "message": "Las pestañas ocultas no son compatibles con las pestañas fijas en grupos. Si desea continuar, las pestañas fijas no van a formar más parte de los grupos. ¿Desea continuar?",
-    "description": ""
-  },
-  "switch_pinned_included_disable_hidden": {
-    "message": "Las pestañas ocultas no son compatibles con las pestañas fijas en grupos. Si desea continuar, las pestañas fijas van a ser parte de los grupos pero no estarán más ocultas. ¿Desea continuar?",
-    "description": ""
-  },
-  "close_hidden_tab": {
-    "message": "Cerrar la pestaña oculta",
-    "description": "From tab context menu"
-  },
-  "close_hidden_tabs_in_group": {
-    "message": "Cerrar las pestañas ocultas en el grupo",
-    "description": "From tab context menu"
-  },
-  "setting_discard_hidden_tab": {
-    "message": "Descartar las pestañas al ocultar",
-    "description": ""
-  },
-  "setting_remove_unknown_hidden_tabs": {
-    "message": "Remover las pestañas ocultas que no son parte de ningún grupo de forma automática",
-    "description": ""
-  },
-  "setting_confirm_unknown_hidden_tabs": {
-    "message": "¿Está seguro, que quiere cerrar todas las pestañas escondidas que no son parte de ningún grupo?",
-    "description": ""
-  },
-  "setting_close_all_hidden_tabs": {
-    "message": "Cerrar TODAS las pestañas escondidas en Firefox.",
-    "description": ""
-  },
-  "setting_confirm_close_all_hidden_tabs": {
-    "message": "¿Está seguro, que quiere cerrar todas las pestañas escondidas en Firefox?",
-    "description": ""
-  },
-  "setting_nothin_close_all_hidden_tabs": {
-    "message": "No hay pestañas escondidas abiertas en Firefox.",
     "description": ""
   },
   "setting_download_error_log": {

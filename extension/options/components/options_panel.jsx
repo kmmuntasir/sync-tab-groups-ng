@@ -17,7 +17,6 @@ class OptionsPanel extends React.Component {
           onOptionChange={this.props.onOptionChange}
           selected={this.props.selected}
           onUndiscardLazyTabs={this.props.onUndiscardLazyTabs}
-          onCloseAllHiddenTabs={this.props.onCloseAllHiddenTabs}
           downloadErrorLog={this.props.downloadErrorLog}
         />
         <ShortcutsSection

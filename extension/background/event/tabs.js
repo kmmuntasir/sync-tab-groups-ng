@@ -1,8 +1,5 @@
 import TabManager from '../core/tabmanager/tabManager'
 import Ready from "../utils/ready"
-import OptionManager from '../core/optionmanager'
-import TabHidden from '../core/tabhidden'
-import Utils from '../utils/utils'
 
 const TabsEvents = {};
 
@@ -18,18 +15,12 @@ TabsEvents.initTabsEventListener = function() {
     await TabManager.updateTabsInGroup(tab.windowId);
   }));
   browser.tabs.onRemoved.addListener(Ready.gate(async(tabId, removeInfo) => {
-    /* Bug: onRemoved is fired before the tab is really close
-     * Workaround: keep a delay
-     * https://bugzilla.mozilla.org/show_bug.cgi?id=1396758
-     */
+    // onRemoved can fire before the tab is gone from tabs.query: wait a bit
     setTimeout(async function updateGroupWhenTabRemoved() {
       if (!removeInfo.isWindowClosing) {
         await TabManager.updateTabsInGroup(removeInfo.windowId);
       }
     }, 300);
-    if (Utils.hasHideFunction() && OptionManager.isClosingHidden()) {
-      TabHidden.changeHiddenStateForTab(tabId);
-    }
   }));
   browser.tabs.onMoved.addListener(Ready.gate(async(tabId, moveInfo) => {
     await TabManager.updateTabsInGroup(moveInfo.windowId);

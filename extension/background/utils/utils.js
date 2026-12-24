@@ -151,26 +151,6 @@ Utils.wait = async function(time) {
 }
 
 
-Utils.isFirefox = () => browser.runtime.getBrowserInfo != null;
-Utils.isChrome = () => !Utils.isFirefox();
-
-
-Utils.hasDiscardFunction = () => browser.tabs.discard != null;
-Utils.hasSessionWindowValue = () => browser.sessions?.getWindowValue != null;
-Utils.hasWindowTitlePreface = () => Utils.isFirefox();
-Utils.hasHideFunction = () =>  browser.tabs.hide != null;
-
-/**
- * Return true if the browser is FF57 or above
- * @returns {boolean}
- * @deprecated
- */
-Utils.isFF57 = function() {
-  if (browser.sessions?.getWindowValue !== undefined) {
-    return true;
-  }
-  return false;
-}
 
 
 /**

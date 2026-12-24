@@ -55,12 +55,6 @@ GroupsMessenger.popupMessenger = function(message) {
   case "Group:Expand":
     BackgroundHelper.onChangeExpand(message.params);
     break;
-  case "Tab:RemoveHiddenTab":
-    BackgroundHelper.onRemoveHiddenTab(message.params);
-    break;
-  case "Group:RemoveHiddenTabsInGroup":
-    BackgroundHelper.onRemoveHiddenTabsInGroup(message.params);
-    break;
   }
 }
 

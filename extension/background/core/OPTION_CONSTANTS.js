@@ -7,9 +7,6 @@ OPTION_CONSTANTS.SORT_RECENT_OLD = 1;
 OPTION_CONSTANTS.SORT_ALPHABETICAL = 2;
 OPTION_CONSTANTS.SORT_LAST_ACCESSED = 3;
 OPTION_CONSTANTS.SORT_CUSTOM = 4;
-OPTION_CONSTANTS.CLOSE_NORMAL = 0;
-OPTION_CONSTANTS.CLOSE_ALIVE = 1;
-OPTION_CONSTANTS.CLOSE_HIDDEN = 2;
 OPTION_CONSTANTS.THEME_SYSTEM = 0;
 OPTION_CONSTANTS.THEME_LIGHT = 1;
 OPTION_CONSTANTS.THEME_DARK = 2;
@@ -44,12 +41,8 @@ OPTION_CONSTANTS.TEMPLATE = function() {
     groups: {
       syncNewWindow: true,
       removeEmptyGroup: false,
-      showGroupTitleInWindow: false,
       sortingType: OPTION_CONSTANTS.SORT_LAST_ACCESSED,
       discardedOpen: true,
-      closingState: OPTION_CONSTANTS.CLOSE_NORMAL,
-      discardedHide: false,
-      removeUnknownHiddenTabs: false,
     },
     popup: {
       maximized: false,

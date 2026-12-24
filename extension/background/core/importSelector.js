@@ -71,13 +71,6 @@ ImportSelector.onOpenGroupsSelector = async function({
     // The window is not visible
     windowInfo["type"] = "popup";
     ImportSelector.WINDOW_ID = (await browser.windows.create(windowInfo)).id;
-
-    // Linux Bug: https://bugzilla.mozilla.org/show_bug.cgi?id=1408446
-    // Extension pages are not well displayed on opening
-    // Resizing, right-click... does show the content
-    await browser.windows.update(ImportSelector.WINDOW_ID, {
-      height: height-1,
-    });
   } else {
     const tab = await browser.tabs.query({
       windowId: ImportSelector.WINDOW_ID,
