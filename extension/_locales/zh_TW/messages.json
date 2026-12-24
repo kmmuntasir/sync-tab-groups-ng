@@ -564,7 +564,7 @@
     "description": ""
   },
   "sync_backend_chrome": {
-    "message": "瀏覽器同步（您的 Google 帳戶，上限 100 KB）",
+    "message": "Chrome 同步（無需登入，上限 100 KB）",
     "description": ""
   },
   "sync_backend_drive": {

@@ -13,7 +13,7 @@ FEATURES
 - Groups Manager: see, search, move and reorder all your groups and tabs
 - Keyboard shortcuts and a right-click menu to move tabs between groups
 - Export, import and automatic backups to files, and an optional bookmarks backup
-- Optional sync across devices: browser sync, Google Drive, bookmarks or a local folder (off by default)
+- Optional sync across devices: Chrome sync (no sign-in needed), Google Drive, bookmarks or a local folder (off by default)
 - Light, dark or system theme
 - Open source (MIT): https://github.com/kmmuntasir/sync-tab-groups-ng
 
@@ -27,7 +27,7 @@ Organize the user's browser tabs in named groups, one group per window, so they 
 ## Permission justifications
 
 - tabs: read the tabs of each window to save them in its group, and open or close tabs when the user switches groups.
-- storage: save the groups and settings in the browser, and, when the user turns sync on with browser sync, in `chrome.storage.sync`.
+- storage: save the groups and settings in the browser, and, when the user turns sync on with Chrome sync, in `chrome.storage.sync`.
 - unlimitedStorage: users with many groups exceed the default local storage quota.
 - downloads: save the exports and the automatic backup files the user asks for.
 - notifications: show errors, import results and the offer to restore groups on a new install.

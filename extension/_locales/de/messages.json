@@ -892,7 +892,7 @@
     "description": ""
   },
   "sync_backend_chrome": {
-    "message": "Browser-Synchronisierung (Ihr Google-Konto, bis 100 KB)",
+    "message": "Chrome-Synchronisierung (ohne Anmeldung, bis 100 KB)",
     "description": ""
   },
   "sync_backend_drive": {

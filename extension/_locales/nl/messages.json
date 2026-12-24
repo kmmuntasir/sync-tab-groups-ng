@@ -70,7 +70,7 @@
     "description": ""
   },
   "sync_backend_chrome": {
-    "message": "Browsersynchronisatie (je Google-account, tot 100 KB)",
+    "message": "Chrome-synchronisatie (zonder inloggen, tot 100 KB)",
     "description": ""
   },
   "sync_backend_drive": {

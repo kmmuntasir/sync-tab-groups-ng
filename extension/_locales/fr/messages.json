@@ -952,7 +952,7 @@
     "description": ""
   },
   "sync_backend_chrome": {
-    "message": "Synchronisation du navigateur (votre compte Google, 100 Ko max)",
+    "message": "Synchronisation Chrome (sans connexion, 100 Ko max)",
     "description": ""
   },
   "sync_backend_drive": {

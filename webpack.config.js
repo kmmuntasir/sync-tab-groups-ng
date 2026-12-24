@@ -89,7 +89,7 @@ const config = {
           from: path.resolve(__dirname, 'node_modules/webextension-polyfill/dist/browser-polyfill.min.js'),
           to: 'lib/browser-polyfill.js',
         },
-        {from: path.resolve(__dirname, 'LICENSE'), to: 'LICENSE'},
+        {from: path.resolve(__dirname, 'LICENSE'), to: 'LICENSE', toType: 'file'},
         {from: path.resolve(__dirname, 'THIRD_PARTY_NOTICES.md'), to: 'THIRD_PARTY_NOTICES.md'},
       ],
     }),

@@ -435,7 +435,7 @@
     "description": ""
   },
   "sync_backend_chrome": {
-    "message": "Синхронизация браузера (ваш аккаунт Google, до 100 КБ)",
+    "message": "Синхронизация Chrome (без входа, до 100 КБ)",
     "description": ""
   },
   "sync_backend_drive": {

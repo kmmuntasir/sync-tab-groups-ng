@@ -952,7 +952,7 @@
     "description": ""
   },
   "sync_backend_chrome": {
-    "message": "Sincronización del navegador (tu cuenta de Google, hasta 100 KB)",
+    "message": "Sincronización de Chrome (sin iniciar sesión, hasta 100 KB)",
     "description": ""
   },
   "sync_backend_drive": {

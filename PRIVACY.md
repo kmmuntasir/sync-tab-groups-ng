@@ -19,7 +19,7 @@ The extension keeps backup copies of your groups in the browser storage. Exports
 
 If you turn on **Preferences > Sync** (off by default), your groups (names, tab titles and addresses) are saved in the storage you choose:
 
-- **Browser sync**: `chrome.storage.sync`, synced by your browser through your Google account, under Google's terms.
+- **Chrome sync**: `chrome.storage.sync`, synced by your browser through the Google account signed in to it (no sign-in in the extension), under Google's terms.
 - **Google Drive**: a hidden app folder in your own Google Drive that only this extension can access (scope `drive.appdata`). The sign-in token is kept in the browser session only.
 - **Bookmarks**: a bookmarks folder, synced by your browser like your other bookmarks.
 - **A folder**: a file in a folder you pick on your computer.

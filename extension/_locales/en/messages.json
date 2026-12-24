@@ -1203,7 +1203,7 @@
   },
 
   "sync_backend_chrome": {
-    "message": "Browser sync (your Google account, up to 100 KB)",
+    "message": "Chrome sync (no sign-in needed, up to 100 KB)",
     "description": ""
   },
 
