@@ -86,7 +86,7 @@ Read the [user guide](https://kmmuntasir.github.io/sync-tab-groups-ng/) for the 
 
 ## Install
 
-**Chrome Web Store:** coming soon.
+**Chrome Web Store:** [Sync Tab Groups NG](https://chromewebstore.google.com/detail/nmknbpjenajlllicniihlakmlgfiileb).
 
 **From source:**
 

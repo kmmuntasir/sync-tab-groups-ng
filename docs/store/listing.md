@@ -130,5 +130,5 @@ No account needed. Click the toolbar icon to open the menu, create a group, and 
 
 - After a version bump, upload a new zip built by `npm run release`.
 - After a UI change, update the screenshots.
-- When the item is published, set the store links: README ("coming soon"), the `#` button in
-  `docs/index.html`, with `https://chromewebstore.google.com/detail/nmknbpjenajlllicniihlakmlgfiileb`.
+
+Store page: `https://chromewebstore.google.com/detail/nmknbpjenajlllicniihlakmlgfiileb`.
