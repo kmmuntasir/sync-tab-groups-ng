@@ -57,8 +57,8 @@ version in **Preferences > Groups > Import**.
 
 - `manifest_version` 3: `action`, service worker background; 16/48/128 icons added.
 - Chrome and Chromium only. The Firefox code is removed: hidden tabs (`tabHide`), the group
-  name in the window title, and the `sessions` window binding. Firefox still runs the original
-  extension.
+  name in the window title, and the `sessions` window binding. On Firefox, use
+  [Tabs Superpower](https://github.com/officialmmt/tabs-superpower), a Firefox fork of the original.
 - Service worker lifecycle: listeners are registered at top level and wait for the groups to
   load; a worker restart keeps the window/group bindings (`storage.session` flag) instead of
   guessing them again; a keep-alive stops Chrome from unloading the in-memory state.
