@@ -6,6 +6,12 @@ const TerserPlugin = require('terser-webpack-plugin');
 const devConfig = require('./webpack.dev.config');
 const prodConfig = require('./webpack.prod.config');
 
+// Public key of the Chrome Web Store item nmknbpjenajlllicniihlakmlgfiileb.
+// Added to development builds only, so unpacked builds get the store ID.
+// The store rejects a package with "key": never add it to production.
+const STORE_KEY = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzo9NSyJUI+bRF25wXgRvGObYxCEvUVw+3GyMpY9VMf9c0VdN2l3ub+JaTTRAMSVqJZK3zV/nEA8ZGJHqyea7cEwhfnTh9xYQ3cyaANO6ygIHzh1mtbAdSuIYZAkEGFkHKNFDfqGmaz+1I8MnpshfTozjPnpwt+viXXBe5kYf4dsmIpbxjfpM7A6tsXmsprcV6BZwM+bVEl8DOmr4X/KcrDuw0MieICy6bfIoCd6+qBe5aVaHZZva1NQ8u81yvu2qCVaOQ36dyb6eGYCQpc1urRGi3U1HCad9bFeNPl+0StCau+YDeDxLfOCTnLFppK1Mss+IBBJMS4I7Te44BJNyRwIDAQAB';
+let isProduction = false;
+
 const config = {
   context: path.resolve(__dirname, './extension'),
   entry: {
@@ -81,7 +87,12 @@ const config = {
     new CopyWebpackPlugin({
       patterns: [
         {from: '_locales', to: '_locales'},
-        {from: 'manifest.json', to: 'manifest.json'},
+        {
+          from: 'manifest.json',
+          to: 'manifest.json',
+          transform: (content) => isProduction ? content :
+            JSON.stringify({...JSON.parse(content), key: STORE_KEY}, null, 2),
+        },
         {from: '**/*.html'},
         {from: '**/*.css'},
         {from: '**/*.png'},
@@ -97,6 +108,7 @@ const config = {
 };
 
 module.exports = (env, argv) => {
+  isProduction = argv.mode === 'production';
   const envConfig = argv.mode === 'production' ? prodConfig : devConfig;
   return merge(config, envConfig);
 };

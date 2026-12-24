@@ -1207,10 +1207,6 @@
     "description": ""
   },
 
-  "sync_backend_drive": {
-    "message": "Google Drive (hidden app folder)",
-    "description": ""
-  },
 
   "sync_backend_bookmarks": {
     "message": "Bookmarks (synced with your bookmarks)",
@@ -1227,15 +1223,7 @@
     "description": ""
   },
 
-  "sync_drive_signin": {
-    "message": "Sign in to Google Drive",
-    "description": ""
-  },
 
-  "sync_drive_not_configured": {
-    "message": "Google Drive is not configured in this version.",
-    "description": ""
-  },
 
   "sync_bookmarks_help": {
     "message": "Saved in Other bookmarks/SyncTabGroups/_sync. Works with every browser that syncs the bookmarks.",

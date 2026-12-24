@@ -73,10 +73,6 @@
     "message": "Chrome-synchronisatie (zonder inloggen, tot 100 KB)",
     "description": ""
   },
-  "sync_backend_drive": {
-    "message": "Google Drive (verborgen app-map)",
-    "description": ""
-  },
   "sync_backend_bookmarks": {
     "message": "Bladwijzers (gesynchroniseerd met je bladwijzers)",
     "description": ""
@@ -87,14 +83,6 @@
   },
   "sync_chrome_help": {
     "message": "Gebruikt de synchronisatie van de browser: zet synchronisatie aan in de browserinstellingen. Niet beschikbaar in browsers zonder Google-synchronisatie.",
-    "description": ""
-  },
-  "sync_drive_signin": {
-    "message": "Inloggen bij Google Drive",
-    "description": ""
-  },
-  "sync_drive_not_configured": {
-    "message": "Google Drive is niet ingesteld in deze versie.",
     "description": ""
   },
   "sync_bookmarks_help": {

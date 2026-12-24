@@ -62,7 +62,7 @@ const ChromeSyncBackend = {
     if (othersSize + size > chrome.storage.sync.QUOTA_BYTES) {
       throw new Error(`Too large for the browser sync storage: ${Math.ceil(size / 1024)} KB, `
         + `${Math.floor((chrome.storage.sync.QUOTA_BYTES - othersSize) / 1024)} KB available. `
-        + "Choose Google Drive, bookmarks or a folder instead.");
+        + "Choose bookmarks or a folder instead.");
     }
     // Not enough room for old + new together: drop the old copy first
     if (othersSize + size + await chrome.storage.sync.getBytesInUse(old) > chrome.storage.sync.QUOTA_BYTES) {

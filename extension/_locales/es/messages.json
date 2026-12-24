@@ -955,10 +955,6 @@
     "message": "Sincronización de Chrome (sin iniciar sesión, hasta 100 KB)",
     "description": ""
   },
-  "sync_backend_drive": {
-    "message": "Google Drive (carpeta de aplicación oculta)",
-    "description": ""
-  },
   "sync_backend_bookmarks": {
     "message": "Marcadores (sincronizados con tus marcadores)",
     "description": ""
@@ -969,14 +965,6 @@
   },
   "sync_chrome_help": {
     "message": "Usa la sincronización del navegador: actívala en la configuración del navegador. No disponible en navegadores sin sincronización de Google.",
-    "description": ""
-  },
-  "sync_drive_signin": {
-    "message": "Iniciar sesión en Google Drive",
-    "description": ""
-  },
-  "sync_drive_not_configured": {
-    "message": "Google Drive no está configurado en esta versión.",
     "description": ""
   },
   "sync_bookmarks_help": {

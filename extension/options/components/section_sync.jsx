@@ -8,15 +8,12 @@ import OptionButton from '../../share/components/forms/optionbutton'
 import TextInput from '../../share/components/forms/textinput'
 import OPTION_CONSTANTS from '../../background/core/OPTION_CONSTANTS'
 import Utils from '../../background/utils/utils'
-import DriveBackend from '../../background/sync/backends/drive'
-import {DRIVE_CLIENT_ID} from '../../background/sync/config'
 import {getFolderHandle, setFolderHandle} from '../../share/folderHandle'
 
 const msg = (key, ...subs) => browser.i18n.getMessage(key, subs);
 
 // Optional permission each storage needs (asked in a click: user gesture)
 const PERMISSION = {
-  [OPTION_CONSTANTS.SYNC_DRIVE]: "identity",
   [OPTION_CONSTANTS.SYNC_BOOKMARKS]: "bookmarks",
 };
 
@@ -86,17 +83,6 @@ class SyncSection extends React.Component {
     this.props.onOptionChange("sync-backend", backend);
   }
 
-  async onDriveSignIn() {
-    if (!(await this.askPermission(OPTION_CONSTANTS.SYNC_DRIVE))) return;
-    try {
-      await DriveBackend.signIn();
-    } catch (e) {
-      alert(e.message);
-    }
-    this.refreshProfiles();
-    Utils.sendMessage("Sync:Now", {});
-  }
-
   async onChooseFolder() {
     try {
       const handle = await window.showDirectoryPicker({id: "stg-sync",
@@ -129,10 +115,6 @@ class SyncSection extends React.Component {
     switch (backend) {
     case OPTION_CONSTANTS.SYNC_CHROME:
       return <p>{msg("sync_chrome_help")}</p>;
-    case OPTION_CONSTANTS.SYNC_DRIVE:
-      return DRIVE_CLIENT_ID
-        ? <OptionButton title={msg("sync_drive_signin")} onClick={this.onDriveSignIn.bind(this)} highlight={true}/>
-        : <p>{msg("sync_drive_not_configured")}</p>;
     case OPTION_CONSTANTS.SYNC_BOOKMARKS:
       return <p>{msg("sync_bookmarks_help")}</p>;
     case OPTION_CONSTANTS.SYNC_FOLDER:
@@ -225,8 +207,6 @@ class SyncSection extends React.Component {
                 choices={[
                   {value: OPTION_CONSTANTS.SYNC_CHROME,
                     label: msg("sync_backend_chrome")},
-                  {value: OPTION_CONSTANTS.SYNC_DRIVE,
-                    label: msg("sync_backend_drive")},
                   {value: OPTION_CONSTANTS.SYNC_BOOKMARKS,
                     label: msg("sync_backend_bookmarks")},
                   {value: OPTION_CONSTANTS.SYNC_FOLDER,

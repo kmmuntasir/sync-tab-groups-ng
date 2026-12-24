@@ -22,8 +22,7 @@
     "offscreen"
   ],
   "optional_permissions": [
-    "bookmarks",
-    "identity"
+    "bookmarks"
   ],
   "background": {
     "service_worker": "background.js"

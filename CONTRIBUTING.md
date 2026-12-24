@@ -25,7 +25,7 @@ Load `build/` as an unpacked extension (`chrome://extensions`, Developer mode). 
 - CI must pass.
 - Use `feat:` or `fix:` commit prefixes; the release workflow builds the changelog from them.
 - Say how you tested it (browser and version).
-- Never commit OAuth client secrets or personal data. The Drive client ID in `extension/background/sync/config.js` is not a secret.
+- Never commit secrets or personal data.
 
 ## Translations
 

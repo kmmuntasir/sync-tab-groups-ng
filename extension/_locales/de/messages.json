@@ -895,10 +895,6 @@
     "message": "Chrome-Synchronisierung (ohne Anmeldung, bis 100 KB)",
     "description": ""
   },
-  "sync_backend_drive": {
-    "message": "Google Drive (versteckter App-Ordner)",
-    "description": ""
-  },
   "sync_backend_bookmarks": {
     "message": "Lesezeichen (mit Ihren Lesezeichen synchronisiert)",
     "description": ""
@@ -909,14 +905,6 @@
   },
   "sync_chrome_help": {
     "message": "Nutzt die Synchronisierung des Browsers: Aktivieren Sie sie in den Browser-Einstellungen. Nicht verfügbar in Browsern ohne Google-Synchronisierung.",
-    "description": ""
-  },
-  "sync_drive_signin": {
-    "message": "Bei Google Drive anmelden",
-    "description": ""
-  },
-  "sync_drive_not_configured": {
-    "message": "Google Drive ist in dieser Version nicht eingerichtet.",
     "description": ""
   },
   "sync_bookmarks_help": {

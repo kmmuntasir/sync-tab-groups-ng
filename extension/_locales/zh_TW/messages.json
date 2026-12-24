@@ -567,10 +567,6 @@
     "message": "Chrome 同步（無需登入，上限 100 KB）",
     "description": ""
   },
-  "sync_backend_drive": {
-    "message": "Google 雲端硬碟（隱藏的應用程式資料夾）",
-    "description": ""
-  },
   "sync_backend_bookmarks": {
     "message": "書籤（與您的書籤一起同步）",
     "description": ""
@@ -581,14 +577,6 @@
   },
   "sync_chrome_help": {
     "message": "使用瀏覽器的同步功能：請在瀏覽器設定中開啟同步。不支援沒有 Google 同步的瀏覽器。",
-    "description": ""
-  },
-  "sync_drive_signin": {
-    "message": "登入 Google 雲端硬碟",
-    "description": ""
-  },
-  "sync_drive_not_configured": {
-    "message": "此版本未設定 Google 雲端硬碟。",
     "description": ""
   },
   "sync_bookmarks_help": {

@@ -955,10 +955,6 @@
     "message": "Synchronisation Chrome (sans connexion, 100 Ko max)",
     "description": ""
   },
-  "sync_backend_drive": {
-    "message": "Google Drive (dossier d'application caché)",
-    "description": ""
-  },
   "sync_backend_bookmarks": {
     "message": "Favoris (synchronisés avec vos favoris)",
     "description": ""
@@ -969,14 +965,6 @@
   },
   "sync_chrome_help": {
     "message": "Utilise la synchronisation du navigateur : activez-la dans les paramètres du navigateur. Indisponible dans les navigateurs sans synchronisation Google.",
-    "description": ""
-  },
-  "sync_drive_signin": {
-    "message": "Se connecter à Google Drive",
-    "description": ""
-  },
-  "sync_drive_not_configured": {
-    "message": "Google Drive n'est pas configuré dans cette version.",
     "description": ""
   },
   "sync_bookmarks_help": {

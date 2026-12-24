@@ -13,20 +13,17 @@ import Utils from '../utils/utils'
 import LogManager from '../error/logmanager'
 import {mergeGroups, hashGroup, SNAPSHOT_VERSION} from './merge'
 import ChromeSyncBackend from './backends/chromeSync'
-import DriveBackend from './backends/drive'
 import BookmarksBackend from './backends/bookmarks'
 import FolderBackend from './backends/folder'
 
 const BACKENDS = {
   [OPTION_CONSTANTS.SYNC_CHROME]: ChromeSyncBackend,
-  [OPTION_CONSTANTS.SYNC_DRIVE]: DriveBackend,
   [OPTION_CONSTANTS.SYNC_BOOKMARKS]: BookmarksBackend,
   [OPTION_CONSTANTS.SYNC_FOLDER]: FolderBackend,
 };
 // Delay before pushing a local change (bookmarks are slow to write)
 const PUSH_DELAY = {
   chrome: 30 * 1000,
-  drive: 30 * 1000,
   bookmarks: 2 * 60 * 1000,
   folder: 10 * 1000,
 };
@@ -171,8 +168,6 @@ async function cycle() {
   const avail = await be.available();
   if (!avail.ok) throw new Error({
     "permission": "Allow the access in Preferences > Sync",
-    "sign-in": "Sign in to Google Drive in Preferences > Sync",
-    "not-configured": "Google Drive is not configured in this build",
     "none": "Choose a folder in Preferences > Sync",
     "prompt": "Allow the access to the folder again in Preferences > Sync",
     "denied": "The access to the folder was denied",

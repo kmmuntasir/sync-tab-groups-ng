@@ -238,8 +238,10 @@
 
 .select select {
   display: inline-block;
-  width: 200px;
-  padding: 10px 15px;
+  /* Fit the longest choice, room on the right for the arrow */
+  width: auto;
+  min-width: 200px;
+  padding: 10px 30px 10px 15px;
   cursor: pointer;
   color: var(--text-strong);
   border: 0;

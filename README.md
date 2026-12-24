@@ -33,6 +33,10 @@ It is a fork of [Sync Tab Groups](https://github.com/Morikko/sync-tab-groups) by
 Chrome and other Chromium browsers (Brave, Edge, Vivaldi, Thorium...). The original is MV2, which
 current Chrome no longer runs, and it is no longer maintained.
 
+**Huge respect to Eric: all credit for the idea and the design goes to him.** He built Sync Tab
+Groups and maintained it for years, and many people managed their tabs with it every day. This
+project exists to keep his work alive.
+
 **Coming from Sync Tab Groups?** It looks and works the way you remember. Import a JSON export or a
 backup file of the old version in **Preferences > Groups > Import** and your groups are back.
 
@@ -69,13 +73,12 @@ backup file of the old version in **Preferences > Groups > Import** and your gro
   | Storage | Sign-in | Notes |
   | --- | --- | --- |
   | Chrome sync (default) | None | `chrome.storage.sync` of the Google account signed in to the browser, up to 100 KB |
-  | Google Drive | Google | Hidden app folder in your own Drive |
   | Bookmarks | None | Synced by the browser with your bookmarks |
   | Local folder | None | Offline, or a Dropbox, OneDrive or Syncthing folder |
 
 - **Theme** *(new)*. System (default), Light or Dark, for every page and the toolbar icon.
-- **Fewer permissions.** `bookmarks` and `identity` are optional: the browser asks for them only
-  when you turn on a feature that needs them.
+- **Fewer permissions.** `bookmarks` is optional: the browser asks for it only when you turn on a
+  feature that needs it.
 - **Translated** into English, French, Spanish and German, with partial Dutch, Russian and
   Traditional Chinese.
 
@@ -119,8 +122,6 @@ closed copy named `<group> (conflict: <device>)`. Nothing is lost. See
 
 - A group open in windows on two devices at once is not merged: each window keeps its tabs.
 - Folder sync: after a browser restart, the browser may ask to allow the folder access again.
-- Google Drive sync needs an OAuth client ID in the build, see
-  [docs/google-drive-setup.md](docs/google-drive-setup.md).
 
 ## Development
 

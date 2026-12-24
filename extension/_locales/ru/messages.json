@@ -438,10 +438,6 @@
     "message": "Синхронизация Chrome (без входа, до 100 КБ)",
     "description": ""
   },
-  "sync_backend_drive": {
-    "message": "Google Диск (скрытая папка приложения)",
-    "description": ""
-  },
   "sync_backend_bookmarks": {
     "message": "Закладки (синхронизируются с вашими закладками)",
     "description": ""
@@ -452,14 +448,6 @@
   },
   "sync_chrome_help": {
     "message": "Использует синхронизацию браузера: включите её в настройках браузера. Недоступно в браузерах без синхронизации Google.",
-    "description": ""
-  },
-  "sync_drive_signin": {
-    "message": "Войти в Google Диск",
-    "description": ""
-  },
-  "sync_drive_not_configured": {
-    "message": "Google Диск не настроен в этой версии.",
     "description": ""
   },
   "sync_bookmarks_help": {
