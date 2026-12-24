@@ -40,8 +40,8 @@ version in **Preferences > Groups > Import**.
 - Sync across devices, off by default, in **Preferences > Sync**. Each device saves its groups in
   a profile; **Sync with it** joins the profile of another device (both keep the same groups),
   **Import a copy** adds its groups once. A group open in a window is never changed by the sync;
-  when a closed group was changed on two devices, the older version is kept as a "(conflict)"
-  copy. Storage, chosen by the user:
+  when a closed group was changed on two devices, the newer version wins and the other is kept as
+  a closed copy named `<group> (conflict: <device>)`. Storage, chosen by the user:
   - Browser sync (`chrome.storage.sync`, up to 100 KB, needs Google sync in the browser).
   - Google Drive hidden app folder: needs an OAuth client ID in the build, see
     [docs/google-drive-setup.md](docs/google-drive-setup.md).

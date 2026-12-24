@@ -91,37 +91,13 @@
     "message": "Importer les groupes",
     "description": "Name of the menu"
   },
-  "save_bookmarks_groups": {
-    "message": "Sauvegarder les groupes dans vos favoris",
-    "description": "Name of the menu"
-  },
-  "group_title": {
-    "message": "Groupe",
-    "description": "Option section title"
-  },
-  "new_window": {
-    "message": "Une nouvelle fenêtre crée automatiquement un nouveau groupe.",
-    "description": "Label new window"
-  },
   "remove_empty_groups": {
     "message": "Supprimer automatiquement les groupes sans onglet.",
     "description": "Label remove empty groups"
   },
-  "new_private_window": {
-    "message": "Une nouvelle fenêtre privée crée automatiquement un nouveau groupe.",
-    "description": "Label new private window"
-  },
-  "close_private_window": {
-    "message": "Supprimer le groupe d'une fenêtre privée lorsque celle-ci est fermée.",
-    "description": "Label close private window"
-  },
   "pinned_tabs_title": {
     "message": "Onglets épinglés",
     "description": "Option section title"
-  },
-  "sync_pinned_tabs": {
-    "message": "Inclure les onglets épinglés dans les groupes (sinon ceux-ci ne seront pas fermés lorsque vous changerez de groupe)",
-    "description": "Label sync pinned tabs"
   },
   "bookmarks_title": {
     "message": "Favoris",
@@ -179,10 +155,6 @@
     "message": "Titre",
     "description": ""
   },
-  "tab_address": {
-    "message": "URL",
-    "description": ""
-  },
   "copy_url": {
     "message": "Copier l'URL dans le presse-papier",
     "description": ""
@@ -205,10 +177,6 @@
   },
   "open_url_help_method_part_3": {
     "message": "Appuyer sur Entrée",
-    "description": ""
-  },
-  "privileged_url_help_warning": {
-    "message": "Attention : ces onglets sont fermés automatiquement par Firefox lorsque l'extension est mise à jour ou désactivée.",
     "description": ""
   },
   "shortcut_list": {
@@ -239,7 +207,7 @@
     "message": "Ferme et supprime le groupe actuellement ouvert dans la fenêtre, puis bascule sur le prochain groupe fermé.",
     "description": ""
   },
-  "command_description__execute_browser_action": {
+  "command_description__execute_action": {
     "message": "Ouvrir le menu de l'extension",
     "description": ""
   },
@@ -277,10 +245,6 @@
   },
   "group_name": {
     "message": "Nom",
-    "description": ""
-  },
-  "bookmarks_weak_help": {
-    "message": "La sauvegarde automatique dans les favoris est instable. Il est actuellement recommandé de ne pas l'utiliser.",
     "description": ""
   },
   "label_sort_custom": {
@@ -358,10 +322,6 @@
   "options_about_start": {
     "message": "Bienvenue ! Je recommande vivement de commencer par visiter les différents menus d'options. Ainsi, Sync Tab Groups NG pourra correspondre au mieux à vos besoins. De plus, grâce aux explications vous pourrez mieux comprendre son fonctionnement.",
     "description": ""
-  },
-  "options_about_further": {
-    "message": "Pour plus d'informations, consultez le Guide (lien dans le menu de navigation) sur le site officiel de Sync Tab Groups NG.",
-    "description": "Not used yet!"
   },
   "options_about_enjoy": {
     "message": "J'espère que vous appréciez votre expérience avec Sync Tab Groups NG. Si c'est le cas, n'hésitez pas à laisser votre avis sur la page de téléchargement de l'extension.",

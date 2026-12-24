@@ -91,37 +91,13 @@
     "message": "Importar grupos",
     "description": "Name of the menu"
   },
-  "save_bookmarks_groups": {
-    "message": "Guardar tus grupos en marcadores",
-    "description": "Name of the menu"
-  },
-  "group_title": {
-    "message": "Grupo",
-    "description": "Option section title"
-  },
-  "new_window": {
-    "message": "Una nueva ventana abierta crea automáticamente un nuevo grupo.",
-    "description": "Label new window"
-  },
   "remove_empty_groups": {
     "message": "Eliminar los grupos que no poseen pestañas automáticamente",
     "description": "Label remove empty groups"
   },
-  "new_private_window": {
-    "message": "Una nueva ventana privada crea automáticamente un nuevo grupo.",
-    "description": "Label new private window"
-  },
-  "close_private_window": {
-    "message": "Eliminar el grupo en una ventana privada, cuando esta ventana se cierre.",
-    "description": "Label close private window"
-  },
   "pinned_tabs_title": {
     "message": "Pestañas fijas",
     "description": "Option section title"
-  },
-  "sync_pinned_tabs": {
-    "message": "Incluir pestañas fijas dentro de los grupos (de lo contrario, no se cerrarán al cambiar de grupo).",
-    "description": "Label sync pinned tabs"
   },
   "bookmarks_title": {
     "message": "Marcadores",
@@ -179,10 +155,6 @@
     "message": "Título",
     "description": ""
   },
-  "tab_address": {
-    "message": "URL",
-    "description": ""
-  },
   "copy_url": {
     "message": "Copiar URL en el portapapeles",
     "description": ""
@@ -205,10 +177,6 @@
   },
   "open_url_help_method_part_3": {
     "message": "Presionar enter",
-    "description": ""
-  },
-  "privileged_url_help_warning": {
-    "message": "Advertencia: aquellas URLs son cerradas automáticamente por el navegador cuando la extensión es actualizada o desactivada.",
     "description": ""
   },
   "shortcut_list": {
@@ -239,7 +207,7 @@
     "message": "Cerrar y eliminar grupo actual en la ventana.",
     "description": ""
   },
-  "command_description__execute_browser_action": {
+  "command_description__execute_action": {
     "message": "Abrir menú de Sync Tab Groups NG.",
     "description": ""
   },
@@ -277,10 +245,6 @@
   },
   "group_name": {
     "message": "Nombre",
-    "description": ""
-  },
-  "bookmarks_weak_help": {
-    "message": "El auto-guardado de marcadores puede ser problemático. Recomiento no usarlo hasta que lo haya arreglado.",
     "description": ""
   },
   "label_sort_custom": {
@@ -358,10 +322,6 @@
   "options_about_start": {
     "message": "¡Bienvenido a Sync Tab Groups NG! Te recomiendo que comiences mirando las distintas opciones. Deberías poder personalizar Sync Tab Groups NG para que cumpla tus expectativas. Además, entenderás cómo usar la extensión de forma correcta, dado que cada opción está explicada.",
     "description": ""
-  },
-  "options_about_further": {
-    "message": "Para más información, hecha un vistazo a la guía (usa el link en la barra de navegación), en el sitio web de Sync Tab Groups NG.",
-    "description": "Not used yet!"
   },
   "options_about_enjoy": {
     "message": "Espero que estés disfrutando de tu experiencia con Sync Tab Groups NG. De ser así, por favor recuerda agregar una buena revisión en el sitio de la extensión.",

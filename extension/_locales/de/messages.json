@@ -109,45 +109,21 @@
     "description": "Name of the menu"
   },
 
-  "save_bookmarks_groups": {
-    "message": "Gruppen in Lesezeichen speichern",
-    "description": "Name of the menu"
-  },
 
-  "group_title": {
-    "message": "Gruppe",
-    "description": "Option section title"
-  },
 
-  "new_window": {
-    "message": "Ein neues Fenster erzeugt automatisch eine neue Gruppe.",
-    "description": "Label new window"
-  },
 
   "remove_empty_groups": {
     "message": "Gruppen ohne Tabs automatisch entfernen.",
     "description": "Label remove empty groups"
   },
 
-  "new_private_window": {
-    "message": "Ein neues privates Fenster erzeugt automatisch eine neue Gruppe.",
-	"description": "Label new private window"
-  },
 
-  "close_private_window": {
-    "message": "Gruppe in einem privaten Fenster entfernen, wenn das Fenster geschlossen wird.",
-    "description": "Label close private window"
-  },
 
   "pinned_tabs_title": {
     "message": "Angeheftete Tabs",
     "description": "Option section title"
   },
 
-  "sync_pinned_tabs": {
-    "message": "Angeheftete Tabs zu Gruppen hinzufügen (Wenn inaktiv, werden diese beim Wechsel einer Gruppe nicht geschlossen)",
-    "description": "Label sync pinned tabs"
-  },
 
   "bookmarks_title": {
     "message": "Lesezeichen",
@@ -219,10 +195,6 @@
     "description": ""
   },
 
-  "tab_address": {
-    "message": "URL",
-    "description": ""
-  },
 
   "copy_url": {
     "message": "URL in Zwischenablage kopieren",
@@ -254,10 +226,6 @@
     "description": ""
   },
 
-  "privileged_url_help_warning": {
-    "message": "Warnung: Diese Adressen werden von Firefox automatisch geschlossen, wenn die Erweiterung aktualisiert oder deaktiviert wird.",
-    "description": ""
-  },
 
   "shortcut_list": {
     "message": "Shortcut Liste",
@@ -294,7 +262,7 @@
     "description": ""
   },
 
-  "command_description__execute_browser_action": {
+  "command_description__execute_action": {
     "message": "Öffne Sync Tab Groups NG Menü.",
     "description": ""
   },
@@ -344,10 +312,6 @@
     "description": ""
   },
 
-  "bookmarks_weak_help": {
-    "message": "Automatisches Speichern von Lesezeichen kann Probleme verursachen. Bis zur Problembehebung würde ich nicht empfehlen dieses zu verwenden.",
-    "description": ""
-  },
 
   "label_sort_custom": {
     "message": "Benutzerdefiniert",
@@ -443,10 +407,6 @@
     "message": "Willkommen bei Sync Tab Groups NG! Ich empfehle Ihnen dringend, die verschiedenen Optionen anzusehen. Sie werden dafür sorgen, dass Sync Tab Groups NG Ihren Erwartungen entspricht. Außerdem werden Sie verstehen, wie Sie die Erweiterung gut nutzen können, da jede Option erklärt wird."
   },
 
-  "options_about_further": {
-    "message": "Weitere Informationen finden Sie in der Anleitung (Link in der Navigationsleiste) auf der Sync Tab Groups NG Website.",
-    "description": "Not used yet!"
-  },
 
   "options_about_enjoy": {
     "message": "Ich hoffe Sie lieben die Erfahrung mit Sync Tab Groups NG. falls das so ist, zögern Sie nicht für andere eine nette Rezension auf der Download Seite der Erweiterungen zu hinterlassen.",

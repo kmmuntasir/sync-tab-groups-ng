@@ -114,45 +114,21 @@
     "description": "Name of the menu"
   },
 
-  "save_bookmarks_groups": {
-    "message": "Save your Groups in bookmarks",
-    "description": "Name of the menu"
-  },
 
-  "group_title": {
-    "message": "Group",
-    "description": "Option section title"
-  },
 
-  "new_window": {
-    "message": "A new opened window creates a new group automatically.",
-    "description": "Label new window"
-  },
 
   "remove_empty_groups": {
     "message": "Remove the groups with no tabs automatically.",
     "description": "Label remove empty groups"
   },
 
-  "new_private_window": {
-    "message": "A new opened Private window creates a new group automatically.",
-    "description": "Label new private window"
-  },
 
-  "close_private_window": {
-    "message": "Remove the group in a private window, when this window is closed.",
-    "description": "Label close private window"
-  },
 
   "pinned_tabs_title": {
     "message": "Pinned Tabs",
     "description": "Option section title"
   },
 
-  "sync_pinned_tabs": {
-    "message": "Add pinned tabs inside the groups (If no, they won't be closed when you switch group)",
-    "description": "Label sync pinned tabs"
-  },
 
   "bookmarks_title": {
     "message": "Bookmarks",
@@ -224,10 +200,6 @@
     "description": ""
   },
 
-  "tab_address": {
-    "message": "URL",
-    "description": ""
-  },
 
   "copy_url": {
     "message": "Copy URL in the clipboard",
@@ -259,10 +231,6 @@
     "description": ""
   },
 
-  "privileged_url_help_warning": {
-    "message": "Warning: those URLs are closed automatically by Firefox when the extension is updated or disabled.",
-    "description": ""
-  },
 
   "shortcut_list": {
     "message": "Shortcuts List",
@@ -299,8 +267,8 @@
     "description": ""
   },
 
-  "command_description__execute_browser_action": {
-    "message": "Open Sync Tab Group Menu.",
+  "command_description__execute_action": {
+    "message": "Open the Sync Tab Groups NG menu.",
     "description": ""
   },
 
@@ -349,10 +317,6 @@
     "description": ""
   },
 
-  "bookmarks_weak_help": {
-    "message": "Bookmarks auto-save can be very problematic. I would recommend to not use it until I have fixed it",
-    "description": ""
-  },
 
   "label_sort_custom": {
     "message": "Custom",
@@ -448,10 +412,6 @@
     "description": ""
   },
 
-  "options_about_further": {
-    "message": "For further information, check the guide (link in the navigation bar) on the Sync Tab Groups NG Website.",
-    "description": "Not used yet!"
-  },
 
   "options_about_enjoy": {
     "message": "I hope you are loving your experience with Sync Tab Groups NG. If so, don't hesitate to add a nice review on the extension download page for sharing it.",

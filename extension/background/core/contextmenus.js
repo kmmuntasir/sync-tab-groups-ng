@@ -147,95 +147,16 @@ ContextMenu.updateMoveFocus = async function(disabledId) {
 }
 
 ContextMenu.createSpecialActionMenu = function() {
-  let contextManageGroups = {
-    id: ContextMenu.SpecialActionMenu_ID + "manage_groups",
-    title: browser.i18n.getMessage("group_manager"),
-    contexts: ['action'],
-
-  };
-  if (Utils.isFirefox()) {
-    contextManageGroups.icons = {
-      "64": "/share/icons/list-64.png",
-      "32": "/share/icons/list-32.png",
-    };
-  }
-  browser.contextMenus.create(contextManageGroups);
-
-  let contextExportGroups = {
-    id: ContextMenu.SpecialActionMenu_ID + "export_groups",
-    title: browser.i18n.getMessage("export_groups"),
-    contexts: ['action'],
-  };
-  if (Utils.isFirefox()) {
-    contextExportGroups.icons = {
-      "64": "/share/icons/upload-64.png",
-      "32": "/share/icons/upload-32.png",
-    };
-  }
-  browser.contextMenus.create(contextExportGroups);
-
-  let contextBackUp = {
-    id: ContextMenu.SpecialActionMenu_ID + "backup",
-    title: browser.i18n.getMessage("contextmenu_backup"),
-    contexts: ['action'],
-  };
-  if (Utils.isFirefox()) {
-    contextBackUp.icons = {
-      "64": "/share/icons/hdd-o-64.png",
-      "32": "/share/icons/hdd-o-32.png",
-    };
-  }
-  browser.contextMenus.create(contextBackUp);
-  /* TODO: not working can't ask file, wait select group in popup window with filter
-  browser.contextMenus.create({
-    id: ContextMenu.SpecialActionMenu_ID + "import_groups",
-    title: browser.i18n.getMessage("import_groups"),
-    contexts: ['action'],
-    icons: {
-      "64": "/share/icons/download-64.png",
-      "32": "/share/icons/download-32.png"
-    },
-  });
-  */
-  /*  TODO: end of bookmark auto-save
-  browser.contextMenus.create({
-    id: ContextMenu.SpecialActionMenu_ID + "save_bookmarks_groups",
-    title: browser.i18n.getMessage("save_bookmarks_groups"),
-    contexts: ['action'],
-    icons: {
-      "64": "/share/icons/star-64.png",
-      "32": "/share/icons/star-32.png"
-    },
-  });
-  */
-
-  let contextOpenPreferences = {
-    id: ContextMenu.SpecialActionMenu_ID + "open_preferences",
-    title: browser.i18n.getMessage("contextmenu_preferences"),
-    contexts: ['action'],
-  };
-  if (Utils.isFirefox()) {
-    contextOpenPreferences.icons = {
-      "64": "/share/icons/gear-64.png",
-      "32": "/share/icons/gear-32.png",
-    };
-  }
-  browser.contextMenus.create(contextOpenPreferences);
-
-  /* TODO: Add Guide
-  let contextGuide = {
-    id: ContextMenu.SpecialActionMenu_ID + "guide",
-    title: browser.i18n.getMessage("options_guide"),
-    contexts: ['action'],
-  };
-  if (Utils.isFirefox()) { // Incompatible Chrome: "tab" in context menus
-    contextGuide.icons = {
-      "64": "/share/icons/info-64.png",
-      "32": "/share/icons/info-32.png"
-    };
-  }
-  browser.contextMenus.create(contextGuide);
-  */
+  [
+    ["manage_groups", "group_manager"],
+    ["export_groups", "export_groups"],
+    ["backup", "contextmenu_backup"],
+    ["open_preferences", "contextmenu_preferences"],
+  ].forEach(([id, message]) => browser.contextMenus.create({
+    id: ContextMenu.SpecialActionMenu_ID + id,
+    title: browser.i18n.getMessage(message),
+    contexts: ["action"],
+  }));
 }
 
 ContextMenu.MoveTabMenuListener = function(info, tab) {
@@ -260,9 +181,6 @@ ContextMenu.SpecialActionMenuListener = function(info, tab) {
     case "export_groups":
       BackgroundHelper.onExportGroups();
       break;
-    case "save_bookmarks_groups":
-      BackgroundHelper.onBookmarkSave();
-      break;
     case "open_preferences":
       BackgroundHelper.onOpenSettings();
       break;
@@ -273,9 +191,6 @@ ContextMenu.SpecialActionMenuListener = function(info, tab) {
       break;
     case "backup":
       ExtensionStorageManager.Backup.backup("manual");
-      break;
-    case "guide":
-      BackgroundHelper.onOpenGuide();
       break;
     }
   }

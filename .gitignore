@@ -1,4 +1,5 @@
 build
 release
 node_modules
-.vscode/launch.jsonrelease-notes.md
+.vscode/
+release-notes.md

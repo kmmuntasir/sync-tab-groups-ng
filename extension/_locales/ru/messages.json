@@ -119,20 +119,8 @@
     "description": "Name of the menu"
   },
 
-  "save_bookmarks_groups": {
-    "message": "Сохранить группу в Закладки",
-    "description": "Name of the menu"
-  },
 
-  "group_title": {
-    "message": "Группа",
-    "description": "Option section title"
-  },
 
-  "new_window": {
-    "message": "Новое открытое окно автоматически создает новую группу.",
-    "description": "Label new window"
-  },
 
   "remove_empty_groups": {
     "message": "Удалить группу без вкладок автоматически.",
@@ -144,25 +132,13 @@
     "description": "Option section title"
   },
 
-  "new_private_window": {
-    "message": "Новое открытое Приватное окно автоматически создает новую группу.",
-    "description": "Label new private window"
-  },
 
-  "close_private_window": {
-    "message": "Удалите группу в приватном окне, когда это окно будет закрыто.",
-    "description": "Label close private window"
-  },
 
   "pinned_tabs_title": {
     "message": "Прикрепленные вкладки",
     "description": "Option section title"
   },
 
-  "sync_pinned_tabs": {
-    "message": "Добавьте прикрепленные вкладки внутри групп (если нет, они не будут закрыты при переключении группы)",
-    "description": "Label sync pinned tabs"
-  },
 
   "bookmarks_title": {
     "message": "Закладки",
@@ -234,10 +210,6 @@
     "description": ""
   },
 
-  "tab_address": {
-    "message": "URL",
-    "description": ""
-  },
 
   "copy_url": {
     "message": "Скопировать URL-адрес в буфер обмена",
@@ -274,10 +246,6 @@
     "description": ""
   },
 
-  "privileged_url_help_warning": {
-    "message": "ВНИМАНИЕ: эти URL-адреса Firefox автоматически закроет если расширение обновляется или отключается.",
-    "description": ""
-  },
 
   "shortcut_list": {
     "message": "Список ярлыков",
@@ -314,8 +282,8 @@
     "description": ""
   },
 
-  "command_description__execute_browser_action": {
-    "message": "Открыть SyncTabGroup меню.",
+  "command_description__execute_action": {
+    "message": "Открыть меню Sync Tab Groups NG.",
     "description": ""
   },
 
@@ -369,10 +337,6 @@
     "description": ""
   },
 
-  "bookmarks_weak_help": {
-    "message": "Авто-сохранение закладок может быть проблематичным. Рекомендуем не использовать его, пока не будет исправлено.",
-    "description": ""
-  },
 
   "label_select_sorting_type": {
     "message": "Выберите вариант сортировки для групп",

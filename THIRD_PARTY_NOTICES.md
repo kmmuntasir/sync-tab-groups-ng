@@ -8,6 +8,8 @@ The packaged extension includes the following third-party software.
 | Redux | MIT, Copyright (c) 2015-present Dan Abramov | <https://github.com/reduxjs/redux> |
 | React Redux | MIT, Copyright (c) 2015-present Dan Abramov | <https://github.com/reduxjs/react-redux> |
 | classnames | MIT, Copyright (c) 2018 Jed Watson | <https://github.com/JedWatson/classnames> |
+| Immutable.js 3.8 | MIT, Copyright (c) 2014-present, Facebook, Inc. | <https://github.com/immutable-js/immutable-js> |
+| mark.js 8.11 | MIT, Copyright (c) 2014–2018 Julian Kühnel | <https://github.com/julmot/mark.js> |
 | object-assign | MIT, Copyright (c) Sindre Sorhus | <https://github.com/sindresorhus/object-assign> |
 | hoist-non-react-statics | BSD-3-Clause, Copyright (c) 2015, Yahoo! Inc. | <https://github.com/mridgway/hoist-non-react-statics> |
 | webextension-polyfill 0.12 (`lib/browser-polyfill.js`) | MPL-2.0, Copyright Mozilla Foundation | <https://github.com/mozilla/webextension-polyfill> |

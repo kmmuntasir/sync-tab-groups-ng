@@ -79,15 +79,7 @@
     "description": "Name of the menu"
   },
 
-  "save_bookmarks_groups": {
-    "message": "將群組存到書籤",
-    "description": "Name of the menu"
-  },
 
-  "group_title": {
-    "message": "群組",
-    "description": "Option section title"
-  },
 
   "remove_empty_groups": {
     "message": "自動刪除沒有分頁的群組。",
@@ -129,8 +121,8 @@
     "description": ""
   },
 
-  "command_description__execute_browser_action": {
-    "message": "開啟 Open Sync Tab Group 選單。",
+  "command_description__execute_action": {
+    "message": "開啟 Sync Tab Groups NG 選單。",
     "description": ""
   },
 
