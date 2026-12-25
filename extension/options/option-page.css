@@ -396,3 +396,9 @@ input[type=checkbox]:checked ~ label{
   padding: 8px 0;
   border-bottom: 1px solid var(--border);
 }
+
+.about-tribute {
+  max-width: 900px;
+  margin: 10px auto 30px;
+  text-align: center;
+}

@@ -104,6 +104,13 @@ class SyncSection extends React.Component {
     Utils.sendMessage("Sync:Now", {});
   }
 
+  onRemove(profile) {
+    if (confirm(msg("sync_remove_confirm", profile))) {
+      Utils.sendMessage("Sync:Remove", {profile,
+        backend: this.props.options.sync.backend});
+    }
+  }
+
   onLink(profile) {
     if (confirm(msg("sync_link_confirm", profile))) {
       Utils.sendMessage("Sync:Link", {profile});
@@ -169,6 +176,7 @@ class SyncSection extends React.Component {
                     title={msg("sync_import")}
                     onClick={() => Utils.sendMessage("Sync:Import", {profile: p.profile})}
                     highlight={true}/>
+                  <OptionButton title={msg("sync_remove")} onClick={() => this.onRemove(p.profile)}/>
                 </div>)}
             </li>))}
         </ul>

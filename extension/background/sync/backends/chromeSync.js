@@ -73,6 +73,11 @@ const ChromeSyncBackend = {
     if (old.length) await chrome.storage.sync.remove(old);
   },
 
+  async remove(profile) {
+    const keys = Object.keys(await chrome.storage.sync.get(null)).filter(k => k.startsWith(key(profile, "")));
+    await chrome.storage.sync.remove(keys);
+  },
+
   // Calls back when another device changed a profile
   watch(callback) {
     chrome.storage.onChanged.addListener((changes, area) => {

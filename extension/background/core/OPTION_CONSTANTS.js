@@ -10,6 +10,8 @@ OPTION_CONSTANTS.SORT_CUSTOM = 4;
 OPTION_CONSTANTS.THEME_SYSTEM = 0;
 OPTION_CONSTANTS.THEME_LIGHT = 1;
 OPTION_CONSTANTS.THEME_DARK = 2;
+OPTION_CONSTANTS.DESIGN_CLASSIC = 0;
+OPTION_CONSTANTS.DESIGN_NG = 1;
 OPTION_CONSTANTS.SYNC_CHROME = 0;
 // 1 was Google Drive (removed): keep the other values stable
 OPTION_CONSTANTS.SYNC_BOOKMARKS = 2;
@@ -41,12 +43,13 @@ OPTION_CONSTANTS.TEMPLATE = function() {
     groups: {
       syncNewWindow: true,
       removeEmptyGroup: false,
-      sortingType: OPTION_CONSTANTS.SORT_LAST_ACCESSED,
+      sortingType: OPTION_CONSTANTS.SORT_ALPHABETICAL,
       discardedOpen: true,
     },
     popup: {
       maximized: false,
       theme: OPTION_CONSTANTS.THEME_SYSTEM,
+      design: OPTION_CONSTANTS.DESIGN_CLASSIC,
       showTabsNumber: true,
       showSearchBar: true,
     },

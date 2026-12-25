@@ -3,7 +3,7 @@ import '../../share/theme'
   /tabpages/privileged-tab/privileged-tab.html?title=Extensions&url=chrome%3A%2F%2Fextensions%2F&favIconUrl=undefined
  */
 import React from 'react'
-import ReactDOM from 'react-dom'
+import {createRoot} from 'react-dom/client'
 
 function handleCopyClipBoard() {
   let params = new URLSearchParams(window.location.search),
@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Set tab icon
   document.getElementById('favIconUrl').href = favIconUrl;
 
-  ReactDOM.render(
+  createRoot(document.getElementById("content")).render(
     (<div>
       <div className="title">
         <img
@@ -85,6 +85,6 @@ document.addEventListener("DOMContentLoaded", () => {
         </ul>
       </div>
     </div>)
-    , document.getElementById("content"));
+  );
 
 });

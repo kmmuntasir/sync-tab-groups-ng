@@ -27,6 +27,7 @@ const FolderBackend = {
   list: () => call("folderList"),
   read: profile => call("folderRead", {profile}),
   write: snapshot => call("folderWrite", {snapshot}),
+  remove: profile => call("folderRemove", {profile}),
 };
 
 export default FolderBackend

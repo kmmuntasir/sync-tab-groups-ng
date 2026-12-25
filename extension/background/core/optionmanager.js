@@ -59,6 +59,7 @@ OptionManager.updateOption = async function(optionName, optionValue) {
     OptionManager.onBookmarksSyncChange(optionValue);
     break;
   case "popup-theme":
+  case "popup-design":
     OptionManager.applyIconTheme();
     break;
   case "groups-sortingType":
@@ -144,9 +145,13 @@ OptionManager.onPermissionsRemoved = function({permissions=[]}) {
 // True when the browser/OS is in dark mode, reported by the offscreen document
 OptionManager.systemDark = false;
 
-// Light toolbar icon on dark theme, dark icon on light theme
+// Classic theme: light toolbar icon on dark theme, dark icon on light theme
 OptionManager.applyIconTheme = function() {
-  const theme = OptionManager.options.popup.theme;
+  const {theme, design} = OptionManager.options.popup;
+  if (design !== OPTION_CONSTANTS.DESIGN_CLASSIC) {
+    Utils.setBrowserActionIcon("ng");
+    return;
+  }
   Utils.setBrowserActionIcon(
     theme === OPTION_CONSTANTS.THEME_DARK
     || (theme === OPTION_CONSTANTS.THEME_SYSTEM && OptionManager.systemDark)

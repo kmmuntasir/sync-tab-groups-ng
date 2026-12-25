@@ -54,3 +54,11 @@ export async function folderWrite(snapshot) {
   await writable.write(JSON.stringify(snapshot, null, 1));
   await writable.close();
 }
+
+export async function folderRemove(profile) {
+  try {
+    await (await dir()).removeEntry(fileName(profile));
+  } catch (e) {
+    if (e.name !== "NotFoundError") throw e;
+  }
+}

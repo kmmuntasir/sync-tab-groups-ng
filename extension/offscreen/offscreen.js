@@ -13,6 +13,7 @@ const FOLDER_OPS = {
   folderList: () => Folder.folderList(),
   folderRead: m => Folder.folderRead(m.profile),
   folderWrite: m => Folder.folderWrite(m.snapshot),
+  folderRemove: m => Folder.folderRemove(m.profile),
 };
 const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 darkQuery.addEventListener("change", (e) => {

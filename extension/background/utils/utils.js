@@ -55,7 +55,14 @@ Utils.getCopy = function(obj) {
  * Black: false
  */
 Utils.setBrowserActionIcon = function(icon_type) {
-  if (icon_type === true) { // White
+  if (icon_type === "ng") { // Next Generation theme: same icon on light and dark
+    browser.action.setIcon({
+      path: {
+        16: "/share/icons/ng-16.png",
+        32: "/share/icons/ng-32.png",
+      },
+    });
+  } else if (icon_type === true) { // White
     browser.action.setIcon({
       path: {
         16: "/share/icons/tabspace-light-16.png",

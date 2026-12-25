@@ -895,22 +895,14 @@
     "message": "Activer la journalisation des erreurs.",
     "description": ""
   },
-
-  "options_theme": {
-    "message": "Thème (pages et icône de la barre d'outils)",
-    "description": ""
-  },
-
   "theme_system": {
     "message": "Système (suivre le navigateur)",
     "description": ""
   },
-
   "theme_light": {
     "message": "Clair",
     "description": ""
   },
-
   "theme_dark": {
     "message": "Sombre",
     "description": ""
@@ -1053,6 +1045,750 @@
   },
   "sync_restore_message": {
     "message": "Les groupes de « $1 » sont dans la synchronisation de votre navigateur. Cliquez pour les restaurer.",
+    "description": ""
+  },
+  "options_design": {
+    "message": "Thème",
+    "description": ""
+  },
+  "design_ng": {
+    "message": "Next Generation",
+    "description": ""
+  },
+  "design_classic": {
+    "message": "Classique (original de Morikko)",
+    "description": ""
+  },
+  "options_color_mode": {
+    "message": "Clair ou sombre (pages et icône)",
+    "description": ""
+  },
+  "ng_search_placeholder": {
+    "message": "Rechercher groupes et onglets",
+    "description": ""
+  },
+  "ng_clear": {
+    "message": "Effacer",
+    "description": ""
+  },
+  "ng_this_window": {
+    "message": "Cette fenêtre",
+    "description": ""
+  },
+  "ng_window_unsaved": {
+    "message": "Cette fenêtre n'est pas un groupe",
+    "description": ""
+  },
+  "ng_window_unsaved_hint": {
+    "message": "Enregistrez-la pour garder ses onglets",
+    "description": ""
+  },
+  "ng_save_window": {
+    "message": "Enregistrer en groupe",
+    "description": ""
+  },
+  "ng_window_name_placeholder": {
+    "message": "Nom du nouveau groupe",
+    "description": ""
+  },
+  "ng_unlink_window": {
+    "message": "Ne plus enregistrer cette fenêtre en groupe",
+    "description": ""
+  },
+  "ng_groups_count": {
+    "message": "Groupes ($1)",
+    "description": ""
+  },
+  "ng_tabs_count": {
+    "message": "$1 onglets",
+    "description": ""
+  },
+  "ng_sort_alphabetical": {
+    "message": "A à Z",
+    "description": ""
+  },
+  "ng_sort_recent": {
+    "message": "Utilisés récemment",
+    "description": ""
+  },
+  "ng_sort_custom": {
+    "message": "Mon ordre (glisser)",
+    "description": ""
+  },
+  "ng_sort_newest": {
+    "message": "Plus récents d'abord",
+    "description": ""
+  },
+  "ng_sort_oldest": {
+    "message": "Plus anciens d'abord",
+    "description": ""
+  },
+  "ng_here": {
+    "message": "Ici",
+    "description": ""
+  },
+  "ng_open": {
+    "message": "Ouvert",
+    "description": ""
+  },
+  "ng_switch_hint": {
+    "message": "Clic : passer à ce groupe. Ctrl+clic : ouvrir dans une nouvelle fenêtre",
+    "description": ""
+  },
+  "ng_expand": {
+    "message": "Afficher les onglets",
+    "description": ""
+  },
+  "ng_collapse": {
+    "message": "Masquer les onglets",
+    "description": ""
+  },
+  "ng_new_window": {
+    "message": "Ouvrir dans une nouvelle fenêtre",
+    "description": ""
+  },
+  "ng_rename": {
+    "message": "Renommer",
+    "description": ""
+  },
+  "ng_close_group": {
+    "message": "Fermer (garder le groupe)",
+    "description": ""
+  },
+  "ng_delete_group": {
+    "message": "Supprimer le groupe",
+    "description": ""
+  },
+  "ng_closing": {
+    "message": "Fermeture de « $1 »…",
+    "description": ""
+  },
+  "ng_deleting": {
+    "message": "Suppression de « $1 »…",
+    "description": ""
+  },
+  "ng_undo": {
+    "message": "Annuler",
+    "description": ""
+  },
+  "ng_now": {
+    "message": "Faire maintenant",
+    "description": ""
+  },
+  "ng_pinned": {
+    "message": "Épinglé",
+    "description": ""
+  },
+  "ng_pin": {
+    "message": "Épingler",
+    "description": ""
+  },
+  "ng_unpin": {
+    "message": "Détacher",
+    "description": ""
+  },
+  "ng_close_tab": {
+    "message": "Fermer l'onglet",
+    "description": ""
+  },
+  "ng_new_group": {
+    "message": "Nouveau groupe",
+    "description": ""
+  },
+  "ng_new_group_hint": {
+    "message": "Créer un groupe. Déposez un onglet ici pour le déplacer dans un nouveau groupe",
+    "description": ""
+  },
+  "ng_new_group_placeholder": {
+    "message": "Nom du nouveau groupe",
+    "description": ""
+  },
+  "ng_group_name_placeholder": {
+    "message": "Nom du groupe",
+    "description": ""
+  },
+  "ng_save": {
+    "message": "Enregistrer",
+    "description": ""
+  },
+  "ng_cancel": {
+    "message": "Annuler",
+    "description": ""
+  },
+  "ng_no_result": {
+    "message": "Aucun résultat pour « $1 »",
+    "description": ""
+  },
+  "ng_empty_title": {
+    "message": "Aucun groupe pour l'instant",
+    "description": ""
+  },
+  "ng_empty_hint": {
+    "message": "Enregistrez cette fenêtre ou créez un groupe pour commencer.",
+    "description": ""
+  },
+  "native_group_move": {
+    "message": "Déplacer ce groupe d'onglets dans un nouveau groupe",
+    "description": ""
+  },
+  "native_group_move_all": {
+    "message": "Déplacer tous les groupes d'onglets de cette fenêtre dans de nouveaux groupes",
+    "description": ""
+  },
+  "native_group_none_title": {
+    "message": "Aucun groupe d'onglets",
+    "description": ""
+  },
+  "native_group_none_tab": {
+    "message": "Cet onglet n'est dans aucun groupe d'onglets.",
+    "description": ""
+  },
+  "native_group_none_window": {
+    "message": "Cette fenêtre n'a aucun groupe d'onglets.",
+    "description": ""
+  },
+  "sync_remove": {
+    "message": "Supprimer",
+    "description": ""
+  },
+  "sync_remove_confirm": {
+    "message": "Supprimer le profil « $1 » du stockage de synchronisation ? Pour un appareil qui n’existe plus. Ses groupes restent sur les appareils qui les ont. Un appareil qui synchronise encore ce profil le recrée.",
+    "description": ""
+  },
+  "tribute": {
+    "message": "Immense respect à Eric Masseran (Morikko) : tout le mérite de l’idée et du design lui revient. Il a créé Sync Tab Groups et l’a maintenu pendant des années, et beaucoup de gens ont géré leurs onglets avec chaque jour. Ce projet existe pour faire vivre son travail.",
+    "description": "Thanks to the original author, on the About page"
+  },
+  "ngo_settings_nav": {
+    "message": "Sections des préférences",
+    "description": ""
+  },
+  "ngo_page_general": {
+    "message": "Général",
+    "description": ""
+  },
+  "ngo_page_general_desc": {
+    "message": "Comportement des fenêtres, des fenêtres privées, des onglets épinglés et du chargement des onglets.",
+    "description": ""
+  },
+  "ngo_page_appearance": {
+    "message": "Apparence",
+    "description": ""
+  },
+  "ngo_page_appearance_desc": {
+    "message": "Thème, clair ou sombre, et contenu du menu de la barre d'outils.",
+    "description": ""
+  },
+  "ngo_page_shortcuts_desc": {
+    "message": "Raccourcis clavier du navigateur et du menu.",
+    "description": ""
+  },
+  "ngo_page_backups": {
+    "message": "Sauvegardes",
+    "description": ""
+  },
+  "ngo_page_backups_desc": {
+    "message": "Exportation, importation et sauvegardes automatiques de vos groupes.",
+    "description": ""
+  },
+  "ngo_page_sync_desc": {
+    "message": "Partagez vos groupes entre vos appareils.",
+    "description": ""
+  },
+  "ngo_windows": {
+    "message": "Fenêtres",
+    "description": ""
+  },
+  "ngo_windows_desc": {
+    "message": "Ce qui arrive aux fenêtres ouvertes hors de l'extension. Vous pouvez modifier chaque fenêtre plus tard depuis le menu.",
+    "description": ""
+  },
+  "ngo_new_windows": {
+    "message": "Nouvelles fenêtres",
+    "description": ""
+  },
+  "ngo_new_windows_help": {
+    "message": "Enregistrer chaque nouvelle fenêtre comme groupe sans nom, ou ne pas y toucher.",
+    "description": ""
+  },
+  "ngo_save_as_group": {
+    "message": "Enregistrer en groupe",
+    "description": ""
+  },
+  "ngo_leave_alone": {
+    "message": "Ne pas toucher",
+    "description": ""
+  },
+  "ngo_private_windows": {
+    "message": "Fenêtres privées",
+    "description": ""
+  },
+  "ngo_private_windows_help": {
+    "message": "Les groupes privés ne sont jamais enregistrés sur le disque et sont supprimés à la fermeture.",
+    "description": ""
+  },
+  "ngo_private_group": {
+    "message": "Groupe privé",
+    "description": ""
+  },
+  "ngo_pinned_tabs": {
+    "message": "Onglets épinglés",
+    "description": ""
+  },
+  "ngo_pinned_tabs_help": {
+    "message": "Garder les onglets épinglés hors des groupes (messagerie, musique...), ou les enregistrer avec le groupe de leur fenêtre.",
+    "description": ""
+  },
+  "ngo_pinned_out": {
+    "message": "Hors des groupes",
+    "description": ""
+  },
+  "ngo_pinned_in": {
+    "message": "Avec le groupe",
+    "description": ""
+  },
+  "ngo_tabs": {
+    "message": "Onglets",
+    "description": ""
+  },
+  "ngo_tabs_desc": {
+    "message": "Comment les onglets se chargent à l'ouverture d'un groupe.",
+    "description": ""
+  },
+  "ngo_tabs_opening": {
+    "message": "Chargement des onglets",
+    "description": ""
+  },
+  "ngo_tabs_opening_help": {
+    "message": "À la demande est plus rapide et plus léger : un onglet se charge quand vous cliquez dessus. Les données de formulaire et l'historique des onglets ne sont jamais restaurés.",
+    "description": ""
+  },
+  "ngo_tabs_on_demand": {
+    "message": "À la demande",
+    "description": ""
+  },
+  "ngo_tabs_all": {
+    "message": "Tous d'un coup",
+    "description": ""
+  },
+  "ngo_lazy_tabs": {
+    "message": "Onglets en veille",
+    "description": ""
+  },
+  "ngo_lazy_tabs_help": {
+    "message": "$1 onglets sont en veille. Chargez-les maintenant, avant de désactiver ou mettre à jour l'extension, pour qu'ils ne soient pas fermés.",
+    "description": ""
+  },
+  "ngo_load_now": {
+    "message": "Les charger maintenant",
+    "description": ""
+  },
+  "ngo_remove_empty_help": {
+    "message": "Supprimer un groupe quand son dernier onglet est fermé.",
+    "description": ""
+  },
+  "ngo_troubleshooting": {
+    "message": "Dépannage",
+    "description": ""
+  },
+  "ngo_error_log_help": {
+    "message": "Conserver un journal d'erreurs dans le navigateur, à joindre à un rapport de bug.",
+    "description": ""
+  },
+  "ngo_download_log": {
+    "message": "Télécharger le journal",
+    "description": ""
+  },
+  "ngo_theme_desc": {
+    "message": "Choisissez l'apparence du menu et de ces pages.",
+    "description": ""
+  },
+  "ngo_design_ng_desc": {
+    "message": "La recherche d'abord, la fenêtre actuelle en haut, actions au survol, annulation, utilisation complète au clavier.",
+    "description": ""
+  },
+  "ngo_design_classic_desc": {
+    "message": "L'apparence du Sync Tab Groups original de Morikko.",
+    "description": ""
+  },
+  "ngo_color_mode": {
+    "message": "Clair ou sombre",
+    "description": ""
+  },
+  "ngo_color_mode_help": {
+    "message": "Système suit le navigateur et le système d'exploitation.",
+    "description": ""
+  },
+  "ngo_system": {
+    "message": "Système",
+    "description": ""
+  },
+  "ngo_menu": {
+    "message": "Menu de la barre d'outils",
+    "description": ""
+  },
+  "ngo_menu_desc": {
+    "message": "Ce qu'affiche le menu de l'icône dans la barre d'outils.",
+    "description": ""
+  },
+  "ngo_sort_help": {
+    "message": "Ordre des groupes dans le menu, le gestionnaire de groupes et le menu contextuel.",
+    "description": ""
+  },
+  "ngo_show_tab_count": {
+    "message": "Afficher le nombre d'onglets",
+    "description": ""
+  },
+  "ngo_show_tab_count_help": {
+    "message": "À côté du nom de chaque groupe.",
+    "description": ""
+  },
+  "ngo_show_search_help": {
+    "message": "En haut du menu.",
+    "description": ""
+  },
+  "ngo_browser_shortcuts": {
+    "message": "Raccourcis du navigateur",
+    "description": ""
+  },
+  "ngo_browser_shortcuts_desc": {
+    "message": "Ils fonctionnent dans tous les onglets. Ils sont gérés par le navigateur : modifiez-les sur sa page des raccourcis.",
+    "description": ""
+  },
+  "ngo_change_shortcuts": {
+    "message": "Modifier les raccourcis",
+    "description": ""
+  },
+  "ngo_action": {
+    "message": "Action",
+    "description": ""
+  },
+  "ngo_shortcut": {
+    "message": "Raccourci",
+    "description": ""
+  },
+  "ngo_not_set": {
+    "message": "Non défini",
+    "description": ""
+  },
+  "ngo_global_help": {
+    "message": "Aussi quand le focus est hors de la fenêtre du navigateur.",
+    "description": ""
+  },
+  "ngo_menu_keys": {
+    "message": "Touches dans le menu",
+    "description": ""
+  },
+  "ngo_menu_keys_desc": {
+    "message": "Parcourez le menu et le gestionnaire de groupes sans souris.",
+    "description": ""
+  },
+  "ngo_classic_and_manager": {
+    "message": "Menu classique et gestionnaire de groupes",
+    "description": ""
+  },
+  "ngo_keys_general": {
+    "message": "Général",
+    "description": ""
+  },
+  "ngo_keys_popup": {
+    "message": "Menu uniquement",
+    "description": ""
+  },
+  "ngo_keys_group": {
+    "message": "Sur un groupe",
+    "description": ""
+  },
+  "ngo_keys_tab": {
+    "message": "Sur un onglet",
+    "description": ""
+  },
+  "ngo_keys_search": {
+    "message": "Barre de recherche et bouton Nouveau groupe",
+    "description": ""
+  },
+  "ngo_key_move": {
+    "message": "Aller au groupe ou à l'onglet suivant ou précédent",
+    "description": ""
+  },
+  "ngo_key_open": {
+    "message": "Passer au groupe, ou ouvrir l'onglet",
+    "description": ""
+  },
+  "ngo_key_open_window": {
+    "message": "Ouvrir dans une nouvelle fenêtre",
+    "description": ""
+  },
+  "ngo_key_expand": {
+    "message": "Afficher ou masquer les onglets du groupe",
+    "description": ""
+  },
+  "ngo_key_rename": {
+    "message": "Renommer le groupe",
+    "description": ""
+  },
+  "ngo_key_escape": {
+    "message": "Effacer la recherche, ou fermer le menu",
+    "description": ""
+  },
+  "ngo_export_import": {
+    "message": "Exportation et importation",
+    "description": ""
+  },
+  "ngo_export_import_desc": {
+    "message": "Enregistrez tous vos groupes dans un fichier, ou ajoutez les groupes d'un fichier.",
+    "description": ""
+  },
+  "ngo_export_help": {
+    "message": "Un fichier JSON avec tous les groupes sauf les privés.",
+    "description": ""
+  },
+  "ngo_export": {
+    "message": "Exporter",
+    "description": ""
+  },
+  "ngo_import_help": {
+    "message": "Fichiers de Sync Tab Groups (ancien et NG) et de Tab Groups. Les groupes importés sont ajoutés fermés.",
+    "description": ""
+  },
+  "ngo_import": {
+    "message": "Importer un fichier",
+    "description": ""
+  },
+  "ngo_local_backup_desc": {
+    "message": "Copies régulières de vos groupes, conservées dans le navigateur.",
+    "description": ""
+  },
+  "ngo_backup_every": {
+    "message": "Sauvegarder toutes les",
+    "description": ""
+  },
+  "ngo_backup_every_help": {
+    "message": "Par exemple 0.5 pour 30 minutes, 24 pour un jour.",
+    "description": ""
+  },
+  "ngo_hours": {
+    "message": "heures",
+    "description": ""
+  },
+  "ngo_backup_keep": {
+    "message": "Conserver au plus",
+    "description": ""
+  },
+  "ngo_backup_keep_help": {
+    "message": "Les sauvegardes les plus anciennes sont supprimées en premier.",
+    "description": ""
+  },
+  "ngo_backups": {
+    "message": "sauvegardes",
+    "description": ""
+  },
+  "ngo_no_backups": {
+    "message": "Aucune sauvegarde pour l'instant.",
+    "description": ""
+  },
+  "ngo_backup_date": {
+    "message": "Date",
+    "description": ""
+  },
+  "ngo_backup_content": {
+    "message": "Contenu",
+    "description": ""
+  },
+  "ngo_backup_counts": {
+    "message": "Groupes : $1 · Onglets : $2",
+    "description": ""
+  },
+  "ngo_actions": {
+    "message": "Actions",
+    "description": ""
+  },
+  "ngo_latest": {
+    "message": "Dernière",
+    "description": ""
+  },
+  "ngo_restore": {
+    "message": "Restaurer",
+    "description": ""
+  },
+  "ngo_restore_help": {
+    "message": "Choisir les groupes de cette sauvegarde à ajouter",
+    "description": ""
+  },
+  "ngo_download_file": {
+    "message": "Télécharger en fichier",
+    "description": ""
+  },
+  "ngo_delete": {
+    "message": "Supprimer",
+    "description": ""
+  },
+  "ngo_show_all": {
+    "message": "Afficher les $1 sauvegardes",
+    "description": ""
+  },
+  "ngo_show_less": {
+    "message": "Afficher moins",
+    "description": ""
+  },
+  "ngo_file_backup_desc": {
+    "message": "Fichiers enregistrés dans le dossier synctabgroups-backup de vos téléchargements, sans apparaître dans la liste des téléchargements.",
+    "description": ""
+  },
+  "ngo_file_backup_when": {
+    "message": "Enregistrer un fichier",
+    "description": ""
+  },
+  "ngo_file_backup_when_help": {
+    "message": "Chaque délai a son propre fichier, remplacé à chaque fois. Les délais redémarrent avec le navigateur.",
+    "description": ""
+  },
+  "ngo_bookmarks_desc": {
+    "message": "Enregistrez vos groupes en favoris toutes les 30 secondes, dans Autres favoris > SyncTabGroups.",
+    "description": ""
+  },
+  "ngo_bookmarks_folder_help": {
+    "message": "Nom du dossier pour cet ordinateur. Déplacez le dossier SyncTabGroups où vous voulez.",
+    "description": ""
+  },
+  "ngo_danger_zone": {
+    "message": "Zone de danger",
+    "description": ""
+  },
+  "ngo_sync_desc": {
+    "message": "Chaque appareil enregistre ses groupes dans un profil. Synchronisez avec le profil d'un autre appareil pour partager ses groupes.",
+    "description": ""
+  },
+  "ngo_sync_folder": {
+    "message": "Dossier",
+    "description": ""
+  },
+  "ngo_no_folder": {
+    "message": "Aucun dossier choisi pour l'instant.",
+    "description": ""
+  },
+  "ngo_device_help": {
+    "message": "Affiché sur vos autres appareils. Le profil porte ce nom par défaut.",
+    "description": ""
+  },
+  "ngo_status": {
+    "message": "État",
+    "description": ""
+  },
+  "ngo_off": {
+    "message": "Désactivé",
+    "description": ""
+  },
+  "ngo_failed": {
+    "message": "Échec",
+    "description": ""
+  },
+  "ngo_up_to_date": {
+    "message": "À jour",
+    "description": ""
+  },
+  "ngo_synced_profile": {
+    "message": "Profil synchronisé",
+    "description": ""
+  },
+  "ngo_last_sync": {
+    "message": "Dernière synchronisation",
+    "description": ""
+  },
+  "ngo_profiles_desc": {
+    "message": "Profils de vos appareils dans ce stockage. Synchronisez avec l'un d'eux pour partager ses groupes, ou importez une copie une seule fois.",
+    "description": ""
+  },
+  "ngo_profile": {
+    "message": "Profil",
+    "description": ""
+  },
+  "ngo_last_saved": {
+    "message": "Dernier enregistrement",
+    "description": ""
+  },
+  "ngo_synced_here": {
+    "message": "Synchronisé ici",
+    "description": ""
+  },
+  "ngo_saved_by": {
+    "message": "Par $1, $2",
+    "description": ""
+  },
+  "ngo_version": {
+    "message": "Version $1",
+    "description": ""
+  },
+  "ngo_tagline": {
+    "message": "Vos onglets en groupes, un groupe par fenêtre. Changez, cherchez, sauvegardez et synchronisez-les entre appareils.",
+    "description": ""
+  },
+  "ngo_link_guide": {
+    "message": "Guide d'utilisation",
+    "description": ""
+  },
+  "ngo_link_source": {
+    "message": "Code source",
+    "description": ""
+  },
+  "ngo_link_issues": {
+    "message": "Signaler un bug",
+    "description": ""
+  },
+  "ngo_link_changelog": {
+    "message": "Journal des modifications",
+    "description": ""
+  },
+  "ngo_link_privacy": {
+    "message": "Politique de confidentialité",
+    "description": ""
+  },
+  "ngo_credits": {
+    "message": "Crédits",
+    "description": ""
+  },
+  "ngo_credits_text": {
+    "message": "Un fork de Sync Tab Groups par Eric Masseran (Morikko), avec un immense respect : tout le mérite de l'idée et du design lui revient. Merci à tous les contributeurs et traducteurs de l'extension d'origine.",
+    "description": ""
+  },
+  "ngo_local_backups": {
+    "message": "Sauvegardes dans le navigateur",
+    "description": ""
+  },
+  "ngo_file_backups": {
+    "message": "Fichiers de sauvegarde",
+    "description": ""
+  },
+  "ngo_export_label": {
+    "message": "Exporter vos groupes",
+    "description": ""
+  },
+  "ngo_import_label": {
+    "message": "Importer des groupes depuis un fichier",
+    "description": ""
+  },
+  "ngo_bookmarks_folder": {
+    "message": "Nom du dossier",
+    "description": ""
+  },
+  "ngo_save_now": {
+    "message": "Sauvegarder maintenant",
+    "description": ""
+  },
+  "ngo_remove_empty": {
+    "message": "Supprimer les groupes vides",
+    "description": ""
+  },
+  "ngo_sort": {
+    "message": "Trier les groupes",
+    "description": ""
+  },
+  "ngo_show_search": {
+    "message": "Afficher la barre de recherche",
+    "description": ""
+  },
+  "ngo_device": {
+    "message": "Nom de l'appareil",
     "description": ""
   }
 }

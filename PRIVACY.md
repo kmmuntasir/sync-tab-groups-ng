@@ -30,6 +30,7 @@ No analytics, telemetry, advertising or remote code are used.
 ## Permissions
 
 - `tabs`: read the tabs of your windows to save them in groups, and open or close them when you switch groups.
+- `tabGroups`: read the browser tab groups of your windows (title, color, which tabs) to save them with your groups and rebuild them.
 - `storage`, `unlimitedStorage`: save your groups and settings in the browser; large sessions can exceed the default quota.
 - `downloads`: save exports and backup files.
 - `notifications`: show errors, import results and the restore offer.

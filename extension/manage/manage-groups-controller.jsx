@@ -1,6 +1,6 @@
 import '../share/theme'
 import React from 'react'
-import ReactDOM from 'react-dom'
+import {createRoot} from 'react-dom/client'
 import * as ReactRedux from 'react-redux'
 import groupStore from '../share/components/groups/wrapper/groupStore'
 import Utils from '../background/utils/utils'
@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Set tab icon
   Utils.setIcon("/share/icons/tabspace-active-64.png");
 
-  ReactDOM.render(
+  createRoot(document.getElementById("content")).render(
     <ReactRedux.Provider store={groupStore}>
       <ManageWrapper
         onGroupAddClick={GroupActions.addGroup}
@@ -37,5 +37,5 @@ document.addEventListener("DOMContentLoaded", () => {
         onChangeExpand={GroupActions.onChangeExpand}
       />
     </ReactRedux.Provider>
-    , document.getElementById("content"));
+  );
 });

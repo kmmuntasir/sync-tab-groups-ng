@@ -9,6 +9,7 @@ import WindowManager from './windowmanager'
 import ImportSelector from './importSelector'
 import SELECTOR_TYPE from './SELECTOR_TYPE'
 import TASKMANAGER_CONSTANTS from '../utils/TASKMANAGER_CONSTANTS'
+import OPTION_CONSTANTS from './OPTION_CONSTANTS'
 
 TaskManager.fromUI = {
   [TASKMANAGER_CONSTANTS.CLOSE_REFERENCE]: new TaskManager.DelayedTask(),
@@ -42,9 +43,11 @@ BackgroundHelper.onOpenGroupInNewWindow = function({groupId}) {
   WindowManager.selectGroup(groupId, {newWindow: true});
 };
 
+// The guide shows the screenshots of the theme in use
 BackgroundHelper.onOpenGuide = function() {
+  const ng = OptionManager.options.popup.design === OPTION_CONSTANTS.DESIGN_NG;
   Utils.openUrlOncePerWindow(
-    "https://kmmuntasir.github.io/sync-tab-groups-ng/#guide"
+    "https://kmmuntasir.github.io/sync-tab-groups-ng/?theme=" + (ng ? "ng" : "classic") + "#guide"
   );
 }
 

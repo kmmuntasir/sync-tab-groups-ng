@@ -895,22 +895,14 @@
     "message": "Habilitar la extensión para registrar los errores",
     "description": ""
   },
-
-  "options_theme": {
-    "message": "Tema (páginas e icono de la barra de herramientas)",
-    "description": ""
-  },
-
   "theme_system": {
     "message": "Sistema (seguir el navegador)",
     "description": ""
   },
-
   "theme_light": {
     "message": "Claro",
     "description": ""
   },
-
   "theme_dark": {
     "message": "Oscuro",
     "description": ""
@@ -1053,6 +1045,750 @@
   },
   "sync_restore_message": {
     "message": "Los grupos de «$1» están en la sincronización de tu navegador. Haz clic para restaurarlos.",
+    "description": ""
+  },
+  "options_design": {
+    "message": "Tema",
+    "description": ""
+  },
+  "design_ng": {
+    "message": "Next Generation",
+    "description": ""
+  },
+  "design_classic": {
+    "message": "Clásico (original de Morikko)",
+    "description": ""
+  },
+  "options_color_mode": {
+    "message": "Claro u oscuro (páginas e icono)",
+    "description": ""
+  },
+  "ng_search_placeholder": {
+    "message": "Buscar grupos y pestañas",
+    "description": ""
+  },
+  "ng_clear": {
+    "message": "Borrar",
+    "description": ""
+  },
+  "ng_this_window": {
+    "message": "Esta ventana",
+    "description": ""
+  },
+  "ng_window_unsaved": {
+    "message": "Esta ventana no es un grupo",
+    "description": ""
+  },
+  "ng_window_unsaved_hint": {
+    "message": "Guárdala para conservar sus pestañas",
+    "description": ""
+  },
+  "ng_save_window": {
+    "message": "Guardar como grupo",
+    "description": ""
+  },
+  "ng_window_name_placeholder": {
+    "message": "Nombre del nuevo grupo",
+    "description": ""
+  },
+  "ng_unlink_window": {
+    "message": "Dejar de guardar esta ventana como grupo",
+    "description": ""
+  },
+  "ng_groups_count": {
+    "message": "Grupos ($1)",
+    "description": ""
+  },
+  "ng_tabs_count": {
+    "message": "$1 pestañas",
+    "description": ""
+  },
+  "ng_sort_alphabetical": {
+    "message": "A a Z",
+    "description": ""
+  },
+  "ng_sort_recent": {
+    "message": "Usados recientemente",
+    "description": ""
+  },
+  "ng_sort_custom": {
+    "message": "Mi orden (arrastrar)",
+    "description": ""
+  },
+  "ng_sort_newest": {
+    "message": "Más nuevos primero",
+    "description": ""
+  },
+  "ng_sort_oldest": {
+    "message": "Más antiguos primero",
+    "description": ""
+  },
+  "ng_here": {
+    "message": "Aquí",
+    "description": ""
+  },
+  "ng_open": {
+    "message": "Abierto",
+    "description": ""
+  },
+  "ng_switch_hint": {
+    "message": "Clic: cambiar a este grupo. Ctrl+clic: abrir en una ventana nueva",
+    "description": ""
+  },
+  "ng_expand": {
+    "message": "Mostrar pestañas",
+    "description": ""
+  },
+  "ng_collapse": {
+    "message": "Ocultar pestañas",
+    "description": ""
+  },
+  "ng_new_window": {
+    "message": "Abrir en una ventana nueva",
+    "description": ""
+  },
+  "ng_rename": {
+    "message": "Renombrar",
+    "description": ""
+  },
+  "ng_close_group": {
+    "message": "Cerrar (conservar el grupo)",
+    "description": ""
+  },
+  "ng_delete_group": {
+    "message": "Eliminar el grupo",
+    "description": ""
+  },
+  "ng_closing": {
+    "message": "Cerrando «$1»…",
+    "description": ""
+  },
+  "ng_deleting": {
+    "message": "Eliminando «$1»…",
+    "description": ""
+  },
+  "ng_undo": {
+    "message": "Deshacer",
+    "description": ""
+  },
+  "ng_now": {
+    "message": "Hacerlo ahora",
+    "description": ""
+  },
+  "ng_pinned": {
+    "message": "Fijada",
+    "description": ""
+  },
+  "ng_pin": {
+    "message": "Fijar",
+    "description": ""
+  },
+  "ng_unpin": {
+    "message": "No fijar",
+    "description": ""
+  },
+  "ng_close_tab": {
+    "message": "Cerrar la pestaña",
+    "description": ""
+  },
+  "ng_new_group": {
+    "message": "Nuevo grupo",
+    "description": ""
+  },
+  "ng_new_group_hint": {
+    "message": "Crear un grupo. Suelta una pestaña aquí para moverla a un grupo nuevo",
+    "description": ""
+  },
+  "ng_new_group_placeholder": {
+    "message": "Nombre del nuevo grupo",
+    "description": ""
+  },
+  "ng_group_name_placeholder": {
+    "message": "Nombre del grupo",
+    "description": ""
+  },
+  "ng_save": {
+    "message": "Guardar",
+    "description": ""
+  },
+  "ng_cancel": {
+    "message": "Cancelar",
+    "description": ""
+  },
+  "ng_no_result": {
+    "message": "Nada coincide con «$1»",
+    "description": ""
+  },
+  "ng_empty_title": {
+    "message": "Aún no hay grupos",
+    "description": ""
+  },
+  "ng_empty_hint": {
+    "message": "Guarda esta ventana o crea un grupo nuevo para empezar.",
+    "description": ""
+  },
+  "native_group_move": {
+    "message": "Mover este grupo de pestañas a un grupo nuevo",
+    "description": ""
+  },
+  "native_group_move_all": {
+    "message": "Mover todos los grupos de pestañas de esta ventana a grupos nuevos",
+    "description": ""
+  },
+  "native_group_none_title": {
+    "message": "Ningún grupo de pestañas",
+    "description": ""
+  },
+  "native_group_none_tab": {
+    "message": "Esta pestaña no está en un grupo de pestañas.",
+    "description": ""
+  },
+  "native_group_none_window": {
+    "message": "Esta ventana no tiene grupos de pestañas.",
+    "description": ""
+  },
+  "sync_remove": {
+    "message": "Eliminar",
+    "description": ""
+  },
+  "sync_remove_confirm": {
+    "message": "¿Eliminar el perfil \"$1\" del almacenamiento de sincronización? Úsalo para un dispositivo que ya no existe. Sus grupos se quedan en los dispositivos que los tienen. Un dispositivo que aún sincroniza este perfil lo vuelve a crear.",
+    "description": ""
+  },
+  "tribute": {
+    "message": "Todo nuestro respeto a Eric Masseran (Morikko): todo el mérito de la idea y el diseño es suyo. Creó Sync Tab Groups y lo mantuvo durante años, y mucha gente gestionó sus pestañas con él cada día. Este proyecto existe para mantener vivo su trabajo.",
+    "description": "Thanks to the original author, on the About page"
+  },
+  "ngo_settings_nav": {
+    "message": "Secciones de preferencias",
+    "description": ""
+  },
+  "ngo_page_general": {
+    "message": "General",
+    "description": ""
+  },
+  "ngo_page_general_desc": {
+    "message": "Cómo se comportan las ventanas, las ventanas privadas, las pestañas fijas y la carga de pestañas.",
+    "description": ""
+  },
+  "ngo_page_appearance": {
+    "message": "Apariencia",
+    "description": ""
+  },
+  "ngo_page_appearance_desc": {
+    "message": "Tema, claro u oscuro, y lo que muestra el menú de herramientas.",
+    "description": ""
+  },
+  "ngo_page_shortcuts_desc": {
+    "message": "Atajos de teclado del navegador y del menú.",
+    "description": ""
+  },
+  "ngo_page_backups": {
+    "message": "Respaldos",
+    "description": ""
+  },
+  "ngo_page_backups_desc": {
+    "message": "Exportar, importar y respaldos automáticos de tus grupos.",
+    "description": ""
+  },
+  "ngo_page_sync_desc": {
+    "message": "Comparte tus grupos entre tus dispositivos.",
+    "description": ""
+  },
+  "ngo_windows": {
+    "message": "Ventanas",
+    "description": ""
+  },
+  "ngo_windows_desc": {
+    "message": "Qué pasa con las ventanas abiertas fuera de la extensión. Puedes cambiar cualquier ventana más tarde desde el menú.",
+    "description": ""
+  },
+  "ngo_new_windows": {
+    "message": "Nuevas ventanas",
+    "description": ""
+  },
+  "ngo_new_windows_help": {
+    "message": "Guardar cada ventana nueva como un grupo sin nombre, o dejarla como está.",
+    "description": ""
+  },
+  "ngo_save_as_group": {
+    "message": "Guardar como grupo",
+    "description": ""
+  },
+  "ngo_leave_alone": {
+    "message": "Dejar como está",
+    "description": ""
+  },
+  "ngo_private_windows": {
+    "message": "Ventanas privadas",
+    "description": ""
+  },
+  "ngo_private_windows_help": {
+    "message": "Los grupos privados nunca se guardan en el disco y se eliminan al cerrarlos.",
+    "description": ""
+  },
+  "ngo_private_group": {
+    "message": "Grupo privado",
+    "description": ""
+  },
+  "ngo_pinned_tabs": {
+    "message": "Pestañas fijas",
+    "description": ""
+  },
+  "ngo_pinned_tabs_help": {
+    "message": "Deja las pestañas fijas fuera de los grupos (correo, música...), o guárdalas con el grupo de su ventana.",
+    "description": ""
+  },
+  "ngo_pinned_out": {
+    "message": "Fuera de los grupos",
+    "description": ""
+  },
+  "ngo_pinned_in": {
+    "message": "Guardar con el grupo",
+    "description": ""
+  },
+  "ngo_tabs": {
+    "message": "Pestañas",
+    "description": ""
+  },
+  "ngo_tabs_desc": {
+    "message": "Cómo se cargan las pestañas al abrir un grupo.",
+    "description": ""
+  },
+  "ngo_tabs_opening": {
+    "message": "Carga de pestañas",
+    "description": ""
+  },
+  "ngo_tabs_opening_help": {
+    "message": "Bajo demanda es más rápido y liviano: una pestaña se carga al hacer clic en ella. Los datos de formularios y el historial de las pestañas nunca se restauran.",
+    "description": ""
+  },
+  "ngo_tabs_on_demand": {
+    "message": "Bajo demanda",
+    "description": ""
+  },
+  "ngo_tabs_all": {
+    "message": "Todas a la vez",
+    "description": ""
+  },
+  "ngo_lazy_tabs": {
+    "message": "Pestañas pendientes de carga",
+    "description": ""
+  },
+  "ngo_lazy_tabs_help": {
+    "message": "Hay $1 pestañas pendientes. Cárgalas ahora, antes de desactivar o actualizar la extensión, para que no se cierren.",
+    "description": ""
+  },
+  "ngo_load_now": {
+    "message": "Cargarlas ahora",
+    "description": ""
+  },
+  "ngo_remove_empty_help": {
+    "message": "Eliminar un grupo cuando se cierra su última pestaña.",
+    "description": ""
+  },
+  "ngo_troubleshooting": {
+    "message": "Solución de problemas",
+    "description": ""
+  },
+  "ngo_error_log_help": {
+    "message": "Guardar un registro de errores en el navegador, para adjuntarlo a un informe de error.",
+    "description": ""
+  },
+  "ngo_download_log": {
+    "message": "Descargar el registro",
+    "description": ""
+  },
+  "ngo_theme_desc": {
+    "message": "Elige el aspecto del menú y de estas páginas.",
+    "description": ""
+  },
+  "ngo_design_ng_desc": {
+    "message": "Búsqueda primero, la ventana actual arriba, acciones al pasar el cursor, Deshacer, uso completo con teclado.",
+    "description": ""
+  },
+  "ngo_design_classic_desc": {
+    "message": "El aspecto del Sync Tab Groups original de Morikko.",
+    "description": ""
+  },
+  "ngo_color_mode": {
+    "message": "Claro u oscuro",
+    "description": ""
+  },
+  "ngo_color_mode_help": {
+    "message": "Sistema sigue al navegador y al sistema operativo.",
+    "description": ""
+  },
+  "ngo_system": {
+    "message": "Sistema",
+    "description": ""
+  },
+  "ngo_menu": {
+    "message": "Menú de herramientas",
+    "description": ""
+  },
+  "ngo_menu_desc": {
+    "message": "Lo que muestra el menú del icono en la barra de herramientas.",
+    "description": ""
+  },
+  "ngo_sort_help": {
+    "message": "Orden de los grupos en el menú, el Administrador de Grupos y el menú del clic derecho.",
+    "description": ""
+  },
+  "ngo_show_tab_count": {
+    "message": "Mostrar el número de pestañas",
+    "description": ""
+  },
+  "ngo_show_tab_count_help": {
+    "message": "Junto al nombre de cada grupo.",
+    "description": ""
+  },
+  "ngo_show_search_help": {
+    "message": "En la parte superior del menú.",
+    "description": ""
+  },
+  "ngo_browser_shortcuts": {
+    "message": "Atajos del navegador",
+    "description": ""
+  },
+  "ngo_browser_shortcuts_desc": {
+    "message": "Funcionan en cualquier pestaña. Los gestiona el navegador: cámbialos en su página de atajos.",
+    "description": ""
+  },
+  "ngo_change_shortcuts": {
+    "message": "Cambiar atajos",
+    "description": ""
+  },
+  "ngo_action": {
+    "message": "Acción",
+    "description": ""
+  },
+  "ngo_shortcut": {
+    "message": "Atajo",
+    "description": ""
+  },
+  "ngo_not_set": {
+    "message": "Sin asignar",
+    "description": ""
+  },
+  "ngo_global_help": {
+    "message": "También cuando el foco está fuera de la ventana del navegador.",
+    "description": ""
+  },
+  "ngo_menu_keys": {
+    "message": "Teclas en el menú",
+    "description": ""
+  },
+  "ngo_menu_keys_desc": {
+    "message": "Muévete por el menú y el Administrador de Grupos sin ratón.",
+    "description": ""
+  },
+  "ngo_classic_and_manager": {
+    "message": "Menú clásico y Administrador de Grupos",
+    "description": ""
+  },
+  "ngo_keys_general": {
+    "message": "General",
+    "description": ""
+  },
+  "ngo_keys_popup": {
+    "message": "Solo en el menú",
+    "description": ""
+  },
+  "ngo_keys_group": {
+    "message": "En un grupo",
+    "description": ""
+  },
+  "ngo_keys_tab": {
+    "message": "En una pestaña",
+    "description": ""
+  },
+  "ngo_keys_search": {
+    "message": "Barra de búsqueda y botón Nuevo grupo",
+    "description": ""
+  },
+  "ngo_key_move": {
+    "message": "Ir al grupo o pestaña siguiente o anterior",
+    "description": ""
+  },
+  "ngo_key_open": {
+    "message": "Cambiar al grupo, o abrir la pestaña",
+    "description": ""
+  },
+  "ngo_key_open_window": {
+    "message": "Abrir en una ventana nueva",
+    "description": ""
+  },
+  "ngo_key_expand": {
+    "message": "Mostrar u ocultar las pestañas del grupo",
+    "description": ""
+  },
+  "ngo_key_rename": {
+    "message": "Renombrar el grupo",
+    "description": ""
+  },
+  "ngo_key_escape": {
+    "message": "Borrar la búsqueda, o cerrar el menú",
+    "description": ""
+  },
+  "ngo_export_import": {
+    "message": "Exportar e importar",
+    "description": ""
+  },
+  "ngo_export_import_desc": {
+    "message": "Guarda todos tus grupos en un archivo, o añade los grupos de un archivo.",
+    "description": ""
+  },
+  "ngo_export_help": {
+    "message": "Un archivo JSON con todos los grupos excepto los privados.",
+    "description": ""
+  },
+  "ngo_export": {
+    "message": "Exportar",
+    "description": ""
+  },
+  "ngo_import_help": {
+    "message": "Archivos de Sync Tab Groups (antiguo y NG) y de Tab Groups. Los grupos importados se añaden cerrados.",
+    "description": ""
+  },
+  "ngo_import": {
+    "message": "Importar un archivo",
+    "description": ""
+  },
+  "ngo_local_backup_desc": {
+    "message": "Copias periódicas de tus grupos, guardadas dentro del navegador.",
+    "description": ""
+  },
+  "ngo_backup_every": {
+    "message": "Respaldar cada",
+    "description": ""
+  },
+  "ngo_backup_every_help": {
+    "message": "Por ejemplo, 0.5 para 30 minutos, 24 para un día.",
+    "description": ""
+  },
+  "ngo_hours": {
+    "message": "horas",
+    "description": ""
+  },
+  "ngo_backup_keep": {
+    "message": "Conservar como máximo",
+    "description": ""
+  },
+  "ngo_backup_keep_help": {
+    "message": "Los respaldos más antiguos se eliminan primero.",
+    "description": ""
+  },
+  "ngo_backups": {
+    "message": "respaldos",
+    "description": ""
+  },
+  "ngo_no_backups": {
+    "message": "Todavía no hay respaldos.",
+    "description": ""
+  },
+  "ngo_backup_date": {
+    "message": "Fecha",
+    "description": ""
+  },
+  "ngo_backup_content": {
+    "message": "Contenido",
+    "description": ""
+  },
+  "ngo_backup_counts": {
+    "message": "Grupos: $1 · Pestañas: $2",
+    "description": ""
+  },
+  "ngo_actions": {
+    "message": "Acciones",
+    "description": ""
+  },
+  "ngo_latest": {
+    "message": "Más reciente",
+    "description": ""
+  },
+  "ngo_restore": {
+    "message": "Restaurar",
+    "description": ""
+  },
+  "ngo_restore_help": {
+    "message": "Elegir grupos de este respaldo para añadirlos",
+    "description": ""
+  },
+  "ngo_download_file": {
+    "message": "Descargar como archivo",
+    "description": ""
+  },
+  "ngo_delete": {
+    "message": "Eliminar",
+    "description": ""
+  },
+  "ngo_show_all": {
+    "message": "Mostrar los $1 respaldos",
+    "description": ""
+  },
+  "ngo_show_less": {
+    "message": "Mostrar menos",
+    "description": ""
+  },
+  "ngo_file_backup_desc": {
+    "message": "Archivos guardados en la carpeta synctabgroups-backup de tus descargas, sin aparecer en la lista de descargas.",
+    "description": ""
+  },
+  "ngo_file_backup_when": {
+    "message": "Guardar un archivo cada",
+    "description": ""
+  },
+  "ngo_file_backup_when_help": {
+    "message": "Cada intervalo tiene su propio archivo, que se reemplaza cada vez. Los temporizadores se reinician con el navegador.",
+    "description": ""
+  },
+  "ngo_bookmarks_desc": {
+    "message": "Guarda tus grupos como marcadores cada 30 segundos, en Otros marcadores > SyncTabGroups.",
+    "description": ""
+  },
+  "ngo_bookmarks_folder_help": {
+    "message": "Nombre de la carpeta de este equipo. Puedes mover la carpeta SyncTabGroups a donde quieras.",
+    "description": ""
+  },
+  "ngo_danger_zone": {
+    "message": "Zona de peligro",
+    "description": ""
+  },
+  "ngo_sync_desc": {
+    "message": "Cada dispositivo guarda sus grupos en un perfil. Sincroniza con el perfil de otro dispositivo para compartir sus grupos.",
+    "description": ""
+  },
+  "ngo_sync_folder": {
+    "message": "Carpeta",
+    "description": ""
+  },
+  "ngo_no_folder": {
+    "message": "Todavía no se ha elegido una carpeta.",
+    "description": ""
+  },
+  "ngo_device_help": {
+    "message": "Se muestra a tus otros dispositivos. El perfil toma este nombre por defecto.",
+    "description": ""
+  },
+  "ngo_status": {
+    "message": "Estado",
+    "description": ""
+  },
+  "ngo_off": {
+    "message": "Desactivada",
+    "description": ""
+  },
+  "ngo_failed": {
+    "message": "Error",
+    "description": ""
+  },
+  "ngo_up_to_date": {
+    "message": "Al día",
+    "description": ""
+  },
+  "ngo_synced_profile": {
+    "message": "Perfil sincronizado",
+    "description": ""
+  },
+  "ngo_last_sync": {
+    "message": "Última sincronización",
+    "description": ""
+  },
+  "ngo_profiles_desc": {
+    "message": "Perfiles de tus dispositivos en este almacenamiento. Sincroniza con uno para compartir sus grupos, o importa una copia una sola vez.",
+    "description": ""
+  },
+  "ngo_profile": {
+    "message": "Perfil",
+    "description": ""
+  },
+  "ngo_last_saved": {
+    "message": "Último guardado",
+    "description": ""
+  },
+  "ngo_synced_here": {
+    "message": "Sincronizado aquí",
+    "description": ""
+  },
+  "ngo_saved_by": {
+    "message": "Por $1, $2",
+    "description": ""
+  },
+  "ngo_version": {
+    "message": "Versión $1",
+    "description": ""
+  },
+  "ngo_tagline": {
+    "message": "Tus pestañas en grupos, un grupo por ventana. Cambia, busca, respalda y sincronízalos entre dispositivos.",
+    "description": ""
+  },
+  "ngo_link_guide": {
+    "message": "Guía de uso",
+    "description": ""
+  },
+  "ngo_link_source": {
+    "message": "Código fuente",
+    "description": ""
+  },
+  "ngo_link_issues": {
+    "message": "Informar de un error",
+    "description": ""
+  },
+  "ngo_link_changelog": {
+    "message": "Registro de cambios",
+    "description": ""
+  },
+  "ngo_link_privacy": {
+    "message": "Política de privacidad",
+    "description": ""
+  },
+  "ngo_credits": {
+    "message": "Créditos",
+    "description": ""
+  },
+  "ngo_credits_text": {
+    "message": "Un fork de Sync Tab Groups de Eric Masseran (Morikko), con un enorme respeto: todo el mérito de la idea y el diseño es suyo. Gracias a todos los colaboradores y traductores de la extensión original.",
+    "description": ""
+  },
+  "ngo_local_backups": {
+    "message": "Respaldos en el navegador",
+    "description": ""
+  },
+  "ngo_file_backups": {
+    "message": "Archivos de respaldo",
+    "description": ""
+  },
+  "ngo_export_label": {
+    "message": "Exportar tus grupos",
+    "description": ""
+  },
+  "ngo_import_label": {
+    "message": "Importar grupos desde un archivo",
+    "description": ""
+  },
+  "ngo_bookmarks_folder": {
+    "message": "Nombre de la carpeta",
+    "description": ""
+  },
+  "ngo_save_now": {
+    "message": "Guardar ahora",
+    "description": ""
+  },
+  "ngo_remove_empty": {
+    "message": "Eliminar grupos vacíos",
+    "description": ""
+  },
+  "ngo_sort": {
+    "message": "Ordenar grupos",
+    "description": ""
+  },
+  "ngo_show_search": {
+    "message": "Mostrar la barra de búsqueda",
+    "description": ""
+  },
+  "ngo_device": {
+    "message": "Nombre del dispositivo",
     "description": ""
   }
 }

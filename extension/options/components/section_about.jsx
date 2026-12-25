@@ -10,8 +10,12 @@ class AboutSection extends React.Component {
           {browser.i18n.getMessage("options_about")}
         </h1>
         <h2>
-          Sync Tab Groups NG {browser.runtime.getManifest().version}
+          Sync Tab Groups NG (Next Generation) {browser.runtime.getManifest().version}
         </h2>
+        <p className="about-tribute">
+          <b>{browser.i18n.getMessage("tribute")}</b>{" "}
+          <a href="https://github.com/Morikko/sync-tab-groups">Sync Tab Groups</a>
+        </p>
         <div className="row-about">
           <div>
             <h3>{browser.i18n.getMessage("options_about_start_title")}</h3>
@@ -31,13 +35,13 @@ class AboutSection extends React.Component {
           </div>
         </div>
         <div className="row-about-center">
-          <a href="https://kmmuntasir.github.io/sync-tab-groups-ng/"
+          <a href="https://kmmuntasir.github.io/sync-tab-groups-ng/?theme=classic"
             title="Sync Tab Groups NG website">
             <img src="/share/icons/sync-tab-groups.png" alt="Sync Tab Groups NG website"/>
           </a>
         </div>
         <ul className="about-links">
-          <li><a href="https://kmmuntasir.github.io/sync-tab-groups-ng/#guide">Guide</a></li>
+          <li><a href="https://kmmuntasir.github.io/sync-tab-groups-ng/?theme=classic#guide">Guide</a></li>
           <li><a href="https://github.com/kmmuntasir/sync-tab-groups-ng">Source code (GitHub)</a></li>
           <li><a href="https://github.com/kmmuntasir/sync-tab-groups-ng/issues">Report a bug or suggest a feature</a></li>
           <li><a href="https://github.com/kmmuntasir/sync-tab-groups-ng/blob/master/PRIVACY.md">Privacy policy</a></li>

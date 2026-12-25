@@ -166,19 +166,21 @@ LocalStorage.addBackup = async function({
   // Get list
   let backupList = await LocalStorage.getBackUpList();
 
-  // Add list
+  // save groups
+  let export_groups = GroupManager.getGroupsWithoutPrivate(groups);
+
+  // Add list, with counts for the backup table of the options page
   const id = "backup-" + time;
   backupList[id] = {
     date: time,
+    groups: export_groups.length,
+    tabs: export_groups.reduce((n, g) => n + g.tabs.length, 0),
   };
 
   // Save list
   await LocalStorage.setBackUpList(backupList, {
     fireEvent: false,
   });
-
-  // save groups
-  let export_groups = GroupManager.getGroupsWithoutPrivate(groups);
   await browser.storage.local.set({[id]: export_groups});
 
   await LocalStorage.respectMaxBackUp({

@@ -91,6 +91,19 @@ ContextMenu.createMoveTabMenu = async function() {
       parentId: parentId,
     });
 
+    // Browser tab groups: tabs.group is Chromium only
+    if (browser.tabGroups) {
+      for (const [id, message] of [["native", "native_group_move"], ["native-all", "native_group_move_all"]]) {
+        ContextMenu.MoveTabMenuIds.push(ContextMenu.MoveTabMenu_ID + id);
+        await browser.contextMenus.create({
+          id: ContextMenu.MoveTabMenu_ID + id,
+          title: browser.i18n.getMessage(message),
+          contexts: contexts,
+          parentId: parentId,
+        });
+      }
+    }
+
     if (ContextMenu.again) {
       setTimeout(() => {
         ContextMenu.repeatedtask.add(() => ContextMenu.createMoveTabMenu())
@@ -161,6 +174,8 @@ ContextMenu.MoveTabMenuListener = function(info, tab) {
       );
     } else if (order === "new") {
       TabManager.moveUnFollowedTabToNewGroup(tab.id);
+    } else if (order === "native" || order === "native-all") {
+      TabManager.moveNativeGroupsToNewGroups(tab.id, order === "native-all");
     }
   }
 };

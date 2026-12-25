@@ -1,3 +1,4 @@
+import Utils from '../../utils/utils'
 import OptionManager from '../../core/optionmanager'
 import LogManager from '../../error/logmanager'
 import GroupManager from '../../core/groupmanager'
@@ -5,6 +6,7 @@ import {
   secureIndex,
   countPinnedTabs,
 } from './utilsTabs'
+import {removeTabs} from './removeTabs'
 
 /**
  * Move a tab opened between two open windows
@@ -159,7 +161,53 @@ async function moveUnFollowedTabToNewGroup(tabId) {
   }
 }
 
+/**
+ * Move the tabs of browser tab groups to new groups, one per tab group,
+ * named like the tab group. The tabs are closed in the window.
+ * @param {number} tabId - a tab in the tab group to move
+ * @param {boolean} all - move every tab group of the tab window
+ * @returns {Array<number>} ids of the created groups
+ */
+async function moveNativeGroupsToNewGroups(tabId, all = false) {
+  try {
+    const tab = await browser.tabs.get(tabId);
+    let nativeGroups = [];
+    if (all) {
+      nativeGroups = await browser.tabGroups.query({windowId: tab.windowId});
+    } else if (tab.groupId > -1) {
+      nativeGroups = [await browser.tabGroups.get(tab.groupId)];
+    }
+    if (nativeGroups.length === 0) {
+      browser.notifications.create({
+        "type": "basic",
+        "iconUrl": browser.runtime.getURL("/share/icons/tabspace-active-64.png"),
+        "title": browser.i18n.getMessage("native_group_none_title"),
+        "message": browser.i18n.getMessage(all ? "native_group_none_window" : "native_group_none_tab"),
+      });
+      return [];
+    }
+
+    const windowTabs = await browser.tabs.query({windowId: tab.windowId});
+    const tabsToMove = windowTabs.filter(t => nativeGroups.some(g => g.id === t.groupId));
+    // Keep the window open
+    if (tabsToMove.length === windowTabs.length) {
+      await browser.tabs.create({windowId: tab.windowId, active: true});
+    }
+
+    const ids = nativeGroups.map(g => GroupManager.addGroupWithTab(
+      tabsToMove.filter(t => t.groupId === g.id)
+        .map(t => ({...t, url: Utils.extractTabUrl(t.url), groupId: -1})),
+      {title: g.title || ""}));
+    await removeTabs(tabsToMove.map(t => t.id));
+    return ids;
+  } catch (e) {
+    LogManager.error(e, {args: arguments});
+    return [];
+  }
+}
+
 export {
+  moveNativeGroupsToNewGroups,
   moveTabToNewGroup,
   moveUnFollowedTabToNewGroup,
   moveUnFollowedTabToGroup,

@@ -127,6 +127,12 @@ const BookmarksBackend = {
     }
     await chrome.bookmarks.update(fresh.id, {title: snapshot.profile});
   },
+
+  async remove(profile) {
+    for (const b of await chrome.bookmarks.getChildren((await syncFolder()).id)) {
+      if (!b.url && (b.title === profile || b.title === profile + SAVING)) await chrome.bookmarks.removeTree(b.id);
+    }
+  },
 };
 
 export default BookmarksBackend

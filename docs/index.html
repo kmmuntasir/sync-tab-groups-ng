@@ -8,6 +8,18 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/png" href="img/icon-64.png">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Screenshots follow the menu theme: ?theme=ng or ?theme=classic (sent by the extension), else the last choice
+    (function() {
+      var q = new URLSearchParams(location.search).get("theme");
+      var m = q === "ng" || q === "classic" ? q : null;
+      try {
+        if (m) localStorage.setItem("guide-menu", m);
+        else m = localStorage.getItem("guide-menu");
+      } catch (e) {}
+      document.documentElement.dataset.menu = m === "ng" ? "ng" : "classic";
+    })();
+  </script>
 </head>
 <body id="top">
 
@@ -56,14 +68,22 @@
 
 <section id="guide">
   <h2>User guide</h2>
-  <p>The menu opens from the extension icon in the toolbar. The screenshots below come from the original extension.</p>
+  <p>The menu opens from the extension icon in the toolbar. The extension has two themes; this guide shows the one you pick here (see <a href="#theme">Theme</a>):</p>
+  <p class="menu-switch">
+    <a href="?theme=classic#guide" class="for-classic">Classic (Morikko Original)</a>
+    <a href="?theme=ng#guide" class="for-ng">Next Generation</a>
+  </p>
 
   <nav class="toc" aria-label="Guide contents">
     <ol>
-      <li><a href="#groups">Groups</a></li>
-      <li><a href="#tabs">Tabs</a></li>
+      <li class="only-classic"><a href="#groups">Groups</a></li>
+      <li class="only-classic"><a href="#tabs">Tabs</a></li>
+      <li class="only-ng"><a href="#ng-menu">The menu</a></li>
+      <li class="only-ng"><a href="#ng-groups">Groups</a></li>
+      <li class="only-ng"><a href="#ng-tabs">Tabs</a></li>
+      <li class="only-ng"><a href="#ng-search">Search and keyboard</a></li>
       <li><a href="#manager">Groups Manager</a></li>
-      <li><a href="#search">Search</a></li>
+      <li class="only-classic"><a href="#search">Search</a></li>
       <li><a href="#actions">Actions menu and buttons</a></li>
       <li><a href="#storage">Backups, import and export</a></li>
       <li><a href="#shortcuts">Keyboard shortcuts</a></li>
@@ -72,13 +92,88 @@
       <li><a href="#private-windows">Private windows</a></li>
       <li><a href="#tabs-opening">Tabs opening</a></li>
       <li><a href="#theme">Theme</a></li>
+      <li><a href="#tab-groups">Browser tab groups</a></li>
       <li><a href="#bookmarks">Bookmarks backup</a></li>
       <li><a href="#sync">Sync across devices</a></li>
     </ol>
   </nav>
 
+  <!-- ===================================================== Next Generation menu -->
+  <section class="topic only-ng" id="ng-menu">
+    <h3>The menu <a class="anchor" href="#ng-menu" aria-label="Link to this section">#</a></h3>
+    <figure>
+      <img src="img/guide/ng/menu.png" alt="The Next Generation menu with four groups" width="400" height="293">
+      <figcaption>The group of the current window is blue. A dot marks a group open in another window.</figcaption>
+    </figure>
+    <ul>
+      <li>The search box is ready as soon as the menu opens.</li>
+      <li>Each group shows its name and its number of tabs.</li>
+      <li>If the current window is not a group yet, a line at the top says so: click <strong>Save as group</strong> and give it a name.</li>
+      <li>At the bottom: <strong>New group</strong>, then expand or reduce all groups, the <a href="#manager">Groups Manager</a> and the preferences.</li>
+    </ul>
+  </section>
+
+  <section class="topic only-ng" id="ng-groups">
+    <h3>Groups <a class="anchor" href="#ng-groups" aria-label="Link to this section">#</a></h3>
+    <h4>Switch</h4>
+    <p>Click a group to switch the current window to it: the tabs of the window close and stay saved, and the tabs of the group open. <kbd>Ctrl</kbd>+click (or middle-click) opens the group in a new window instead.</p>
+    <h4>Group buttons</h4>
+    <figure>
+      <img src="img/guide/ng/group_hover.png" alt="The buttons of a group: new window, rename, close, delete" width="388" height="52">
+      <figcaption>Hover a group to see its buttons.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>Open in a new window</strong>.</li>
+      <li><strong>Rename</strong> (or <kbd>F2</kbd>). Press <kbd>Enter</kbd> to save, <kbd>Esc</kbd> to cancel.</li>
+      <li><strong>Close</strong>: close its window, the group stays saved. Only for a group open in another window.</li>
+      <li><strong>Delete</strong> the group and its tabs.</li>
+      <li>For the group of the current window, the <strong>unlink</strong> button turns the window back into a normal window and keeps its tabs open.</li>
+    </ul>
+    <figure>
+      <img src="img/guide/ng/group_edit.png" alt="Renaming a group" width="388" height="44">
+    </figure>
+    <h4>Undo</h4>
+    <p>Close and delete wait a few seconds. Click <strong>Undo</strong> to keep the group, or the check mark to do it now.</p>
+    <figure>
+      <img src="img/guide/ng/group_undo.png" alt="A group waiting to be deleted, with an Undo button" width="388" height="52">
+    </figure>
+    <h4>New group</h4>
+    <p>Click <strong>New group</strong> at the bottom, type a name and press <kbd>Enter</kbd>. Drop a tab on it to create a group with that tab.</p>
+    <h4>Order</h4>
+    <p>Groups are sorted A to Z by default. Change the order in <strong>Preferences &gt; Interface</strong>. With the custom order, drag a group to move it.</p>
+  </section>
+
+  <section class="topic only-ng" id="ng-tabs">
+    <h3>Tabs <a class="anchor" href="#ng-tabs" aria-label="Link to this section">#</a></h3>
+    <figure>
+      <img src="img/guide/ng/group_tabs.png" alt="A group with its tabs shown; a hovered tab shows pin and close buttons" width="388" height="142">
+      <figcaption>Click the arrow of a group to see its tabs. The active tab is bold.</figcaption>
+    </figure>
+    <ul>
+      <li>Click a tab to open its group and go to the tab. <kbd>Ctrl</kbd>+click opens it in a new window.</li>
+      <li>Hover a tab to <strong>pin</strong> or <strong>close</strong> it.</li>
+      <li>Drag a tab onto another group to move it there, or onto <strong>New group</strong>.</li>
+      <li>A colored bar marks a tab in a <a href="#tab-groups">browser tab group</a>.</li>
+    </ul>
+  </section>
+
+  <section class="topic only-ng" id="ng-search">
+    <h3>Search and keyboard <a class="anchor" href="#ng-search" aria-label="Link to this section">#</a></h3>
+    <figure>
+      <img src="img/guide/ng/search.png" alt="Searching for lisbon: the matching group and tabs" width="400" height="215">
+      <figcaption>Type to filter: groups whose name matches, and the matching tabs of every group.</figcaption>
+    </figure>
+    <ul>
+      <li><kbd>Up</kbd> / <kbd>Down</kbd>: move in the list.</li>
+      <li><kbd>Enter</kbd>: open the group or the tab. <kbd>Ctrl</kbd>+<kbd>Enter</kbd>: in a new window.</li>
+      <li><kbd>Right</kbd> / <kbd>Left</kbd>: show or hide the tabs of a group.</li>
+      <li><kbd>F2</kbd>: rename the group.</li>
+      <li><kbd>Esc</kbd>: clear the search.</li>
+    </ul>
+  </section>
+
   <!-- ===================================================== Groups -->
-  <section class="topic" id="groups">
+  <section class="topic only-classic" id="groups">
     <h3>Groups <a class="anchor" href="#groups" aria-label="Link to this section">#</a></h3>
 
     <h4>In the menu</h4>
@@ -103,11 +198,11 @@
     <figure>
       <img src="img/guide/groups/group_sort.png" alt="Sort options" width="170" height="91">
     </figure>
-    <p>Choose the order in <strong>Preferences &gt; Interface &gt; Sort Groups</strong>:</p>
+    <p>Choose the order in <strong>Preferences &gt; Interface &gt; Sort Groups</strong>, or in the menu itself with the Next Generation theme (next to the group count):</p>
     <ul>
       <li><strong>Custom</strong>: drag and drop the groups to place them.</li>
-      <li><strong>Alphabetical</strong>: by name.</li>
-      <li><strong>Last Accessed</strong> (default): most recently used first.</li>
+      <li><strong>Alphabetical</strong> (default): by name.</li>
+      <li><strong>Last Accessed</strong>: most recently used first.</li>
       <li><strong>Old Created First</strong> or <strong>Recent Created First</strong>: by creation date.</li>
     </ul>
 
@@ -181,7 +276,7 @@
   </section>
 
   <!-- ===================================================== Tabs -->
-  <section class="topic" id="tabs">
+  <section class="topic only-classic" id="tabs">
     <h3>Tabs <a class="anchor" href="#tabs" aria-label="Link to this section">#</a></h3>
 
     <h4>States</h4>
@@ -250,7 +345,7 @@
   </section>
 
   <!-- ===================================================== Search -->
-  <section class="topic" id="search">
+  <section class="topic only-classic" id="search">
     <h3>Search <a class="anchor" href="#search" aria-label="Link to this section">#</a></h3>
     <figure>
       <img src="img/guide/search/search.png" alt="Search bar" width="450" height="34">
@@ -294,6 +389,11 @@
       <li><strong>Preferences</strong>: open the preferences in a tab.</li>
     </ul>
 
+    <div class="only-ng">
+      <h4>Menu buttons</h4>
+      <p>The buttons at the bottom of the menu: <strong>New group</strong>, then expand or reduce all groups, the <a href="#manager">Groups Manager</a> and the preferences. See <a href="#ng-menu">The menu</a>.</p>
+    </div>
+    <div class="only-classic">
     <h4>Menu buttons</h4>
     <figure>
       <img src="img/guide/others/grouplist_buttons.png" alt="Expand, reduce and resize buttons" width="129" height="34">
@@ -306,6 +406,7 @@
       <li><strong>Groups Manager</strong>: open the <a href="#manager">Groups Manager</a>.</li>
       <li>The button at the bottom left turns the current window into a new group, or removes the window's group and keeps its tabs open. See <a href="#settings">New windows</a>.</li>
     </ul>
+    </div>
   </section>
 
   <!-- ===================================================== Storage -->
@@ -506,11 +607,23 @@
     <h3>Theme <a class="anchor" href="#theme" aria-label="Link to this section">#</a></h3>
     <p>In <strong>Preferences &gt; Interface &gt; Theme</strong>, choose:</p>
     <ul>
-      <li><strong>System</strong> (default): follow the browser and the operating system.</li>
-      <li><strong>Light</strong>.</li>
-      <li><strong>Dark</strong>.</li>
+      <li><strong>Next Generation</strong>: the redesigned menu and settings pages.</li>
+      <li><strong>Classic (Morikko Original)</strong> (default): the look of the original Sync Tab Groups.</li>
     </ul>
-    <p>The theme applies to every page of the extension (the menu, the Groups Manager, the preferences and the placeholder pages) and to the toolbar icon: a light icon on the dark theme, a dark icon on the light theme. Open pages update at once when you change it.</p>
+    <p>The pictures of this guide follow the theme chosen at the top of the <a href="#guide">guide</a>. The extension opens the guide with the theme it uses.</p>
+    <p>In <strong>Preferences &gt; Interface &gt; Light or dark</strong>, choose <strong>System</strong> (default, follows the browser and the operating system), <strong>Light</strong> or <strong>Dark</strong>. It applies to every page of the extension. Open pages update at once when you change either setting.</p>
+  </section>
+
+  <!-- ===================================================== Browser tab groups -->
+  <section class="topic" id="tab-groups">
+    <h3>Browser tab groups <a class="anchor" href="#tab-groups" aria-label="Link to this section">#</a></h3>
+    <p>The browser can group tabs inside a window, with a title and a color. Sync Tab Groups NG keeps them: they are saved with the group of the window, with their title, color and collapsed state, and rebuilt when the group opens again.</p>
+    <p>To turn browser tab groups into groups of the extension, right-click a page, open <strong>Move to another Group</strong>, then:</p>
+    <ul>
+      <li><strong>Move this tab group to a new group</strong>: the tab group of the page becomes a new group with the same name.</li>
+      <li><strong>Move all tab groups of this window to new groups</strong>: one new group per tab group.</li>
+    </ul>
+    <p>The tabs close in the window and wait in their new group. Browser tab groups are not synced to other devices yet: the tabs are, without their tab group.</p>
   </section>
 
   <!-- ===================================================== Bookmarks -->

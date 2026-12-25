@@ -14,6 +14,8 @@ The packaged extension includes the following third-party software.
 | hoist-non-react-statics | BSD-3-Clause, Copyright (c) 2015, Yahoo! Inc. | <https://github.com/mridgway/hoist-non-react-statics> |
 | webextension-polyfill 0.12 (`lib/browser-polyfill.js`) | MPL-2.0, Copyright Mozilla Foundation | <https://github.com/mozilla/webextension-polyfill> |
 | Font Awesome 4.7 font (`fonts/`) | SIL OFL 1.1, by Dave Gandy | <https://fontawesome.com/v4/license/> |
+| Inter 4 font, from Google Fonts (`share/fonts/`) | SIL OFL 1.1, Copyright 2016 The Inter Project Authors (license in `share/fonts/Inter-OFL.txt`) | <https://github.com/rsms/inter> |
+| Radix Themes, Radix Icons and their Radix UI primitives | MIT, Copyright (c) 2023 WorkOS | <https://github.com/radix-ui/themes> |
 
 The MIT notices are also kept in the `*.LICENSE.txt` files next to the bundled scripts.
 

@@ -119,9 +119,6 @@
     "description": "Name of the menu"
   },
 
-
-
-
   "remove_empty_groups": {
     "message": "Удалить группу без вкладок автоматически.",
     "description": "Label remove empty groups"
@@ -132,13 +129,10 @@
     "description": "Option section title"
   },
 
-
-
   "pinned_tabs_title": {
     "message": "Прикрепленные вкладки",
     "description": "Option section title"
   },
-
 
   "bookmarks_title": {
     "message": "Закладки",
@@ -210,7 +204,6 @@
     "description": ""
   },
 
-
   "copy_url": {
     "message": "Скопировать URL-адрес в буфер обмена",
     "description": ""
@@ -245,7 +238,6 @@
     "message": "нажмите Enter",
     "description": ""
   },
-
 
   "shortcut_list": {
     "message": "Список ярлыков",
@@ -327,12 +319,10 @@
     "description": ""
   },
 
-
   "group_name": {
     "message": "Имя",
     "description": ""
   },
-
 
   "label_select_sorting_type": {
     "message": "Выберите вариант сортировки для групп",
@@ -379,11 +369,6 @@
     "description": "Hover help for open group click"
   },
 
-  "options_theme": {
-    "message": "Тема (страницы и значок на панели инструментов)",
-    "description": ""
-  },
-
   "theme_system": {
     "message": "Системная (как в браузере)",
     "description": ""
@@ -398,144 +383,1179 @@
     "message": "Тёмная",
     "description": ""
   },
+
   "options_sync": {
     "message": "Синхронизация",
     "description": ""
   },
+
   "sync_title": {
     "message": "Синхронизация между устройствами",
     "description": ""
   },
+
   "sync_help_profile": {
     "message": "Каждое устройство сохраняет свои группы в профиле, по умолчанию названном по имени устройства.",
     "description": ""
   },
+
   "sync_help_link": {
     "message": "Синхронизируйтесь с профилем другого устройства, чтобы делиться его группами: оба устройства поддерживают их в актуальном состоянии.",
     "description": ""
   },
+
   "sync_help_import": {
     "message": "Импортируйте копию, чтобы один раз добавить группы профиля без синхронизации с ним.",
     "description": ""
   },
+
   "sync_help_conflict": {
     "message": "Синхронизация никогда не меняет группу, открытую в окне. Если закрытая группа изменена на двух устройствах, сохраняются обе версии.",
     "description": ""
   },
+
   "sync_help_private": {
     "message": "Группы приватных окон никогда не синхронизируются.",
     "description": ""
   },
+
   "sync_enable": {
     "message": "Синхронизировать мои группы",
     "description": ""
   },
+
   "sync_storage": {
     "message": "Хранилище",
     "description": ""
   },
+
   "sync_backend_chrome": {
     "message": "Синхронизация Chrome (без входа, до 100 КБ)",
     "description": ""
   },
+
   "sync_backend_bookmarks": {
     "message": "Закладки (синхронизируются с вашими закладками)",
     "description": ""
   },
+
   "sync_backend_folder": {
     "message": "Папка на этом компьютере",
     "description": ""
   },
+
   "sync_chrome_help": {
     "message": "Использует синхронизацию браузера: включите её в настройках браузера. Недоступно в браузерах без синхронизации Google.",
     "description": ""
   },
+
   "sync_bookmarks_help": {
     "message": "Сохраняется в Другие закладки/SyncTabGroups/_sync. Работает в любом браузере, который синхронизирует закладки.",
     "description": ""
   },
+
   "sync_folder_help": {
     "message": "Выберите папку, синхронизируемую Dropbox, OneDrive, Syncthing..., или используйте её как офлайн-резервную копию.",
     "description": ""
   },
+
   "sync_folder_current": {
     "message": "Папка: $1",
     "description": ""
   },
+
   "sync_folder_choose": {
     "message": "Выбрать папку",
     "description": ""
   },
+
   "sync_folder_allow": {
     "message": "Снова разрешить доступ",
     "description": ""
   },
+
   "sync_device": {
     "message": "Имя этого устройства: ",
     "description": ""
   },
+
   "sync_profile_current": {
     "message": "Синхронизируемый профиль: $1",
     "description": ""
   },
+
   "sync_last": {
     "message": "Последняя синхронизация: $1",
     "description": ""
   },
+
   "sync_never": {
     "message": "никогда",
     "description": ""
   },
+
   "sync_running": {
     "message": "Синхронизация...",
     "description": ""
   },
+
   "sync_now": {
     "message": "Синхронизировать",
     "description": ""
   },
+
   "sync_error": {
     "message": "Ошибка: $1",
     "description": ""
   },
+
   "sync_profiles": {
     "message": "Профили в этом хранилище",
     "description": ""
   },
+
   "sync_profiles_empty": {
     "message": "Профилей пока нет.",
     "description": ""
   },
+
   "sync_profiles_refresh": {
     "message": "Обновить",
     "description": ""
   },
+
   "sync_link": {
     "message": "Синхронизировать",
     "description": ""
   },
+
   "sync_link_confirm": {
     "message": "Синхронизировать это устройство с профилем «$1»? Его группы будут добавлены сюда, а группы этого устройства — в него.",
     "description": ""
   },
+
   "sync_import": {
     "message": "Импортировать копию",
     "description": ""
   },
+
   "sync_this_device": {
     "message": "(синхронизируется здесь)",
     "description": ""
   },
+
   "sync_by_device": {
     "message": "Последнее сохранение: $1, $2",
     "description": ""
   },
+
   "sync_restore_title": {
     "message": "Восстановить ваши группы?",
     "description": ""
   },
+
   "sync_restore_message": {
     "message": "Группы «$1» есть в синхронизации вашего браузера. Нажмите, чтобы восстановить их.",
+    "description": ""
+  },
+
+  "options_design": {
+    "message": "Тема",
+    "description": ""
+  },
+
+  "design_ng": {
+    "message": "Next Generation",
+    "description": ""
+  },
+
+  "design_classic": {
+    "message": "Классическая (оригинал Morikko)",
+    "description": ""
+  },
+
+  "options_color_mode": {
+    "message": "Светлая или тёмная (страницы и значок)",
+    "description": ""
+  },
+
+  "ng_search_placeholder": {
+    "message": "Поиск групп и вкладок",
+    "description": ""
+  },
+
+  "ng_clear": {
+    "message": "Очистить",
+    "description": ""
+  },
+
+  "ng_this_window": {
+    "message": "Это окно",
+    "description": ""
+  },
+
+  "ng_window_unsaved": {
+    "message": "Это окно не является группой",
+    "description": ""
+  },
+
+  "ng_window_unsaved_hint": {
+    "message": "Сохраните, чтобы не потерять вкладки",
+    "description": ""
+  },
+
+  "ng_save_window": {
+    "message": "Сохранить как группу",
+    "description": ""
+  },
+
+  "ng_window_name_placeholder": {
+    "message": "Имя новой группы",
+    "description": ""
+  },
+
+  "ng_unlink_window": {
+    "message": "Больше не сохранять это окно как группу",
+    "description": ""
+  },
+
+  "ng_groups_count": {
+    "message": "Группы ($1)",
+    "description": ""
+  },
+
+  "ng_tabs_count": {
+    "message": "Вкладок: $1",
+    "description": ""
+  },
+
+  "ng_sort_alphabetical": {
+    "message": "От А до Я",
+    "description": ""
+  },
+
+  "ng_sort_recent": {
+    "message": "Недавно использованные",
+    "description": ""
+  },
+
+  "ng_sort_custom": {
+    "message": "Свой порядок (перетаскивание)",
+    "description": ""
+  },
+
+  "ng_sort_newest": {
+    "message": "Сначала новые",
+    "description": ""
+  },
+
+  "ng_sort_oldest": {
+    "message": "Сначала старые",
+    "description": ""
+  },
+
+  "ng_here": {
+    "message": "Здесь",
+    "description": ""
+  },
+
+  "ng_open": {
+    "message": "Открыта",
+    "description": ""
+  },
+
+  "ng_switch_hint": {
+    "message": "Щелчок: перейти к группе. Ctrl+щелчок: открыть в новом окне",
+    "description": ""
+  },
+
+  "ng_expand": {
+    "message": "Показать вкладки",
+    "description": ""
+  },
+
+  "ng_collapse": {
+    "message": "Скрыть вкладки",
+    "description": ""
+  },
+
+  "ng_new_window": {
+    "message": "Открыть в новом окне",
+    "description": ""
+  },
+
+  "ng_rename": {
+    "message": "Переименовать",
+    "description": ""
+  },
+
+  "ng_close_group": {
+    "message": "Закрыть (группа сохранится)",
+    "description": ""
+  },
+
+  "ng_delete_group": {
+    "message": "Удалить группу",
+    "description": ""
+  },
+
+  "ng_closing": {
+    "message": "Закрытие «$1»…",
+    "description": ""
+  },
+
+  "ng_deleting": {
+    "message": "Удаление «$1»…",
+    "description": ""
+  },
+
+  "ng_undo": {
+    "message": "Отменить",
+    "description": ""
+  },
+
+  "ng_now": {
+    "message": "Выполнить сейчас",
+    "description": ""
+  },
+
+  "ng_pinned": {
+    "message": "Закреплена",
+    "description": ""
+  },
+
+  "ng_pin": {
+    "message": "Закрепить",
+    "description": ""
+  },
+
+  "ng_unpin": {
+    "message": "Открепить",
+    "description": ""
+  },
+
+  "ng_close_tab": {
+    "message": "Закрыть вкладку",
+    "description": ""
+  },
+
+  "ng_new_group": {
+    "message": "Новая группа",
+    "description": ""
+  },
+
+  "ng_new_group_hint": {
+    "message": "Создать группу. Перетащите сюда вкладку, чтобы перенести её в новую группу",
+    "description": ""
+  },
+
+  "ng_new_group_placeholder": {
+    "message": "Имя новой группы",
+    "description": ""
+  },
+
+  "ng_group_name_placeholder": {
+    "message": "Имя группы",
+    "description": ""
+  },
+
+  "ng_save": {
+    "message": "Сохранить",
+    "description": ""
+  },
+
+  "ng_cancel": {
+    "message": "Отмена",
+    "description": ""
+  },
+
+  "ng_no_result": {
+    "message": "Ничего не найдено по запросу «$1»",
+    "description": ""
+  },
+
+  "ng_empty_title": {
+    "message": "Групп пока нет",
+    "description": ""
+  },
+
+  "ng_empty_hint": {
+    "message": "Сохраните это окно или создайте новую группу.",
+    "description": ""
+  },
+
+  "native_group_move": {
+    "message": "Перенести эту группу вкладок в новую группу",
+    "description": ""
+  },
+
+  "native_group_move_all": {
+    "message": "Перенести все группы вкладок этого окна в новые группы",
+    "description": ""
+  },
+
+  "native_group_none_title": {
+    "message": "Нет группы вкладок",
+    "description": ""
+  },
+
+  "native_group_none_tab": {
+    "message": "Эта вкладка не входит в группу вкладок.",
+    "description": ""
+  },
+
+  "native_group_none_window": {
+    "message": "В этом окне нет групп вкладок.",
+    "description": ""
+  },
+
+  "sync_remove": {
+    "message": "Удалить",
+    "description": ""
+  },
+
+  "sync_remove_confirm": {
+    "message": "Удалить профиль «$1» из хранилища синхронизации? Для устройства, которого больше нет. Его группы останутся на устройствах, где они есть. Устройство, которое ещё синхронизирует этот профиль, создаст его заново.",
+    "description": ""
+  },
+
+  "tribute": {
+    "message": "Огромное уважение Эрику Массерану (Morikko): вся заслуга за идею и дизайн принадлежит ему. Он создал Sync Tab Groups и годами поддерживал его, и многие люди каждый день управляли с его помощью своими вкладками. Этот проект существует, чтобы его работа жила.",
+    "description": "Thanks to the original author, on the About page"
+  },
+
+  "ngo_settings_nav": {
+    "message": "Разделы настроек",
+    "description": ""
+  },
+
+  "ngo_page_general": {
+    "message": "Основные",
+    "description": ""
+  },
+
+  "ngo_page_general_desc": {
+    "message": "Как ведут себя окна, частные окна, прикрепленные вкладки и загрузка вкладок.",
+    "description": ""
+  },
+
+  "ngo_page_appearance": {
+    "message": "Внешний вид",
+    "description": ""
+  },
+
+  "ngo_page_appearance_desc": {
+    "message": "Тема, светлая или тёмная, и что показывает меню панели инструментов.",
+    "description": ""
+  },
+
+  "ngo_page_shortcuts_desc": {
+    "message": "Ярлыки браузера и меню.",
+    "description": ""
+  },
+
+  "ngo_page_backups": {
+    "message": "Резервные копии",
+    "description": ""
+  },
+
+  "ngo_page_backups_desc": {
+    "message": "Экспорт, импорт и автоматическое резервное копирование групп.",
+    "description": ""
+  },
+
+  "ngo_page_sync_desc": {
+    "message": "Делитесь группами между своими устройствами.",
+    "description": ""
+  },
+
+  "ngo_windows": {
+    "message": "Окна",
+    "description": ""
+  },
+
+  "ngo_windows_desc": {
+    "message": "Что происходит с окнами, открытыми вне расширения. Любое окно можно изменить позже из меню.",
+    "description": ""
+  },
+
+  "ngo_new_windows": {
+    "message": "Новые окна",
+    "description": ""
+  },
+
+  "ngo_new_windows_help": {
+    "message": "Сохранять каждое новое окно как группу без имени или не трогать его.",
+    "description": ""
+  },
+
+  "ngo_save_as_group": {
+    "message": "Сохранять как группу",
+    "description": ""
+  },
+
+  "ngo_leave_alone": {
+    "message": "Не трогать",
+    "description": ""
+  },
+
+  "ngo_private_windows": {
+    "message": "Частные окна",
+    "description": ""
+  },
+
+  "ngo_private_windows_help": {
+    "message": "Частные группы никогда не сохраняются на диск и удаляются при закрытии.",
+    "description": ""
+  },
+
+  "ngo_private_group": {
+    "message": "Частная группа",
+    "description": ""
+  },
+
+  "ngo_pinned_tabs": {
+    "message": "Прикрепленные вкладки",
+    "description": ""
+  },
+
+  "ngo_pinned_tabs_help": {
+    "message": "Не включать прикрепленные вкладки в группы (почта, музыка...) или сохранять их вместе с группой их окна.",
+    "description": ""
+  },
+
+  "ngo_pinned_out": {
+    "message": "Не включать в группы",
+    "description": ""
+  },
+
+  "ngo_pinned_in": {
+    "message": "Сохранять с группой",
+    "description": ""
+  },
+
+  "ngo_tabs": {
+    "message": "Вкладки",
+    "description": ""
+  },
+
+  "ngo_tabs_desc": {
+    "message": "Как загружаются вкладки при открытии группы.",
+    "description": ""
+  },
+
+  "ngo_tabs_opening": {
+    "message": "Загрузка вкладок",
+    "description": ""
+  },
+
+  "ngo_tabs_opening_help": {
+    "message": "«По запросу» быстрее и легче: вкладка загружается по щелчку. Данные форм и история вкладки не восстанавливаются.",
+    "description": ""
+  },
+
+  "ngo_tabs_on_demand": {
+    "message": "По запросу",
+    "description": ""
+  },
+
+  "ngo_tabs_all": {
+    "message": "Все сразу",
+    "description": ""
+  },
+
+  "ngo_lazy_tabs": {
+    "message": "Вкладки, ожидающие загрузки",
+    "description": ""
+  },
+
+  "ngo_lazy_tabs_help": {
+    "message": "Вкладок, ожидающих загрузки: $1. Загрузите их до отключения или обновления расширения, чтобы они не закрылись.",
+    "description": ""
+  },
+
+  "ngo_load_now": {
+    "message": "Загрузить сейчас",
+    "description": ""
+  },
+
+  "ngo_remove_empty_help": {
+    "message": "Удалять группу, когда закрыта её последняя вкладка.",
+    "description": ""
+  },
+
+  "ngo_troubleshooting": {
+    "message": "Устранение неполадок",
+    "description": ""
+  },
+
+  "ngo_error_log_help": {
+    "message": "Вести в браузере журнал ошибок, чтобы приложить его к отчёту об ошибке.",
+    "description": ""
+  },
+
+  "ngo_download_log": {
+    "message": "Скачать журнал",
+    "description": ""
+  },
+
+  "ngo_theme_desc": {
+    "message": "Выберите вид меню и этих страниц.",
+    "description": ""
+  },
+
+  "ngo_design_ng_desc": {
+    "message": "Сначала поиск, текущее окно сверху, действия при наведении, отмена, полное управление с клавиатуры.",
+    "description": ""
+  },
+
+  "ngo_design_classic_desc": {
+    "message": "Вид оригинального Sync Tab Groups от Morikko.",
+    "description": ""
+  },
+
+  "ngo_color_mode": {
+    "message": "Светлая или тёмная",
+    "description": ""
+  },
+
+  "ngo_color_mode_help": {
+    "message": "«Системная» следует настройкам браузера и операционной системы.",
+    "description": ""
+  },
+
+  "ngo_system": {
+    "message": "Системная",
+    "description": ""
+  },
+
+  "ngo_menu": {
+    "message": "Меню панели инструментов",
+    "description": ""
+  },
+
+  "ngo_menu_desc": {
+    "message": "Что показывает меню значка на панели инструментов.",
+    "description": ""
+  },
+
+  "ngo_sort_help": {
+    "message": "Порядок групп в меню, диспетчере групп и контекстном меню.",
+    "description": ""
+  },
+
+  "ngo_show_tab_count": {
+    "message": "Показывать количество вкладок",
+    "description": ""
+  },
+
+  "ngo_show_tab_count_help": {
+    "message": "Рядом с названием каждой группы.",
+    "description": ""
+  },
+
+  "ngo_show_search_help": {
+    "message": "В верхней части меню.",
+    "description": ""
+  },
+
+  "ngo_browser_shortcuts": {
+    "message": "Ярлыки браузера",
+    "description": ""
+  },
+
+  "ngo_browser_shortcuts_desc": {
+    "message": "Работают в любой вкладке. Их хранит браузер: измените их на его странице ярлыков.",
+    "description": ""
+  },
+
+  "ngo_change_shortcuts": {
+    "message": "Изменить ярлыки",
+    "description": ""
+  },
+
+  "ngo_action": {
+    "message": "Действие",
+    "description": ""
+  },
+
+  "ngo_shortcut": {
+    "message": "Ярлык",
+    "description": ""
+  },
+
+  "ngo_not_set": {
+    "message": "Не задан",
+    "description": ""
+  },
+
+  "ngo_global_help": {
+    "message": "Также когда фокус вне окна браузера.",
+    "description": ""
+  },
+
+  "ngo_menu_keys": {
+    "message": "Клавиши в меню",
+    "description": ""
+  },
+
+  "ngo_menu_keys_desc": {
+    "message": "Перемещайтесь по меню и диспетчеру групп без мыши.",
+    "description": ""
+  },
+
+  "ngo_classic_and_manager": {
+    "message": "Классическое меню и диспетчер групп",
+    "description": ""
+  },
+
+  "ngo_keys_general": {
+    "message": "Общие",
+    "description": ""
+  },
+
+  "ngo_keys_popup": {
+    "message": "Только меню",
+    "description": ""
+  },
+
+  "ngo_keys_group": {
+    "message": "На группе",
+    "description": ""
+  },
+
+  "ngo_keys_tab": {
+    "message": "На вкладке",
+    "description": ""
+  },
+
+  "ngo_keys_search": {
+    "message": "Поле поиска и кнопка «Новая группа»",
+    "description": ""
+  },
+
+  "ngo_key_move": {
+    "message": "Перейти к следующей или предыдущей группе или вкладке",
+    "description": ""
+  },
+
+  "ngo_key_open": {
+    "message": "Перейти к группе или открыть вкладку",
+    "description": ""
+  },
+
+  "ngo_key_open_window": {
+    "message": "Открыть в новом окне",
+    "description": ""
+  },
+
+  "ngo_key_expand": {
+    "message": "Показать или скрыть вкладки группы",
+    "description": ""
+  },
+
+  "ngo_key_rename": {
+    "message": "Переименовать группу",
+    "description": ""
+  },
+
+  "ngo_key_escape": {
+    "message": "Очистить поиск или закрыть меню",
+    "description": ""
+  },
+
+  "ngo_export_import": {
+    "message": "Экспорт и импорт",
+    "description": ""
+  },
+
+  "ngo_export_import_desc": {
+    "message": "Сохраните все группы в файл или добавьте группы из файла.",
+    "description": ""
+  },
+
+  "ngo_export_help": {
+    "message": "JSON-файл со всеми группами, кроме частных.",
+    "description": ""
+  },
+
+  "ngo_export": {
+    "message": "Экспорт",
+    "description": ""
+  },
+
+  "ngo_import_help": {
+    "message": "Файлы Sync Tab Groups (старого и NG) и Tab Groups. Импортированные группы добавляются закрытыми.",
+    "description": ""
+  },
+
+  "ngo_import": {
+    "message": "Импортировать файл",
+    "description": ""
+  },
+
+  "ngo_local_backup_desc": {
+    "message": "Регулярные копии групп, хранящиеся в браузере.",
+    "description": ""
+  },
+
+  "ngo_backup_every": {
+    "message": "Копировать каждые",
+    "description": ""
+  },
+
+  "ngo_backup_every_help": {
+    "message": "Например, 0.5 — 30 минут, 24 — сутки.",
+    "description": ""
+  },
+
+  "ngo_hours": {
+    "message": "ч",
+    "description": ""
+  },
+
+  "ngo_backup_keep": {
+    "message": "Хранить не более",
+    "description": ""
+  },
+
+  "ngo_backup_keep_help": {
+    "message": "Сначала удаляются самые старые копии.",
+    "description": ""
+  },
+
+  "ngo_backups": {
+    "message": "копий",
+    "description": ""
+  },
+
+  "ngo_no_backups": {
+    "message": "Резервных копий пока нет.",
+    "description": ""
+  },
+
+  "ngo_backup_date": {
+    "message": "Дата",
+    "description": ""
+  },
+
+  "ngo_backup_content": {
+    "message": "Содержимое",
+    "description": ""
+  },
+
+  "ngo_backup_counts": {
+    "message": "Групп: $1 · Вкладок: $2",
+    "description": ""
+  },
+
+  "ngo_actions": {
+    "message": "Действия",
+    "description": ""
+  },
+
+  "ngo_latest": {
+    "message": "Последняя",
+    "description": ""
+  },
+
+  "ngo_restore": {
+    "message": "Восстановить",
+    "description": ""
+  },
+
+  "ngo_restore_help": {
+    "message": "Выбрать группы из этой копии для добавления",
+    "description": ""
+  },
+
+  "ngo_download_file": {
+    "message": "Скачать как файл",
+    "description": ""
+  },
+
+  "ngo_delete": {
+    "message": "Удалить",
+    "description": ""
+  },
+
+  "ngo_show_all": {
+    "message": "Показать все копии ($1)",
+    "description": ""
+  },
+
+  "ngo_show_less": {
+    "message": "Свернуть",
+    "description": ""
+  },
+
+  "ngo_file_backup_desc": {
+    "message": "Файлы сохраняются в папке synctabgroups-backup в загрузках и не показываются в списке загрузок.",
+    "description": ""
+  },
+
+  "ngo_file_backup_when": {
+    "message": "Сохранять файл каждые",
+    "description": ""
+  },
+
+  "ngo_file_backup_when_help": {
+    "message": "У каждого интервала свой файл, он каждый раз заменяется. Таймеры запускаются заново с браузером.",
+    "description": ""
+  },
+
+  "ngo_bookmarks_desc": {
+    "message": "Сохраняйте группы как закладки каждые 30 секунд в «Другие закладки > SyncTabGroups».",
+    "description": ""
+  },
+
+  "ngo_bookmarks_folder_help": {
+    "message": "Имя папки для этого компьютера. Папку SyncTabGroups можно переместить куда угодно.",
+    "description": ""
+  },
+
+  "ngo_danger_zone": {
+    "message": "Опасная зона",
+    "description": ""
+  },
+
+  "ngo_sync_desc": {
+    "message": "Каждое устройство сохраняет свои группы в профиле. Синхронизируйтесь с профилем другого устройства, чтобы делиться его группами.",
+    "description": ""
+  },
+
+  "ngo_sync_folder": {
+    "message": "Папка",
+    "description": ""
+  },
+
+  "ngo_no_folder": {
+    "message": "Папка ещё не выбрана.",
+    "description": ""
+  },
+
+  "ngo_device_help": {
+    "message": "Виден другим вашим устройствам. По умолчанию профиль называется так же.",
+    "description": ""
+  },
+
+  "ngo_status": {
+    "message": "Статус",
+    "description": ""
+  },
+
+  "ngo_off": {
+    "message": "Выключено",
+    "description": ""
+  },
+
+  "ngo_failed": {
+    "message": "Ошибка",
+    "description": ""
+  },
+
+  "ngo_up_to_date": {
+    "message": "Актуально",
+    "description": ""
+  },
+
+  "ngo_synced_profile": {
+    "message": "Синхронизируемый профиль",
+    "description": ""
+  },
+
+  "ngo_last_sync": {
+    "message": "Последняя синхронизация",
+    "description": ""
+  },
+
+  "ngo_profiles_desc": {
+    "message": "Профили ваших устройств в этом хранилище. Синхронизируйтесь с профилем, чтобы делиться его группами, или импортируйте копию один раз.",
+    "description": ""
+  },
+
+  "ngo_profile": {
+    "message": "Профиль",
+    "description": ""
+  },
+
+  "ngo_last_saved": {
+    "message": "Последнее сохранение",
+    "description": ""
+  },
+
+  "ngo_synced_here": {
+    "message": "Синхронизируется здесь",
+    "description": ""
+  },
+
+  "ngo_saved_by": {
+    "message": "Кем: $1, $2",
+    "description": ""
+  },
+
+  "ngo_version": {
+    "message": "Версия $1",
+    "description": ""
+  },
+
+  "ngo_tagline": {
+    "message": "Ваши вкладки в группах, одна группа на окно. Переключайте, ищите, сохраняйте и синхронизируйте их между устройствами.",
+    "description": ""
+  },
+
+  "ngo_link_guide": {
+    "message": "Руководство пользователя",
+    "description": ""
+  },
+
+  "ngo_link_source": {
+    "message": "Исходный код",
+    "description": ""
+  },
+
+  "ngo_link_issues": {
+    "message": "Сообщить об ошибке",
+    "description": ""
+  },
+
+  "ngo_link_changelog": {
+    "message": "Список изменений",
+    "description": ""
+  },
+
+  "ngo_link_privacy": {
+    "message": "Политика конфиденциальности",
+    "description": ""
+  },
+
+  "ngo_credits": {
+    "message": "Благодарности",
+    "description": ""
+  },
+
+  "ngo_credits_text": {
+    "message": "Форк Sync Tab Groups от Eric Masseran (Morikko), с огромным уважением: вся заслуга за идею и дизайн принадлежит ему. Спасибо всем участникам и переводчикам оригинала.",
+    "description": ""
+  },
+
+  "ngo_local_backups": {
+    "message": "Резервные копии в браузере",
+    "description": ""
+  },
+
+  "ngo_file_backups": {
+    "message": "Файлы резервных копий",
+    "description": ""
+  },
+
+  "ngo_export_label": {
+    "message": "Экспорт групп",
+    "description": ""
+  },
+
+  "ngo_import_label": {
+    "message": "Импорт групп из файла",
+    "description": ""
+  },
+
+  "ngo_bookmarks_folder": {
+    "message": "Имя папки",
+    "description": ""
+  },
+
+  "ngo_save_now": {
+    "message": "Сохранить сейчас",
+    "description": ""
+  },
+
+  "ngo_remove_empty": {
+    "message": "Удалять пустые группы",
+    "description": ""
+  },
+
+  "ngo_sort": {
+    "message": "Сортировка групп",
+    "description": ""
+  },
+
+  "ngo_show_search": {
+    "message": "Показывать поле поиска",
+    "description": ""
+  },
+
+  "ngo_device": {
+    "message": "Имя устройства",
+    "description": ""
+  },
+
+  "options_about": {
+    "message": "О расширении",
+    "description": ""
+  },
+
+  "contextmenu_preferences": {
+    "message": "Настройки",
+    "description": ""
+  },
+
+  "options_guide": {
+    "message": "Руководство",
+    "description": ""
+  },
+
+  "options_about_contribute_title": {
+    "message": "Участие",
+    "description": ""
+  },
+
+  "options_about_contribute": {
+    "message": "Вы можете помочь: сообщить об ошибке, предложить новую функцию или перевести расширение на свой язык на GitHub.",
+    "description": ""
+  },
+
+  "options_about_enjoy": {
+    "message": "Надеюсь, вам нравится Sync Tab Groups NG. Если да, оставьте, пожалуйста, хороший отзыв на странице расширения.",
+    "description": ""
+  },
+
+  "remove_all_groups": {
+    "message": "Удалить все группы",
+    "description": ""
+  },
+
+  "options_groups_cleaning_removeall_warning": {
+    "message": "После этого группы нельзя будет восстановить!",
+    "description": ""
+  },
+
+  "options_remove_groups_confirm": {
+    "message": "Вы уверены, что хотите удалить все группы?",
+    "description": ""
+  },
+
+  "options_behaviors_tabsopening_confirm_reload": {
+    "message": "Вы уверены, что хотите загрузить все ещё не загруженные вкладки сейчас?",
+    "description": ""
+  },
+
+  "options_shortcuts_navigation_allow": {
+    "message": "Разрешить клавиши навигации в списке групп",
+    "description": ""
+  },
+
+  "reduce_all_groups": {
+    "message": "Свернуть все группы (скрыть вкладки)",
+    "description": ""
+  },
+
+  "expand_all_groups": {
+    "message": "Развернуть все группы (показать вкладки)",
+    "description": ""
+  },
+
+  "open_manager": {
+    "message": "Открыть менеджер групп во вкладке",
     "description": ""
   }
 }

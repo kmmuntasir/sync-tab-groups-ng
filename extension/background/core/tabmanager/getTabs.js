@@ -5,6 +5,27 @@ import GroupManager from '../../core/groupmanager'
 import WindowManager from '../../core/windowmanager'
 
 /**
+ * Save the browser tab group of each tab (title, color, collapsed) in
+ * tab.tabGroup, so openListOfTabs can rebuild it. tab.groupId is the key.
+ * @param {Array<Tab>} tabs
+ * @param {number} windowId
+ */
+async function addNativeGroups(tabs, windowId) {
+  if (!browser.tabGroups || !tabs.some(tab => tab.groupId > -1)) return;
+  try {
+    const nativeGroups = {};
+    for (const g of await browser.tabGroups.query({windowId})) {
+      nativeGroups[g.id] = {title: g.title || "", color: g.color, collapsed: g.collapsed};
+    }
+    tabs.forEach((tab) => {
+      if (nativeGroups[tab.groupId]) tab.tabGroup = nativeGroups[tab.groupId];
+    });
+  } catch (e) {
+    LogManager.warning(e.message);
+  }
+}
+
+/**
  * Return all the tabs in the window with windowId
  * Pinned tabs are inlcuded/excluded depending options.pinnedTab.sync
  * If the window doesn't exist return an empty array
@@ -32,6 +53,7 @@ async function getTabsInWindowId(windowId, {
     });
   }
 
+  await addNativeGroups(tabs, windowId);
   return tabs;
 }
 

@@ -1,11 +1,15 @@
 import '../share/theme'
 import React from 'react'
-import ReactDOM from 'react-dom'
+import {createRoot} from 'react-dom/client'
 import * as ReactRedux from 'react-redux'
 import optionsStore from './optionsStore'
 import Utils from '../background/utils/utils'
 import OptionsActionCreators from './optionsActionCreators'
 import Options from './components/options'
+import NgOptions from './ng/NgOptions'
+import OPTION_CONSTANTS from '../background/core/OPTION_CONSTANTS'
+import '@radix-ui/themes/styles.css'
+import './ng/ng-options.css'
 
 import '../css/font-awesome.scss'
 
@@ -83,14 +87,29 @@ const Actions = {
   },
 };
 
+// Theme chosen in the options; cached by share/theme.js so the first paint is right
+const template = OPTION_CONSTANTS.TEMPLATE();
+template.popup.design = Number(localStorage.getItem("design")) || OPTION_CONSTANTS.DESIGN_CLASSIC;
+template.popup.theme = Number(localStorage.getItem("theme")) || OPTION_CONSTANTS.THEME_SYSTEM;
+optionsStore.dispatch(OptionsActionCreators.setOptions(template));
+
+const Root = ReactRedux.connect(state => ({
+  classic: state.get("options").popup.design === OPTION_CONSTANTS.DESIGN_CLASSIC,
+}))(({classic, dispatch, ...props}) => {
+  // The classic stylesheet has global rules: only for the classic page
+  const css = document.getElementById("classic-css");
+  if (css) css.disabled = !classic;
+  return React.createElement(classic ? Options : NgOptions, props);
+});
+
 document.addEventListener("DOMContentLoaded", () => {
   document.title = "Preferences";
-  ReactDOM.render(
+  createRoot(document.getElementById("content")).render(
     React.createElement(
       ReactRedux.Provider, {
         store: optionsStore,
       },
-      React.createElement(Options, {
+      React.createElement(Root, {
         onOptionChange: Actions.onOptionChange,
         onBackUpClick: Actions.onBackUpAsk,
         onImportClick: Actions.onImportAsk,
@@ -104,9 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
         onExportBackUp: Actions.onExportBackUp,
         downloadErrorLog: Actions.onDownloadErrorLog,
       })
-    ),
-    document.getElementById("content")
-  );
+    ));
 });
 
 let optionMessenger = function(message) {

@@ -1,0 +1,195 @@
+/* Inter (Google Fonts, SIL OFL 1.1, see /share/fonts/Inter-OFL.txt), bundled: no request to Google */
+@font-face {
+  font-family: "Inter NG";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/share/fonts/inter-cyrillic-wght-normal.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Inter NG";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/share/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter NG";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/share/fonts/inter-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* "Next Generation" theme: tokens and shared controls.
+ * Light/dark follow the same rule as tabgroups-colors.css:
+ * <html data-theme="light|dark">, no attribute = system. */
+:root {
+  --ng-bg: #f5f7fa;
+  --ng-surface: #ffffff;
+  --ng-surface-2: #eef1f5;
+  --ng-hover: #e7ecf2;
+  --ng-text: #1a1d23;
+  --ng-muted: #5f6773;
+  --ng-border: #dde2e8;
+  --ng-accent: #1a81ff;
+  --ng-accent-text: #ffffff;
+  --ng-accent-soft: #e3efff;
+  --ng-accent-strong: #0066e0;
+  --ng-danger: #d93a40;
+  --ng-danger-soft: #fdecec;
+  --ng-focus: 0 0 0 3px rgba(26, 129, 255, .35);
+  --ng-shadow: 0 1px 2px rgba(15, 30, 50, .06), 0 4px 16px rgba(15, 30, 50, .06);
+  --ng-radius: 10px;
+  --ng-font: "Inter NG", system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --ng-bg: #15181d;
+  --ng-surface: #1d2128;
+  --ng-surface-2: #242932;
+  --ng-hover: #2a303a;
+  --ng-text: #e8eaed;
+  --ng-muted: #9aa3ad;
+  --ng-border: #303640;
+  --ng-accent: #4d9dff;
+  --ng-accent-text: #0d1520;
+  --ng-accent-soft: #1c3352;
+  --ng-accent-strong: #7ab6ff;
+  --ng-danger: #ff6b70;
+  --ng-danger-soft: #3a2024;
+  --ng-focus: 0 0 0 3px rgba(77, 157, 255, .4);
+  --ng-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ng-bg: #15181d;
+    --ng-surface: #1d2128;
+    --ng-surface-2: #242932;
+    --ng-hover: #2a303a;
+    --ng-text: #e8eaed;
+    --ng-muted: #9aa3ad;
+    --ng-border: #303640;
+    --ng-accent: #4d9dff;
+    --ng-accent-text: #0d1520;
+    --ng-accent-soft: #1c3352;
+    --ng-accent-strong: #7ab6ff;
+    --ng-danger: #ff6b70;
+    --ng-danger-soft: #3a2024;
+    --ng-focus: 0 0 0 3px rgba(77, 157, 255, .4);
+    --ng-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .25);
+  }
+}
+
+:root[data-design="ng"] body {
+  background: var(--ng-bg);
+  color: var(--ng-text);
+  font-family: var(--ng-font);
+}
+
+.ng-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--ng-border);
+  border-radius: 8px;
+  background: var(--ng-surface);
+  color: var(--ng-text);
+  font: 500 13px var(--ng-font);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ng-btn:hover {
+  background: var(--ng-hover);
+}
+
+.ng-btn-primary {
+  border-color: transparent;
+  background: var(--ng-accent);
+  color: var(--ng-accent-text);
+}
+
+.ng-btn-primary:hover {
+  background: var(--ng-accent-strong);
+}
+
+.ng-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ng-muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ng-icon:hover {
+  background: var(--ng-hover);
+  color: var(--ng-text);
+}
+
+.ng-icon.ng-danger:hover {
+  background: var(--ng-danger-soft);
+  color: var(--ng-danger);
+}
+
+.ng-btn:focus-visible,
+.ng-icon:focus-visible,
+.ng-popup input:focus-visible,
+.ng-popup select:focus-visible {
+  outline: none;
+  box-shadow: var(--ng-focus);
+}
+
+/* Classic palette mapped to the Next Generation tokens: pages that keep the
+ * classic components (options, manage, selector) follow the theme too. */
+:root[data-design="ng"] {
+  --bg: var(--ng-bg);
+  --bg-alt: var(--ng-surface-2);
+  --surface: var(--ng-surface);
+  --page-text: var(--ng-text);
+  --text: var(--ng-text);
+  --text-strong: var(--ng-text);
+  --text-muted: var(--ng-muted);
+  --border: var(--ng-border);
+  --border-strong: var(--ng-border);
+  --tooltip-bg: var(--ng-surface-2);
+  --header-bg: var(--ng-surface);
+  --header-text: var(--ng-text);
+  --title: var(--ng-text);
+  --accent: var(--ng-accent);
+  --checked: var(--ng-accent);
+  --checked-hover: var(--ng-accent-strong);
+  --not-checked: var(--ng-surface-2);
+  --not-checked-hover: var(--ng-hover);
+  --group-open: var(--ng-accent-soft);
+  --group-focus: var(--ng-accent);
+  --group-hover: var(--ng-accent);
+  --group-highlight: var(--ng-accent-strong);
+  --action-hover: var(--ng-accent-soft);
+  --group-odd: var(--ng-surface);
+  --group-even: var(--ng-surface);
+  --drop-bg: var(--ng-accent-soft);
+  --dangerous-checked: var(--ng-danger);
+  --error-bg: var(--ng-danger-soft);
+}
+
+/* Logos of the classic pages */
+:root[data-design="ng"] img[src*="tabspace-active"] {
+  content: url("/share/icons/ng-64.png");
+}

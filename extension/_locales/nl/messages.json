@@ -14,11 +14,6 @@
     "description": "Hover help for close button"
   },
 
-  "options_theme": {
-    "message": "Thema (pagina's en werkbalkpictogram)",
-    "description": ""
-  },
-
   "theme_system": {
     "message": "Systeem (de browser volgen)",
     "description": ""
@@ -33,148 +28,1194 @@
     "message": "Donker",
     "description": ""
   },
+
   "options_sync": {
     "message": "Synchronisatie",
     "description": ""
   },
+
   "sync_title": {
     "message": "Synchroniseren tussen apparaten",
     "description": ""
   },
+
   "sync_help_profile": {
     "message": "Elk apparaat bewaart zijn groepen in een profiel, standaard vernoemd naar het apparaat.",
     "description": ""
   },
+
   "sync_help_link": {
     "message": "Synchroniseer met het profiel van een ander apparaat om de groepen te delen: beide apparaten houden ze bij.",
     "description": ""
   },
+
   "sync_help_import": {
     "message": "Importeer een kopie om de groepen van een profiel één keer toe te voegen, zonder ermee te synchroniseren.",
     "description": ""
   },
+
   "sync_help_conflict": {
     "message": "De synchronisatie wijzigt nooit een groep die in een venster open is. Als een gesloten groep op twee apparaten is gewijzigd, blijven beide versies bewaard.",
     "description": ""
   },
+
   "sync_help_private": {
     "message": "De groepen van privévensters worden nooit gesynchroniseerd.",
     "description": ""
   },
+
   "sync_enable": {
     "message": "Mijn groepen synchroniseren",
     "description": ""
   },
+
   "sync_storage": {
     "message": "Opslag",
     "description": ""
   },
+
   "sync_backend_chrome": {
     "message": "Chrome-synchronisatie (zonder inloggen, tot 100 KB)",
     "description": ""
   },
+
   "sync_backend_bookmarks": {
     "message": "Bladwijzers (gesynchroniseerd met je bladwijzers)",
     "description": ""
   },
+
   "sync_backend_folder": {
     "message": "Een map op deze computer",
     "description": ""
   },
+
   "sync_chrome_help": {
     "message": "Gebruikt de synchronisatie van de browser: zet synchronisatie aan in de browserinstellingen. Niet beschikbaar in browsers zonder Google-synchronisatie.",
     "description": ""
   },
+
   "sync_bookmarks_help": {
     "message": "Opgeslagen in Andere bladwijzers/SyncTabGroups/_sync. Werkt met elke browser die de bladwijzers synchroniseert.",
     "description": ""
   },
+
   "sync_folder_help": {
     "message": "Kies een map die door Dropbox, OneDrive, Syncthing... wordt gesynchroniseerd, of gebruik hem als offline back-up.",
     "description": ""
   },
+
   "sync_folder_current": {
     "message": "Map: $1",
     "description": ""
   },
+
   "sync_folder_choose": {
     "message": "Een map kiezen",
     "description": ""
   },
+
   "sync_folder_allow": {
     "message": "Toegang opnieuw toestaan",
     "description": ""
   },
+
   "sync_device": {
     "message": "Naam van dit apparaat: ",
     "description": ""
   },
+
   "sync_profile_current": {
     "message": "Gesynchroniseerd profiel: $1",
     "description": ""
   },
+
   "sync_last": {
     "message": "Laatste synchronisatie: $1",
     "description": ""
   },
+
   "sync_never": {
     "message": "nooit",
     "description": ""
   },
+
   "sync_running": {
     "message": "Synchroniseren...",
     "description": ""
   },
+
   "sync_now": {
     "message": "Nu synchroniseren",
     "description": ""
   },
+
   "sync_error": {
     "message": "Fout: $1",
     "description": ""
   },
+
   "sync_profiles": {
     "message": "Profielen in deze opslag",
     "description": ""
   },
+
   "sync_profiles_empty": {
     "message": "Nog geen profiel.",
     "description": ""
   },
+
   "sync_profiles_refresh": {
     "message": "Vernieuwen",
     "description": ""
   },
+
   "sync_link": {
     "message": "Hiermee synchroniseren",
     "description": ""
   },
+
   "sync_link_confirm": {
     "message": "Dit apparaat synchroniseren met het profiel \"$1\"? De groepen ervan worden hier toegevoegd, en de groepen van dit apparaat worden eraan toegevoegd.",
     "description": ""
   },
+
   "sync_import": {
     "message": "Een kopie importeren",
     "description": ""
   },
+
   "sync_this_device": {
     "message": "(hier gesynchroniseerd)",
     "description": ""
   },
+
   "sync_by_device": {
     "message": "Laatst opgeslagen door $1, $2",
     "description": ""
   },
+
   "sync_restore_title": {
     "message": "Je groepen herstellen?",
     "description": ""
   },
+
   "sync_restore_message": {
     "message": "De groepen van \"$1\" staan in je browsersynchronisatie. Klik om ze te herstellen.",
     "description": ""
   },
+
   "extension_description": {
     "message": "Beheer je tabbladen in groepen, één groep per venster. Wissel, zoek, maak back-ups en synchroniseer je groepen tussen apparaten.",
+    "description": ""
+  },
+
+  "options_design": {
+    "message": "Thema",
+    "description": ""
+  },
+
+  "design_ng": {
+    "message": "Next Generation",
+    "description": ""
+  },
+
+  "design_classic": {
+    "message": "Klassiek (origineel van Morikko)",
+    "description": ""
+  },
+
+  "options_color_mode": {
+    "message": "Licht of donker (pagina's en pictogram)",
+    "description": ""
+  },
+
+  "ng_search_placeholder": {
+    "message": "Groepen en tabbladen zoeken",
+    "description": ""
+  },
+
+  "ng_clear": {
+    "message": "Wissen",
+    "description": ""
+  },
+
+  "ng_this_window": {
+    "message": "Dit venster",
+    "description": ""
+  },
+
+  "ng_window_unsaved": {
+    "message": "Dit venster is geen groep",
+    "description": ""
+  },
+
+  "ng_window_unsaved_hint": {
+    "message": "Sla het op om de tabbladen te bewaren",
+    "description": ""
+  },
+
+  "ng_save_window": {
+    "message": "Opslaan als groep",
+    "description": ""
+  },
+
+  "ng_window_name_placeholder": {
+    "message": "Naam van de nieuwe groep",
+    "description": ""
+  },
+
+  "ng_unlink_window": {
+    "message": "Dit venster niet meer als groep opslaan",
+    "description": ""
+  },
+
+  "ng_groups_count": {
+    "message": "Groepen ($1)",
+    "description": ""
+  },
+
+  "ng_tabs_count": {
+    "message": "$1 tabbladen",
+    "description": ""
+  },
+
+  "ng_sort_alphabetical": {
+    "message": "A tot Z",
+    "description": ""
+  },
+
+  "ng_sort_recent": {
+    "message": "Recent gebruikt",
+    "description": ""
+  },
+
+  "ng_sort_custom": {
+    "message": "Eigen volgorde (slepen)",
+    "description": ""
+  },
+
+  "ng_sort_newest": {
+    "message": "Nieuwste eerst",
+    "description": ""
+  },
+
+  "ng_sort_oldest": {
+    "message": "Oudste eerst",
+    "description": ""
+  },
+
+  "ng_here": {
+    "message": "Hier",
+    "description": ""
+  },
+
+  "ng_open": {
+    "message": "Open",
+    "description": ""
+  },
+
+  "ng_switch_hint": {
+    "message": "Klik: naar deze groep wisselen. Ctrl+klik: openen in een nieuw venster",
+    "description": ""
+  },
+
+  "ng_expand": {
+    "message": "Tabbladen tonen",
+    "description": ""
+  },
+
+  "ng_collapse": {
+    "message": "Tabbladen verbergen",
+    "description": ""
+  },
+
+  "ng_new_window": {
+    "message": "Openen in een nieuw venster",
+    "description": ""
+  },
+
+  "ng_rename": {
+    "message": "Hernoemen",
+    "description": ""
+  },
+
+  "ng_close_group": {
+    "message": "Sluiten (groep bewaren)",
+    "description": ""
+  },
+
+  "ng_delete_group": {
+    "message": "Groep verwijderen",
+    "description": ""
+  },
+
+  "ng_closing": {
+    "message": "\"$1\" wordt gesloten…",
+    "description": ""
+  },
+
+  "ng_deleting": {
+    "message": "\"$1\" wordt verwijderd…",
+    "description": ""
+  },
+
+  "ng_undo": {
+    "message": "Ongedaan maken",
+    "description": ""
+  },
+
+  "ng_now": {
+    "message": "Nu doen",
+    "description": ""
+  },
+
+  "ng_pinned": {
+    "message": "Vastgezet",
+    "description": ""
+  },
+
+  "ng_pin": {
+    "message": "Vastzetten",
+    "description": ""
+  },
+
+  "ng_unpin": {
+    "message": "Losmaken",
+    "description": ""
+  },
+
+  "ng_close_tab": {
+    "message": "Tabblad sluiten",
+    "description": ""
+  },
+
+  "ng_new_group": {
+    "message": "Nieuwe groep",
+    "description": ""
+  },
+
+  "ng_new_group_hint": {
+    "message": "Groep maken. Zet hier een tabblad neer om het naar een nieuwe groep te verplaatsen",
+    "description": ""
+  },
+
+  "ng_new_group_placeholder": {
+    "message": "Naam van de nieuwe groep",
+    "description": ""
+  },
+
+  "ng_group_name_placeholder": {
+    "message": "Groepsnaam",
+    "description": ""
+  },
+
+  "ng_save": {
+    "message": "Opslaan",
+    "description": ""
+  },
+
+  "ng_cancel": {
+    "message": "Annuleren",
+    "description": ""
+  },
+
+  "ng_no_result": {
+    "message": "Niets gevonden voor \"$1\"",
+    "description": ""
+  },
+
+  "ng_empty_title": {
+    "message": "Nog geen groepen",
+    "description": ""
+  },
+
+  "ng_empty_hint": {
+    "message": "Sla dit venster op of maak een nieuwe groep om te beginnen.",
+    "description": ""
+  },
+
+  "native_group_move": {
+    "message": "Deze tabbladgroep naar een nieuwe groep verplaatsen",
+    "description": ""
+  },
+
+  "native_group_move_all": {
+    "message": "Alle tabbladgroepen van dit venster naar nieuwe groepen verplaatsen",
+    "description": ""
+  },
+
+  "native_group_none_title": {
+    "message": "Geen tabbladgroep",
+    "description": ""
+  },
+
+  "native_group_none_tab": {
+    "message": "Dit tabblad zit niet in een tabbladgroep.",
+    "description": ""
+  },
+
+  "native_group_none_window": {
+    "message": "Dit venster heeft geen tabbladgroepen.",
+    "description": ""
+  },
+
+  "sync_remove": {
+    "message": "Verwijderen",
+    "description": ""
+  },
+
+  "sync_remove_confirm": {
+    "message": "Het profiel \"$1\" uit de sync-opslag verwijderen? Voor een apparaat dat niet meer bestaat. De groepen blijven op de apparaten die ze hebben. Een apparaat dat dit profiel nog synchroniseert, maakt het opnieuw aan.",
+    "description": ""
+  },
+
+  "tribute": {
+    "message": "Veel respect voor Eric Masseran (Morikko): alle eer voor het idee en het ontwerp gaat naar hem. Hij bouwde Sync Tab Groups en onderhield het jarenlang, en veel mensen beheerden er elke dag hun tabbladen mee. Dit project bestaat om zijn werk levend te houden.",
+    "description": "Thanks to the original author, on the About page"
+  },
+
+  "ngo_settings_nav": {
+    "message": "Onderdelen van de instellingen",
+    "description": ""
+  },
+
+  "ngo_page_general": {
+    "message": "Algemeen",
+    "description": ""
+  },
+
+  "ngo_page_general_desc": {
+    "message": "Hoe vensters, privévensters, vastgezette tabbladen en het laden van tabbladen werken.",
+    "description": ""
+  },
+
+  "ngo_page_appearance": {
+    "message": "Uiterlijk",
+    "description": ""
+  },
+
+  "ngo_page_appearance_desc": {
+    "message": "Thema, licht of donker, en wat het werkbalkmenu toont.",
+    "description": ""
+  },
+
+  "ngo_page_shortcuts_desc": {
+    "message": "Sneltoetsen van de browser en van het menu.",
+    "description": ""
+  },
+
+  "ngo_page_backups": {
+    "message": "Back-ups",
+    "description": ""
+  },
+
+  "ngo_page_backups_desc": {
+    "message": "Exporteren, importeren en automatische back-ups van je groepen.",
+    "description": ""
+  },
+
+  "ngo_page_sync_desc": {
+    "message": "Deel je groepen tussen je apparaten.",
+    "description": ""
+  },
+
+  "ngo_windows": {
+    "message": "Vensters",
+    "description": ""
+  },
+
+  "ngo_windows_desc": {
+    "message": "Wat er gebeurt met vensters die buiten de extensie worden geopend. Je kunt elk venster later via het menu wijzigen.",
+    "description": ""
+  },
+
+  "ngo_new_windows": {
+    "message": "Nieuwe vensters",
+    "description": ""
+  },
+
+  "ngo_new_windows_help": {
+    "message": "Elk nieuw venster opslaan als niet-benoemde groep, of met rust laten.",
+    "description": ""
+  },
+
+  "ngo_save_as_group": {
+    "message": "Opslaan als groep",
+    "description": ""
+  },
+
+  "ngo_leave_alone": {
+    "message": "Met rust laten",
+    "description": ""
+  },
+
+  "ngo_private_windows": {
+    "message": "Privévensters",
+    "description": ""
+  },
+
+  "ngo_private_windows_help": {
+    "message": "Privégroepen worden nooit op schijf opgeslagen en worden bij het sluiten verwijderd.",
+    "description": ""
+  },
+
+  "ngo_private_group": {
+    "message": "Privégroep",
+    "description": ""
+  },
+
+  "ngo_pinned_tabs": {
+    "message": "Vastgezette tabbladen",
+    "description": ""
+  },
+
+  "ngo_pinned_tabs_help": {
+    "message": "Houd vastgezette tabbladen buiten groepen (e-mail, muziek...), of sla ze op met de groep van hun venster.",
+    "description": ""
+  },
+
+  "ngo_pinned_out": {
+    "message": "Buiten groepen houden",
+    "description": ""
+  },
+
+  "ngo_pinned_in": {
+    "message": "Opslaan met de groep",
+    "description": ""
+  },
+
+  "ngo_tabs": {
+    "message": "Tabbladen",
+    "description": ""
+  },
+
+  "ngo_tabs_desc": {
+    "message": "Hoe tabbladen laden wanneer een groep wordt geopend.",
+    "description": ""
+  },
+
+  "ngo_tabs_opening": {
+    "message": "Tabbladen laden",
+    "description": ""
+  },
+
+  "ngo_tabs_opening_help": {
+    "message": "Op aanvraag is sneller en lichter: een tabblad laadt wanneer je erop klikt. Formuliergegevens en tabbladgeschiedenis worden nooit hersteld.",
+    "description": ""
+  },
+
+  "ngo_tabs_on_demand": {
+    "message": "Op aanvraag",
+    "description": ""
+  },
+
+  "ngo_tabs_all": {
+    "message": "Allemaal tegelijk",
+    "description": ""
+  },
+
+  "ngo_lazy_tabs": {
+    "message": "Tabbladen die wachten op laden",
+    "description": ""
+  },
+
+  "ngo_lazy_tabs_help": {
+    "message": "$1 tabbladen wachten. Laad ze nu, voordat je de extensie uitschakelt of bijwerkt, zodat ze niet worden gesloten.",
+    "description": ""
+  },
+
+  "ngo_load_now": {
+    "message": "Nu laden",
+    "description": ""
+  },
+
+  "ngo_remove_empty_help": {
+    "message": "Verwijder een groep wanneer het laatste tabblad wordt gesloten.",
+    "description": ""
+  },
+
+  "ngo_troubleshooting": {
+    "message": "Probleemoplossing",
+    "description": ""
+  },
+
+  "ngo_error_log_help": {
+    "message": "Houd in de browser een logboek van fouten bij, om bij een bugrapport te voegen.",
+    "description": ""
+  },
+
+  "ngo_download_log": {
+    "message": "Logboek downloaden",
+    "description": ""
+  },
+
+  "ngo_theme_desc": {
+    "message": "Kies het uiterlijk van het menu en van deze pagina's.",
+    "description": ""
+  },
+
+  "ngo_design_ng_desc": {
+    "message": "Zoeken voorop, het huidige venster bovenaan, acties bij aanwijzen, Ongedaan maken, volledig met het toetsenbord te bedienen.",
+    "description": ""
+  },
+
+  "ngo_design_classic_desc": {
+    "message": "Het uiterlijk van de originele Sync Tab Groups van Morikko.",
+    "description": ""
+  },
+
+  "ngo_color_mode": {
+    "message": "Licht of donker",
+    "description": ""
+  },
+
+  "ngo_color_mode_help": {
+    "message": "Systeem volgt de browser en het besturingssysteem.",
+    "description": ""
+  },
+
+  "ngo_system": {
+    "message": "Systeem",
+    "description": ""
+  },
+
+  "ngo_menu": {
+    "message": "Werkbalkmenu",
+    "description": ""
+  },
+
+  "ngo_menu_desc": {
+    "message": "Wat het menu van het werkbalkpictogram toont.",
+    "description": ""
+  },
+
+  "ngo_sort_help": {
+    "message": "Volgorde van de groepen in het menu, de Groepsbeheerder en het rechtsklikmenu.",
+    "description": ""
+  },
+
+  "ngo_show_tab_count": {
+    "message": "Aantal tabbladen tonen",
+    "description": ""
+  },
+
+  "ngo_show_tab_count_help": {
+    "message": "Naast elke groepsnaam.",
+    "description": ""
+  },
+
+  "ngo_show_search_help": {
+    "message": "Bovenaan het menu.",
+    "description": ""
+  },
+
+  "ngo_browser_shortcuts": {
+    "message": "Browsersneltoetsen",
+    "description": ""
+  },
+
+  "ngo_browser_shortcuts_desc": {
+    "message": "Ze werken in elk tabblad. De browser beheert ze: wijzig ze op de sneltoetsenpagina van de browser.",
+    "description": ""
+  },
+
+  "ngo_change_shortcuts": {
+    "message": "Sneltoetsen wijzigen",
+    "description": ""
+  },
+
+  "ngo_action": {
+    "message": "Actie",
+    "description": ""
+  },
+
+  "ngo_shortcut": {
+    "message": "Sneltoets",
+    "description": ""
+  },
+
+  "ngo_not_set": {
+    "message": "Niet ingesteld",
+    "description": ""
+  },
+
+  "ngo_global_help": {
+    "message": "Ook wanneer de focus buiten het browservenster is.",
+    "description": ""
+  },
+
+  "ngo_menu_keys": {
+    "message": "Toetsen in het menu",
+    "description": ""
+  },
+
+  "ngo_menu_keys_desc": {
+    "message": "Navigeer zonder muis door het menu en de Groepsbeheerder.",
+    "description": ""
+  },
+
+  "ngo_classic_and_manager": {
+    "message": "Klassiek menu en Groepsbeheerder",
+    "description": ""
+  },
+
+  "ngo_keys_general": {
+    "message": "Algemeen",
+    "description": ""
+  },
+
+  "ngo_keys_popup": {
+    "message": "Alleen menu",
+    "description": ""
+  },
+
+  "ngo_keys_group": {
+    "message": "Op een groep",
+    "description": ""
+  },
+
+  "ngo_keys_tab": {
+    "message": "Op een tabblad",
+    "description": ""
+  },
+
+  "ngo_keys_search": {
+    "message": "Zoekvak en knop Nieuwe groep",
+    "description": ""
+  },
+
+  "ngo_key_move": {
+    "message": "Naar de volgende of vorige groep of tabblad gaan",
+    "description": ""
+  },
+
+  "ngo_key_open": {
+    "message": "Naar de groep wisselen, of het tabblad openen",
+    "description": ""
+  },
+
+  "ngo_key_open_window": {
+    "message": "Openen in een nieuw venster",
+    "description": ""
+  },
+
+  "ngo_key_expand": {
+    "message": "Tabbladen van de groep tonen of verbergen",
+    "description": ""
+  },
+
+  "ngo_key_rename": {
+    "message": "Groep hernoemen",
+    "description": ""
+  },
+
+  "ngo_key_escape": {
+    "message": "Zoekopdracht wissen, of menu sluiten",
+    "description": ""
+  },
+
+  "ngo_export_import": {
+    "message": "Exporteren en importeren",
+    "description": ""
+  },
+
+  "ngo_export_import_desc": {
+    "message": "Sla al je groepen op in een bestand, of voeg de groepen uit een bestand toe.",
+    "description": ""
+  },
+
+  "ngo_export_help": {
+    "message": "Een JSON-bestand met alle groepen behalve privégroepen.",
+    "description": ""
+  },
+
+  "ngo_export": {
+    "message": "Exporteren",
+    "description": ""
+  },
+
+  "ngo_import_help": {
+    "message": "Bestanden van Sync Tab Groups (oud en NG) en Tab Groups. Geïmporteerde groepen worden gesloten toegevoegd.",
+    "description": ""
+  },
+
+  "ngo_import": {
+    "message": "Bestand importeren",
+    "description": ""
+  },
+
+  "ngo_local_backup_desc": {
+    "message": "Regelmatige kopieën van je groepen, bewaard in de browser.",
+    "description": ""
+  },
+
+  "ngo_backup_every": {
+    "message": "Back-up maken elke",
+    "description": ""
+  },
+
+  "ngo_backup_every_help": {
+    "message": "Bijvoorbeeld 0.5 voor 30 minuten, 24 voor een dag.",
+    "description": ""
+  },
+
+  "ngo_hours": {
+    "message": "uur",
+    "description": ""
+  },
+
+  "ngo_backup_keep": {
+    "message": "Maximaal bewaren",
+    "description": ""
+  },
+
+  "ngo_backup_keep_help": {
+    "message": "De oudste back-ups worden eerst verwijderd.",
+    "description": ""
+  },
+
+  "ngo_backups": {
+    "message": "back-ups",
+    "description": ""
+  },
+
+  "ngo_no_backups": {
+    "message": "Nog geen back-up.",
+    "description": ""
+  },
+
+  "ngo_backup_date": {
+    "message": "Datum",
+    "description": ""
+  },
+
+  "ngo_backup_content": {
+    "message": "Inhoud",
+    "description": ""
+  },
+
+  "ngo_backup_counts": {
+    "message": "Groepen: $1 · Tabbladen: $2",
+    "description": ""
+  },
+
+  "ngo_actions": {
+    "message": "Acties",
+    "description": ""
+  },
+
+  "ngo_latest": {
+    "message": "Nieuwste",
+    "description": ""
+  },
+
+  "ngo_restore": {
+    "message": "Herstellen",
+    "description": ""
+  },
+
+  "ngo_restore_help": {
+    "message": "Kies groepen uit deze back-up om toe te voegen",
+    "description": ""
+  },
+
+  "ngo_download_file": {
+    "message": "Als bestand downloaden",
+    "description": ""
+  },
+
+  "ngo_delete": {
+    "message": "Verwijderen",
+    "description": ""
+  },
+
+  "ngo_show_all": {
+    "message": "Alle $1 back-ups tonen",
+    "description": ""
+  },
+
+  "ngo_show_less": {
+    "message": "Minder tonen",
+    "description": ""
+  },
+
+  "ngo_file_backup_desc": {
+    "message": "Bestanden opgeslagen in de map synctabgroups-backup in je downloads, zonder in de downloadlijst te verschijnen.",
+    "description": ""
+  },
+
+  "ngo_file_backup_when": {
+    "message": "Een bestand opslaan elke",
+    "description": ""
+  },
+
+  "ngo_file_backup_when_help": {
+    "message": "Elk interval heeft een eigen bestand, dat telkens wordt vervangen. De timers starten opnieuw met de browser.",
+    "description": ""
+  },
+
+  "ngo_bookmarks_desc": {
+    "message": "Sla je groepen elke 30 seconden op als bladwijzers, in Andere bladwijzers > SyncTabGroups.",
+    "description": ""
+  },
+
+  "ngo_bookmarks_folder_help": {
+    "message": "Naam van de map voor deze computer. Verplaats de map SyncTabGroups waarheen je wilt.",
+    "description": ""
+  },
+
+  "ngo_danger_zone": {
+    "message": "Gevarenzone",
+    "description": ""
+  },
+
+  "ngo_sync_desc": {
+    "message": "Elk apparaat bewaart zijn groepen in een profiel. Synchroniseer met het profiel van een ander apparaat om de groepen te delen.",
+    "description": ""
+  },
+
+  "ngo_sync_folder": {
+    "message": "Map",
+    "description": ""
+  },
+
+  "ngo_no_folder": {
+    "message": "Nog geen map gekozen.",
+    "description": ""
+  },
+
+  "ngo_device_help": {
+    "message": "Zichtbaar voor je andere apparaten. Het profiel wordt standaard ernaar vernoemd.",
+    "description": ""
+  },
+
+  "ngo_status": {
+    "message": "Status",
+    "description": ""
+  },
+
+  "ngo_off": {
+    "message": "Uit",
+    "description": ""
+  },
+
+  "ngo_failed": {
+    "message": "Mislukt",
+    "description": ""
+  },
+
+  "ngo_up_to_date": {
+    "message": "Bijgewerkt",
+    "description": ""
+  },
+
+  "ngo_synced_profile": {
+    "message": "Gesynchroniseerd profiel",
+    "description": ""
+  },
+
+  "ngo_last_sync": {
+    "message": "Laatste synchronisatie",
+    "description": ""
+  },
+
+  "ngo_profiles_desc": {
+    "message": "Profielen van je apparaten in deze opslag. Synchroniseer met een profiel om de groepen te delen, of importeer eenmalig een kopie.",
+    "description": ""
+  },
+
+  "ngo_profile": {
+    "message": "Profiel",
+    "description": ""
+  },
+
+  "ngo_last_saved": {
+    "message": "Laatst opgeslagen",
+    "description": ""
+  },
+
+  "ngo_synced_here": {
+    "message": "Hier gesynchroniseerd",
+    "description": ""
+  },
+
+  "ngo_saved_by": {
+    "message": "Door $1, $2",
+    "description": ""
+  },
+
+  "ngo_version": {
+    "message": "Versie $1",
+    "description": ""
+  },
+
+  "ngo_tagline": {
+    "message": "Je tabbladen in groepen, één venster per groep. Wissel, zoek, maak back-ups en synchroniseer ze tussen apparaten.",
+    "description": ""
+  },
+
+  "ngo_link_guide": {
+    "message": "Gebruikershandleiding",
+    "description": ""
+  },
+
+  "ngo_link_source": {
+    "message": "Broncode",
+    "description": ""
+  },
+
+  "ngo_link_issues": {
+    "message": "Een bug melden",
+    "description": ""
+  },
+
+  "ngo_link_changelog": {
+    "message": "Wijzigingenlogboek",
+    "description": ""
+  },
+
+  "ngo_link_privacy": {
+    "message": "Privacybeleid",
+    "description": ""
+  },
+
+  "ngo_credits": {
+    "message": "Dankbetuigingen",
+    "description": ""
+  },
+
+  "ngo_credits_text": {
+    "message": "Een fork van Sync Tab Groups van Eric Masseran (Morikko), met veel respect: alle eer voor het idee en het ontwerp gaat naar hem. Dank aan alle bijdragers en vertalers van het origineel.",
+    "description": ""
+  },
+
+  "ngo_local_backups": {
+    "message": "Back-ups in de browser",
+    "description": ""
+  },
+
+  "ngo_file_backups": {
+    "message": "Back-upbestanden",
+    "description": ""
+  },
+
+  "ngo_export_label": {
+    "message": "Je groepen exporteren",
+    "description": ""
+  },
+
+  "ngo_import_label": {
+    "message": "Groepen uit een bestand importeren",
+    "description": ""
+  },
+
+  "ngo_bookmarks_folder": {
+    "message": "Mapnaam",
+    "description": ""
+  },
+
+  "ngo_save_now": {
+    "message": "Nu opslaan",
+    "description": ""
+  },
+
+  "ngo_remove_empty": {
+    "message": "Lege groepen verwijderen",
+    "description": ""
+  },
+
+  "ngo_sort": {
+    "message": "Groepen sorteren",
+    "description": ""
+  },
+
+  "ngo_show_search": {
+    "message": "Zoekvak tonen",
+    "description": ""
+  },
+
+  "ngo_device": {
+    "message": "Apparaatnaam",
+    "description": ""
+  },
+
+  "shortcuts": {
+    "message": "Sneltoetsen",
+    "description": ""
+  },
+
+  "options_about": {
+    "message": "Over",
+    "description": ""
+  },
+
+  "contextmenu_preferences": {
+    "message": "Voorkeuren",
+    "description": ""
+  },
+
+  "options_guide": {
+    "message": "Handleiding",
+    "description": ""
+  },
+
+  "options_about_contribute_title": {
+    "message": "Bijdragen",
+    "description": ""
+  },
+
+  "options_about_contribute": {
+    "message": "Je kunt helpen: meld fouten, stel nieuwe functies voor of vertaal de extensie in je eigen taal, op GitHub.",
+    "description": ""
+  },
+
+  "options_about_enjoy": {
+    "message": "Ik hoop dat je Sync Tab Groups NG fijn vindt. Laat dan gerust een goede beoordeling achter op de downloadpagina van de extensie.",
+    "description": ""
+  },
+
+  "bookmarks_title": {
+    "message": "Bladwijzers",
+    "description": ""
+  },
+
+  "remove_all_groups": {
+    "message": "Alle groepen verwijderen",
+    "description": ""
+  },
+
+  "options_groups_cleaning_removeall_warning": {
+    "message": "Daarna kun je je groepen niet meer terughalen!",
+    "description": ""
+  },
+
+  "options_remove_groups_confirm": {
+    "message": "Weet je zeker dat je alle groepen wilt verwijderen?",
+    "description": ""
+  },
+
+  "options_behaviors_tabsopening_confirm_reload": {
+    "message": "Weet je zeker dat je alle nog niet geladen tabbladen nu wilt laden?",
+    "description": ""
+  },
+
+  "options_shortcuts_navigation_allow": {
+    "message": "Navigatiesneltoetsen in de groepenlijst toestaan",
+    "description": ""
+  },
+
+  "reduce_all_groups": {
+    "message": "Alle groepen inklappen (tabbladen verbergen)",
+    "description": ""
+  },
+
+  "expand_all_groups": {
+    "message": "Alle groepen uitklappen (tabbladen tonen)",
+    "description": ""
+  },
+
+  "open_manager": {
+    "message": "Groepsbeheerder openen in een tabblad",
     "description": ""
   }
 }

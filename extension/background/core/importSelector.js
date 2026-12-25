@@ -70,7 +70,14 @@ ImportSelector.onOpenGroupsSelector = async function({
     windowInfo["url"] = url;
     // The window is not visible
     windowInfo["type"] = "popup";
-    ImportSelector.WINDOW_ID = (await browser.windows.create(windowInfo)).id;
+    let win;
+    try {
+      win = await browser.windows.create(windowInfo);
+    } catch (e) {
+      // Bounds rejected (window larger than the screen): let the browser size it
+      win = await browser.windows.create({url, type: "popup"});
+    }
+    ImportSelector.WINDOW_ID = win.id;
   } else {
     const tab = await browser.tabs.query({
       windowId: ImportSelector.WINDOW_ID,

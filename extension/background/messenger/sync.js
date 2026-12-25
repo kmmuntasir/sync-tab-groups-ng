@@ -3,6 +3,16 @@ import Utils from '../utils/utils'
 
 const SyncMessenger = {};
 
+function sendProfiles(backend) {
+  SyncManager.listProfiles(backend).then(
+    profiles => Utils.sendMessage("Sync:Profiles", {backend,
+      profiles}),
+    e => Utils.sendMessage("Sync:Profiles", {backend,
+      profiles: [],
+      error: e.message}),
+  );
+}
+
 // Event from: options page (Sync section)
 SyncMessenger.syncMessenger = function(message) {
   const p = message.params || {};
@@ -14,9 +24,11 @@ SyncMessenger.syncMessenger = function(message) {
     SyncManager.syncNow();
     break;
   case "Sync:ListProfiles":
-    SyncManager.listProfiles(p.backend).then(
-      profiles => Utils.sendMessage("Sync:Profiles", {backend: p.backend,
-        profiles}),
+    sendProfiles(p.backend);
+    break;
+  case "Sync:Remove":
+    SyncManager.removeProfile(p.profile, p.backend).then(
+      () => sendProfiles(p.backend),
       e => Utils.sendMessage("Sync:Profiles", {backend: p.backend,
         profiles: [],
         error: e.message}),

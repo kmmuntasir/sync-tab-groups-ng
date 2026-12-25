@@ -1,6 +1,6 @@
 import '../../share/theme'
 import React from 'react'
-import ReactDOM from 'react-dom'
+import {createRoot} from 'react-dom/client'
 
 import Utils from '../../background/utils/utils'
 
@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", async() => {
 
   let list_commands = await browser.commands.getAll();
 
-  ReactDOM.render(
+  createRoot(document.getElementById("content")).render(
     (<div>
       <div className="title">
         <img
@@ -47,6 +47,6 @@ document.addEventListener("DOMContentLoaded", async() => {
         </table>
       </div>
     </div>)
-    , document.getElementById("content"));
+  );
 
 });

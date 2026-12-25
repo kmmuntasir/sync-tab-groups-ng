@@ -34,6 +34,10 @@ TabsEvents.initTabsEventListener = function() {
   browser.tabs.onDetached.addListener(Ready.gate(async(tabId, detachInfo) => {
     await TabManager.updateTabsInGroup(detachInfo.oldWindowId);
   }));
+  // Browser tab group renamed, recolored, collapsed (membership: tabs.onUpdated)
+  browser.tabGroups?.onUpdated.addListener(Ready.gate(async(group) => {
+    await TabManager.updateTabsInGroup(group.windowId);
+  }));
 }
 
 export default TabsEvents

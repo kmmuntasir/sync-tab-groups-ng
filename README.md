@@ -37,7 +37,7 @@ current Chrome no longer runs, and it is no longer maintained.
 Groups and maintained it for years, and many people managed their tabs with it every day. This
 project exists to keep his work alive.
 
-**Coming from Sync Tab Groups?** It looks and works the way you remember. Import a JSON export or a
+**Coming from Sync Tab Groups?** Pick the **Classic (Morikko Original)** theme and it looks and works the way you remember. Import a JSON export or a
 backup file of the old version in **Preferences > Groups > Import** and your groups are back.
 
 ## Screenshots
@@ -76,7 +76,13 @@ backup file of the old version in **Preferences > Groups > Import** and your gro
   | Bookmarks | None | Synced by the browser with your bookmarks |
   | Local folder | None | Offline, or a Dropbox, OneDrive or Syncthing folder |
 
-- **Theme** *(new)*. System (default), Light or Dark, for every page and the toolbar icon.
+- **Two themes** *(new)*. **Next Generation** is a redesigned menu: search first, the
+  current window marked in the list, one-click switch, actions on hover, Undo for close and
+  delete, and full keyboard use. **Classic (Morikko Original)** keeps the original look and is the default.
+  Both come in System (default), Light or Dark.
+- **Browser tab groups are kept** *(new)*. Tab groups inside a window are saved with its group,
+  with their title, color and collapsed state, and rebuilt when the group opens again. Right-click
+  a page to move a tab group to a new group.
 - **Fewer permissions.** `bookmarks` is optional: the browser asks for it only when you turn on a
   feature that needs it.
 - **Translated** into English, French, Spanish and German, with partial Dutch, Russian and
@@ -122,6 +128,7 @@ closed copy named `<group> (conflict: <device>)`. Nothing is lost. See
 
 - A group open in windows on two devices at once is not merged: each window keeps its tabs.
 - Folder sync: after a browser restart, the browser may ask to allow the folder access again.
+- Browser tab groups are not synced to other devices yet: the tabs are, without their tab group.
 
 ## Development
 

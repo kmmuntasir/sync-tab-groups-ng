@@ -221,3 +221,24 @@ th { background: var(--bg-alt); }
   .states { grid-template-columns: 1fr; }
   .site-header nav a { margin-left: 0.8rem; }
 }
+
+/* Menu theme of the screenshots: html[data-menu], set from ?theme= */
+html[data-menu="ng"] .only-classic,
+html:not([data-menu="ng"]) .only-ng { display: none; }
+.menu-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-alt);
+}
+.menu-switch a {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+html:not([data-menu="ng"]) .menu-switch .for-classic,
+html[data-menu="ng"] .menu-switch .for-ng { background: var(--accent); color: #fff; }

@@ -96,6 +96,7 @@ const config = {
         {from: '**/*.html'},
         {from: '**/*.css'},
         {from: '**/*.png'},
+        {from: 'share/fonts', to: 'share/fonts'},
         {
           from: path.resolve(__dirname, 'node_modules/webextension-polyfill/dist/browser-polyfill.min.js'),
           to: 'lib/browser-polyfill.js',

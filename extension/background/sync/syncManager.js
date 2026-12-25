@@ -259,6 +259,17 @@ SyncManager.link = async function(profile) {
 }
 
 /**
+ * Delete a profile from the backend (e.g. a device that no longer exists).
+ * The profile this device syncs can not be deleted.
+ */
+SyncManager.removeProfile = async function(profile, backendId=options().backend) {
+  if (backendId === options().backend && profile === options().profile) {
+    throw new Error("This device syncs this profile: it can not be deleted");
+  }
+  await BACKENDS[backendId].remove(profile);
+}
+
+/**
  * Copy once the groups of a profile, as new groups
  */
 SyncManager.importProfile = async function(profile) {

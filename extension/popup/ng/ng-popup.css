@@ -1,0 +1,363 @@
+/* "Next Generation" theme popup (popup/ng/NgPopup.jsx) */
+.ng-popup {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  max-height: 590px;
+  background: var(--ng-bg);
+  color: var(--ng-text);
+  font: 13px/1.4 var(--ng-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ng-popup button {
+  font-family: inherit;
+}
+
+/* Search */
+.ng-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 12px 0;
+  padding: 0 6px 0 12px;
+  height: 38px;
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-radius);
+  background: var(--ng-surface);
+  color: var(--ng-muted);
+}
+
+.ng-search:focus-within {
+  border-color: var(--ng-accent);
+  box-shadow: var(--ng-focus);
+}
+
+.ng-search input,
+.ng-search input:focus-visible {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ng-text);
+  font: 13.5px var(--ng-font);
+  outline: none;
+}
+
+.ng-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Window not saved as a group: one quiet line */
+.ng-unsaved {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 12px 0;
+  color: var(--ng-muted);
+  font-size: 12px;
+}
+
+.ng-unsaved > span {
+  flex: 1;
+}
+
+.ng-unsaved .ng-editor {
+  flex: 1;
+}
+
+.ng-link {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: var(--ng-accent);
+  font: 600 12px var(--ng-font);
+  cursor: pointer;
+}
+
+.ng-link:hover {
+  text-decoration: underline;
+}
+
+/* List */
+.ng-list {
+  flex: 1;
+  min-height: 60px;
+  overflow-y: auto;
+  padding: 10px 12px;
+}
+
+.ng-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 6px 0 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ng-row:hover,
+.ng-kbd .ng-row.ng-cursor {
+  background: var(--ng-hover);
+}
+
+.ng-kbd .ng-row.ng-cursor {
+  box-shadow: inset 0 0 0 1px var(--ng-accent);
+}
+
+.ng-row.ng-drop {
+  background: var(--ng-accent-soft);
+  box-shadow: inset 0 0 0 2px var(--ng-accent);
+}
+
+/* Groups are cards, so they stand out from the background */
+.ng-group {
+  min-height: 38px;
+  margin-top: 6px;
+  padding-left: 12px;
+  border: 1px solid var(--ng-border);
+  background: var(--ng-surface);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -.005em;
+}
+
+.ng-group:first-child {
+  margin-top: 0;
+}
+
+.ng-group:hover,
+.ng-kbd .ng-group.ng-cursor {
+  background: var(--ng-surface-2);
+}
+
+/* This window: soft accent card, like the original OPEN badge */
+.ng-group.ng-here,
+.ng-group.ng-here:hover {
+  border-color: color-mix(in srgb, var(--ng-accent) 45%, transparent);
+  background: var(--ng-accent-soft);
+}
+
+.ng-group.ng-here .ng-title {
+  color: var(--ng-accent-strong);
+  font-weight: 600;
+}
+
+/* Open in another window */
+.ng-group.ng-open .ng-title::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 7px;
+  border-radius: 50%;
+  background: var(--ng-muted);
+  vertical-align: middle;
+}
+
+.ng-muted {
+  color: var(--ng-muted);
+}
+
+.ng-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ng-muted);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.ng-chevron:hover {
+  color: var(--ng-text);
+}
+
+
+.ng-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ng-count {
+  flex: none;
+  min-width: 18px;
+  color: var(--ng-muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Actions show on hover and keyboard focus */
+.ng-actions {
+  display: none;
+  flex: none;
+  gap: 1px;
+}
+
+.ng-row:hover .ng-actions,
+.ng-kbd .ng-row.ng-cursor .ng-actions,
+.ng-row:focus-within .ng-actions {
+  display: inline-flex;
+}
+
+.ng-row:hover .ng-count,
+.ng-row:focus-within .ng-count,
+.ng-kbd .ng-row.ng-cursor .ng-count,
+.ng-row:hover .ng-pinned,
+.ng-kbd .ng-row.ng-cursor .ng-pinned {
+  display: none;
+}
+
+/* Tabs */
+.ng-tab {
+  min-height: 28px;
+  margin-top: 2px;
+  padding-left: 26px;
+  color: var(--ng-muted);
+  font-size: 12.5px;
+}
+
+.ng-tab:hover,
+.ng-tab .ng-title:hover {
+  color: var(--ng-text);
+}
+
+.ng-tab.ng-active-tab .ng-title {
+  color: var(--ng-text);
+  font-weight: 600;
+}
+
+.ng-favicon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--ng-muted);
+}
+
+.ng-favicon img {
+  width: 16px;
+  height: 16px;
+}
+
+.ng-pinned {
+  color: var(--ng-muted);
+  font-size: 11px;
+}
+
+/* Browser tab group of the tab */
+.ng-native {
+  flex: none;
+  width: 3px;
+  height: 18px;
+  margin-left: -8px;
+  border-radius: 2px;
+}
+
+/* Pending close/delete */
+.ng-pending {
+  background: var(--ng-danger-soft);
+  cursor: default;
+}
+
+.ng-pending:hover {
+  background: var(--ng-danger-soft);
+}
+
+.ng-pending-text {
+  flex: 1;
+  min-width: 0;
+  padding-left: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ng-pending .ng-btn {
+  height: 26px;
+}
+
+/* Inline name editor */
+.ng-editor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+}
+
+.ng-editor input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--ng-accent);
+  border-radius: 8px;
+  background: var(--ng-surface);
+  color: var(--ng-text);
+  font: 13px var(--ng-font);
+  outline: none;
+}
+
+/* Empty states */
+.ng-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 28px 16px;
+  color: var(--ng-muted);
+  text-align: center;
+}
+
+.ng-empty .fa {
+  margin-bottom: 6px;
+  font-size: 26px;
+}
+
+.ng-empty strong {
+  color: var(--ng-text);
+  font-size: 14px;
+}
+
+/* Footer */
+.ng-footer {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--ng-border);
+}
+
+.ng-new {
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ng-spacer {
+  flex: 1;
+}
+
+.ng-new.ng-drop {
+  box-shadow: var(--ng-focus);
+}

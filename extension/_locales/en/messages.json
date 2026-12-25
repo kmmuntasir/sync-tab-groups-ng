@@ -114,21 +114,15 @@
     "description": "Name of the menu"
   },
 
-
-
-
   "remove_empty_groups": {
     "message": "Remove the groups with no tabs automatically.",
     "description": "Label remove empty groups"
   },
 
-
-
   "pinned_tabs_title": {
     "message": "Pinned Tabs",
     "description": "Option section title"
   },
-
 
   "bookmarks_title": {
     "message": "Bookmarks",
@@ -200,7 +194,6 @@
     "description": ""
   },
 
-
   "copy_url": {
     "message": "Copy URL in the clipboard",
     "description": ""
@@ -230,7 +223,6 @@
     "message": "Press Enter",
     "description": ""
   },
-
 
   "shortcut_list": {
     "message": "Shortcuts List",
@@ -307,12 +299,10 @@
     "description": ""
   },
 
-
   "group_name": {
     "message": "Name",
     "description": ""
   },
-
 
   "label_sort_custom": {
     "message": "Custom",
@@ -393,6 +383,7 @@
     "message": "Create a new group from the tabs in the window",
     "description": "Label for group visible in the popup (max 60 chars)"
   },
+
   "to_unsynchronize_window": {
     "message": "Remove the actual group and keep the tabs opened",
     "description": "Status in Mainbar (Menu) when a group is invisible (max 60 chars)"
@@ -407,7 +398,6 @@
     "message": "Welcome to Sync Tab Groups NG! I highly recommend you to start checking the different options. You will make Sync Tab Groups NG fit your expectation. Also, you will understand how to use the extension well, as each option is explained.",
     "description": ""
   },
-
 
   "options_about_enjoy": {
     "message": "I hope you are loving your experience with Sync Tab Groups NG. If so, don't hesitate to add a nice review on the extension download page for sharing it.",
@@ -609,7 +599,6 @@
     "description": "Option section for the groups interface"
   },
 
-
   "options_interface_groups": {
     "message": "Groups",
     "description": "Option subsection for the groups interface"
@@ -689,7 +678,7 @@
     "message": "Done in the subfolder '$FOLDER$' in your browser download folder.",
     "description": "",
     "placeholders": {
-      "folder" : {
+      "folder": {
         "content": "$1",
         "example": "backup/"
       }
@@ -1045,9 +1034,9 @@
     "message": "The button `$BUTTON$` load all the tabs (one by one) not opened yet and discard them with the browser method.",
     "description": "",
     "placeholders": {
-      "button" : {
-        "content" : "$1",
-        "example" : "Title of the button in this section (see options_behaviors_tabsopening_reload)"
+      "button": {
+        "content": "$1",
+        "example": "Title of the button in this section (see options_behaviors_tabsopening_reload)"
       }
     }
   },
@@ -1117,16 +1106,6 @@
     "description": ""
   },
 
-
-
-
-
-
-
-
-
-
-
   "setting_download_error_log": {
     "message": "Download Error Log",
     "description": ""
@@ -1134,11 +1113,6 @@
 
   "setting_enable_error_log": {
     "message": "Enable the extension to log errors.",
-    "description": ""
-  },
-
-  "options_theme": {
-    "message": "Theme (pages and toolbar icon)",
     "description": ""
   },
 
@@ -1207,7 +1181,6 @@
     "description": ""
   },
 
-
   "sync_backend_bookmarks": {
     "message": "Bookmarks (synced with your bookmarks)",
     "description": ""
@@ -1222,8 +1195,6 @@
     "message": "Uses the sync of the browser: turn on sync in the browser settings. Not available in browsers without Google sync.",
     "description": ""
   },
-
-
 
   "sync_bookmarks_help": {
     "message": "Saved in Other bookmarks/SyncTabGroups/_sync. Works with every browser that syncs the bookmarks.",
@@ -1333,5 +1304,935 @@
   "sync_restore_message": {
     "message": "The groups of \"$1\" are in your browser sync. Click to restore them.",
     "description": ""
+  },
+
+  "options_design": {
+    "message": "Theme",
+    "description": ""
+  },
+
+  "design_ng": {
+    "message": "Next Generation",
+    "description": ""
+  },
+
+  "design_classic": {
+    "message": "Classic (Morikko Original)",
+    "description": ""
+  },
+
+  "options_color_mode": {
+    "message": "Light or dark (pages and toolbar icon)",
+    "description": ""
+  },
+
+  "ng_search_placeholder": {
+    "message": "Search groups and tabs",
+    "description": ""
+  },
+
+  "ng_clear": {
+    "message": "Clear",
+    "description": ""
+  },
+
+  "ng_this_window": {
+    "message": "This window",
+    "description": ""
+  },
+
+  "ng_window_unsaved": {
+    "message": "This window is not a group",
+    "description": ""
+  },
+
+  "ng_window_unsaved_hint": {
+    "message": "Save it to keep its tabs",
+    "description": ""
+  },
+
+  "ng_save_window": {
+    "message": "Save as group",
+    "description": ""
+  },
+
+  "ng_window_name_placeholder": {
+    "message": "Name of the new group",
+    "description": ""
+  },
+
+  "ng_unlink_window": {
+    "message": "Stop saving this window as a group",
+    "description": ""
+  },
+
+  "ng_groups_count": {
+    "message": "Groups ($1)",
+    "description": ""
+  },
+
+  "ng_tabs_count": {
+    "message": "$1 tabs",
+    "description": ""
+  },
+
+  "ng_sort_alphabetical": {
+    "message": "A to Z",
+    "description": ""
+  },
+
+  "ng_sort_recent": {
+    "message": "Recently used",
+    "description": ""
+  },
+
+  "ng_sort_custom": {
+    "message": "My order (drag)",
+    "description": ""
+  },
+
+  "ng_sort_newest": {
+    "message": "Newest first",
+    "description": ""
+  },
+
+  "ng_sort_oldest": {
+    "message": "Oldest first",
+    "description": ""
+  },
+
+  "ng_here": {
+    "message": "Here",
+    "description": ""
+  },
+
+  "ng_open": {
+    "message": "Open",
+    "description": ""
+  },
+
+  "ng_switch_hint": {
+    "message": "Click: switch to this group. Ctrl+click: open in a new window",
+    "description": ""
+  },
+
+  "ng_expand": {
+    "message": "Show tabs",
+    "description": ""
+  },
+
+  "ng_collapse": {
+    "message": "Hide tabs",
+    "description": ""
+  },
+
+  "ng_new_window": {
+    "message": "Open in a new window",
+    "description": ""
+  },
+
+  "ng_rename": {
+    "message": "Rename",
+    "description": ""
+  },
+
+  "ng_close_group": {
+    "message": "Close (keep the group)",
+    "description": ""
+  },
+
+  "ng_delete_group": {
+    "message": "Delete the group",
+    "description": ""
+  },
+
+  "ng_closing": {
+    "message": "Closing \"$1\"…",
+    "description": ""
+  },
+
+  "ng_deleting": {
+    "message": "Deleting \"$1\"…",
+    "description": ""
+  },
+
+  "ng_undo": {
+    "message": "Undo",
+    "description": ""
+  },
+
+  "ng_now": {
+    "message": "Do it now",
+    "description": ""
+  },
+
+  "ng_pinned": {
+    "message": "Pinned",
+    "description": ""
+  },
+
+  "ng_pin": {
+    "message": "Pin",
+    "description": ""
+  },
+
+  "ng_unpin": {
+    "message": "Unpin",
+    "description": ""
+  },
+
+  "ng_close_tab": {
+    "message": "Close the tab",
+    "description": ""
+  },
+
+  "ng_new_group": {
+    "message": "New group",
+    "description": ""
+  },
+
+  "ng_new_group_hint": {
+    "message": "Create a group. Drop a tab here to move it to a new group",
+    "description": ""
+  },
+
+  "ng_new_group_placeholder": {
+    "message": "Name of the new group",
+    "description": ""
+  },
+
+  "ng_group_name_placeholder": {
+    "message": "Group name",
+    "description": ""
+  },
+
+  "ng_save": {
+    "message": "Save",
+    "description": ""
+  },
+
+  "ng_cancel": {
+    "message": "Cancel",
+    "description": ""
+  },
+
+  "ng_no_result": {
+    "message": "Nothing matches \"$1\"",
+    "description": ""
+  },
+
+  "ng_empty_title": {
+    "message": "No groups yet",
+    "description": ""
+  },
+
+  "ng_empty_hint": {
+    "message": "Save this window or create a new group to start.",
+    "description": ""
+  },
+
+  "native_group_move": {
+    "message": "Move this tab group to a new group",
+    "description": ""
+  },
+
+  "native_group_move_all": {
+    "message": "Move all tab groups of this window to new groups",
+    "description": ""
+  },
+
+  "native_group_none_title": {
+    "message": "No tab group",
+    "description": ""
+  },
+
+  "native_group_none_tab": {
+    "message": "This tab is not in a tab group.",
+    "description": ""
+  },
+
+  "native_group_none_window": {
+    "message": "This window has no tab groups.",
+    "description": ""
+  },
+
+  "ngo_settings_nav": {
+    "message": "Settings sections",
+    "description": ""
+  },
+
+  "ngo_page_general": {
+    "message": "General",
+    "description": ""
+  },
+
+  "ngo_page_general_desc": {
+    "message": "How windows, private windows, pinned tabs and tab loading behave.",
+    "description": ""
+  },
+
+  "ngo_page_appearance": {
+    "message": "Appearance",
+    "description": ""
+  },
+
+  "ngo_page_appearance_desc": {
+    "message": "Theme, light or dark, and what the toolbar menu shows.",
+    "description": ""
+  },
+
+  "ngo_page_shortcuts_desc": {
+    "message": "Keyboard shortcuts of the browser and of the menu.",
+    "description": ""
+  },
+
+  "ngo_page_backups": {
+    "message": "Backups",
+    "description": ""
+  },
+
+  "ngo_page_backups_desc": {
+    "message": "Export, import and automatic backups of your groups.",
+    "description": ""
+  },
+
+  "ngo_page_sync_desc": {
+    "message": "Share your groups between your devices.",
+    "description": ""
+  },
+
+  "ngo_windows": {
+    "message": "Windows",
+    "description": ""
+  },
+
+  "ngo_windows_desc": {
+    "message": "What happens to windows opened outside the extension. You can change any window later from the menu.",
+    "description": ""
+  },
+
+  "ngo_new_windows": {
+    "message": "New windows",
+    "description": ""
+  },
+
+  "ngo_new_windows_help": {
+    "message": "Save each new window as an unnamed group, or leave it alone.",
+    "description": ""
+  },
+
+  "ngo_save_as_group": {
+    "message": "Save as a group",
+    "description": ""
+  },
+
+  "ngo_leave_alone": {
+    "message": "Leave alone",
+    "description": ""
+  },
+
+  "ngo_private_windows": {
+    "message": "Private windows",
+    "description": ""
+  },
+
+  "ngo_private_windows_help": {
+    "message": "Private groups are never saved to disk and are deleted when closed.",
+    "description": ""
+  },
+
+  "ngo_private_group": {
+    "message": "Private group",
+    "description": ""
+  },
+
+  "ngo_pinned_tabs": {
+    "message": "Pinned tabs",
+    "description": ""
+  },
+
+  "ngo_pinned_tabs_help": {
+    "message": "Keep pinned tabs out of groups (mail, music...), or save them with the group of their window.",
+    "description": ""
+  },
+
+  "ngo_pinned_out": {
+    "message": "Keep out of groups",
+    "description": ""
+  },
+
+  "ngo_pinned_in": {
+    "message": "Save with the group",
+    "description": ""
+  },
+
+  "ngo_tabs": {
+    "message": "Tabs",
+    "description": ""
+  },
+
+  "ngo_tabs_desc": {
+    "message": "How tabs load when a group opens.",
+    "description": ""
+  },
+
+  "ngo_tabs_opening": {
+    "message": "Load tabs",
+    "description": ""
+  },
+
+  "ngo_tabs_opening_help": {
+    "message": "On demand is faster and lighter: a tab loads when you click it. Form data and tab history are never restored.",
+    "description": ""
+  },
+
+  "ngo_tabs_on_demand": {
+    "message": "On demand",
+    "description": ""
+  },
+
+  "ngo_tabs_all": {
+    "message": "All at once",
+    "description": ""
+  },
+
+  "ngo_lazy_tabs": {
+    "message": "Tabs waiting to load",
+    "description": ""
+  },
+
+  "ngo_lazy_tabs_help": {
+    "message": "$1 tabs are waiting. Load them now, before you disable or update the extension, so they are not closed.",
+    "description": ""
+  },
+
+  "ngo_load_now": {
+    "message": "Load them now",
+    "description": ""
+  },
+
+  "ngo_remove_empty_help": {
+    "message": "Delete a group when its last tab is closed.",
+    "description": ""
+  },
+
+  "ngo_troubleshooting": {
+    "message": "Troubleshooting",
+    "description": ""
+  },
+
+  "ngo_error_log_help": {
+    "message": "Keep a log of errors in the browser, to attach to a bug report.",
+    "description": ""
+  },
+
+  "ngo_download_log": {
+    "message": "Download the log",
+    "description": ""
+  },
+
+  "ngo_theme_desc": {
+    "message": "Pick the look of the menu and of these pages.",
+    "description": ""
+  },
+
+  "ngo_design_ng_desc": {
+    "message": "Search first, the current window on top, actions on hover, Undo, full keyboard use.",
+    "description": ""
+  },
+
+  "ngo_design_classic_desc": {
+    "message": "The look of the original Sync Tab Groups by Morikko.",
+    "description": ""
+  },
+
+  "ngo_color_mode": {
+    "message": "Light or dark",
+    "description": ""
+  },
+
+  "ngo_color_mode_help": {
+    "message": "System follows the browser and the operating system.",
+    "description": ""
+  },
+
+  "ngo_system": {
+    "message": "System",
+    "description": ""
+  },
+
+  "ngo_menu": {
+    "message": "Toolbar menu",
+    "description": ""
+  },
+
+  "ngo_menu_desc": {
+    "message": "What the menu of the toolbar icon shows.",
+    "description": ""
+  },
+
+  "ngo_sort_help": {
+    "message": "Order of the groups in the menu, the Groups Manager and the right-click menu.",
+    "description": ""
+  },
+
+  "ngo_show_tab_count": {
+    "message": "Show the number of tabs",
+    "description": ""
+  },
+
+  "ngo_show_tab_count_help": {
+    "message": "Next to each group name.",
+    "description": ""
+  },
+
+  "ngo_show_search_help": {
+    "message": "At the top of the menu.",
+    "description": ""
+  },
+
+  "ngo_browser_shortcuts": {
+    "message": "Browser shortcuts",
+    "description": ""
+  },
+
+  "ngo_browser_shortcuts_desc": {
+    "message": "They work in any tab. The browser keeps them: change them on its shortcuts page.",
+    "description": ""
+  },
+
+  "ngo_change_shortcuts": {
+    "message": "Change shortcuts",
+    "description": ""
+  },
+
+  "ngo_action": {
+    "message": "Action",
+    "description": ""
+  },
+
+  "ngo_shortcut": {
+    "message": "Shortcut",
+    "description": ""
+  },
+
+  "ngo_not_set": {
+    "message": "Not set",
+    "description": ""
+  },
+
+  "ngo_global_help": {
+    "message": "Also when the focus is outside the browser window.",
+    "description": ""
+  },
+
+  "ngo_menu_keys": {
+    "message": "Keys in the menu",
+    "description": ""
+  },
+
+  "ngo_menu_keys_desc": {
+    "message": "Move around the menu and the Groups Manager without a mouse.",
+    "description": ""
+  },
+
+  "ngo_classic_and_manager": {
+    "message": "Classic menu and Groups Manager",
+    "description": ""
+  },
+
+  "ngo_keys_general": {
+    "message": "General",
+    "description": ""
+  },
+
+  "ngo_keys_popup": {
+    "message": "Menu only",
+    "description": ""
+  },
+
+  "ngo_keys_group": {
+    "message": "On a group",
+    "description": ""
+  },
+
+  "ngo_keys_tab": {
+    "message": "On a tab",
+    "description": ""
+  },
+
+  "ngo_keys_search": {
+    "message": "Search box and New group button",
+    "description": ""
+  },
+
+  "ngo_key_move": {
+    "message": "Move to the next or previous group or tab",
+    "description": ""
+  },
+
+  "ngo_key_open": {
+    "message": "Switch to the group, or open the tab",
+    "description": ""
+  },
+
+  "ngo_key_open_window": {
+    "message": "Open in a new window",
+    "description": ""
+  },
+
+  "ngo_key_expand": {
+    "message": "Show or hide the tabs of the group",
+    "description": ""
+  },
+
+  "ngo_key_rename": {
+    "message": "Rename the group",
+    "description": ""
+  },
+
+  "ngo_key_escape": {
+    "message": "Clear the search, or close the menu",
+    "description": ""
+  },
+
+  "ngo_export_import": {
+    "message": "Export and import",
+    "description": ""
+  },
+
+  "ngo_export_import_desc": {
+    "message": "Save all your groups to a file, or add the groups of a file.",
+    "description": ""
+  },
+
+  "ngo_export_help": {
+    "message": "A JSON file with every group except private ones.",
+    "description": ""
+  },
+
+  "ngo_export": {
+    "message": "Export",
+    "description": ""
+  },
+
+  "ngo_import_help": {
+    "message": "Files of Sync Tab Groups (old and NG) and Tab Groups. Imported groups are added closed.",
+    "description": ""
+  },
+
+  "ngo_import": {
+    "message": "Import a file",
+    "description": ""
+  },
+
+  "ngo_local_backup_desc": {
+    "message": "Regular copies of your groups, kept inside the browser.",
+    "description": ""
+  },
+
+  "ngo_backup_every": {
+    "message": "Back up every",
+    "description": ""
+  },
+
+  "ngo_backup_every_help": {
+    "message": "For example 0.5 for 30 minutes, 24 for a day.",
+    "description": ""
+  },
+
+  "ngo_hours": {
+    "message": "hours",
+    "description": ""
+  },
+
+  "ngo_backup_keep": {
+    "message": "Keep at most",
+    "description": ""
+  },
+
+  "ngo_backup_keep_help": {
+    "message": "The oldest backups are deleted first.",
+    "description": ""
+  },
+
+  "ngo_backups": {
+    "message": "backups",
+    "description": ""
+  },
+
+  "ngo_no_backups": {
+    "message": "No backup yet.",
+    "description": ""
+  },
+
+  "ngo_backup_date": {
+    "message": "Date",
+    "description": ""
+  },
+
+  "ngo_backup_content": {
+    "message": "Content",
+    "description": ""
+  },
+
+  "ngo_backup_counts": {
+    "message": "Groups: $1 · Tabs: $2",
+    "description": ""
+  },
+
+  "ngo_actions": {
+    "message": "Actions",
+    "description": ""
+  },
+
+  "ngo_latest": {
+    "message": "Latest",
+    "description": ""
+  },
+
+  "ngo_restore": {
+    "message": "Restore",
+    "description": ""
+  },
+
+  "ngo_restore_help": {
+    "message": "Choose groups of this backup to add",
+    "description": ""
+  },
+
+  "ngo_download_file": {
+    "message": "Download as a file",
+    "description": ""
+  },
+
+  "ngo_delete": {
+    "message": "Delete",
+    "description": ""
+  },
+
+  "ngo_show_all": {
+    "message": "Show all $1 backups",
+    "description": ""
+  },
+
+  "ngo_show_less": {
+    "message": "Show fewer",
+    "description": ""
+  },
+
+  "ngo_file_backup_desc": {
+    "message": "Files saved in the synctabgroups-backup folder of your downloads, without showing in the download list.",
+    "description": ""
+  },
+
+  "ngo_file_backup_when": {
+    "message": "Save a file every",
+    "description": ""
+  },
+
+  "ngo_file_backup_when_help": {
+    "message": "Each interval has its own file, replaced each time. Timers restart with the browser.",
+    "description": ""
+  },
+
+  "ngo_bookmarks_desc": {
+    "message": "Save your groups as bookmarks every 30 seconds, in Other bookmarks > SyncTabGroups.",
+    "description": ""
+  },
+
+  "ngo_bookmarks_folder_help": {
+    "message": "Name of the folder for this computer. Move the SyncTabGroups folder anywhere you like.",
+    "description": ""
+  },
+
+  "ngo_danger_zone": {
+    "message": "Danger zone",
+    "description": ""
+  },
+
+  "ngo_sync_desc": {
+    "message": "Each device saves its groups in a profile. Sync with the profile of another device to share its groups.",
+    "description": ""
+  },
+
+  "ngo_sync_folder": {
+    "message": "Folder",
+    "description": ""
+  },
+
+  "ngo_no_folder": {
+    "message": "No folder chosen yet.",
+    "description": ""
+  },
+
+  "ngo_device_help": {
+    "message": "Shown to your other devices. The profile is named after it by default.",
+    "description": ""
+  },
+
+  "ngo_status": {
+    "message": "Status",
+    "description": ""
+  },
+
+  "ngo_off": {
+    "message": "Off",
+    "description": ""
+  },
+
+  "ngo_failed": {
+    "message": "Failed",
+    "description": ""
+  },
+
+  "ngo_up_to_date": {
+    "message": "Up to date",
+    "description": ""
+  },
+
+  "ngo_synced_profile": {
+    "message": "Synced profile",
+    "description": ""
+  },
+
+  "ngo_last_sync": {
+    "message": "Last sync",
+    "description": ""
+  },
+
+  "ngo_profiles_desc": {
+    "message": "Profiles of your devices in this storage. Sync with one to share its groups, or import a copy once.",
+    "description": ""
+  },
+
+  "ngo_profile": {
+    "message": "Profile",
+    "description": ""
+  },
+
+  "ngo_last_saved": {
+    "message": "Last saved",
+    "description": ""
+  },
+
+  "ngo_synced_here": {
+    "message": "Synced here",
+    "description": ""
+  },
+
+  "ngo_saved_by": {
+    "message": "By $1, $2",
+    "description": ""
+  },
+
+  "ngo_version": {
+    "message": "Version $1",
+    "description": ""
+  },
+
+  "ngo_tagline": {
+    "message": "Your tabs in groups, one window per group. Switch, search, back up and sync them across devices.",
+    "description": ""
+  },
+
+  "ngo_link_guide": {
+    "message": "User guide",
+    "description": ""
+  },
+
+  "ngo_link_source": {
+    "message": "Source code",
+    "description": ""
+  },
+
+  "ngo_link_issues": {
+    "message": "Report a bug",
+    "description": ""
+  },
+
+  "ngo_link_changelog": {
+    "message": "Changelog",
+    "description": ""
+  },
+
+  "ngo_link_privacy": {
+    "message": "Privacy policy",
+    "description": ""
+  },
+
+  "ngo_credits": {
+    "message": "Credits",
+    "description": ""
+  },
+
+  "ngo_credits_text": {
+    "message": "A fork of Sync Tab Groups by Eric Masseran (Morikko), with huge respect: all credit for the idea and the design goes to him. Thanks to all the contributors and translators of the original.",
+    "description": ""
+  },
+
+  "ngo_local_backups": {
+    "message": "Backups in the browser",
+    "description": ""
+  },
+
+  "ngo_file_backups": {
+    "message": "Backup files",
+    "description": ""
+  },
+
+  "ngo_export_label": {
+    "message": "Export your groups",
+    "description": ""
+  },
+
+  "ngo_import_label": {
+    "message": "Import groups from a file",
+    "description": ""
+  },
+
+  "ngo_bookmarks_folder": {
+    "message": "Folder name",
+    "description": ""
+  },
+
+  "ngo_save_now": {
+    "message": "Save now",
+    "description": ""
+  },
+
+  "ngo_remove_empty": {
+    "message": "Delete empty groups",
+    "description": ""
+  },
+
+  "ngo_sort": {
+    "message": "Sort groups",
+    "description": ""
+  },
+
+  "ngo_show_search": {
+    "message": "Show the search box",
+    "description": ""
+  },
+
+  "ngo_device": {
+    "message": "Device name",
+    "description": ""
+  },
+
+  "sync_remove": {
+    "message": "Delete",
+    "description": ""
+  },
+
+  "sync_remove_confirm": {
+    "message": "Delete the profile \"$1\" from the sync storage? Use it for a device that no longer exists. Its groups stay on the devices that have them. A device that still syncs this profile creates it again.",
+    "description": ""
+  },
+
+  "tribute": {
+    "message": "Huge respect to Eric Masseran (Morikko): all credit for the idea and the design goes to him. He built Sync Tab Groups and maintained it for years, and many people managed their tabs with it every day. This project exists to keep his work alive.",
+    "description": "Thanks to the original author, on the About page"
   }
 }

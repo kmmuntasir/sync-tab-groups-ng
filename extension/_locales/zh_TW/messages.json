@@ -79,8 +79,6 @@
     "description": "Name of the menu"
   },
 
-
-
   "remove_empty_groups": {
     "message": "自動刪除沒有分頁的群組。",
     "description": "Label remove empty groups"
@@ -155,7 +153,6 @@
     "message": "快捷鍵",
     "description": ""
   },
-
 
   "group_name": {
     "message": "名稱",
@@ -291,7 +288,6 @@
     "message": "介面",
     "description": "Option section for the groups interface"
   },
-
 
   "options_interface_groups": {
     "message": "群組",
@@ -508,11 +504,6 @@
     "description": ""
   },
 
-  "options_theme": {
-    "message": "主題（頁面與工具列圖示）",
-    "description": ""
-  },
-
   "theme_system": {
     "message": "系統（跟隨瀏覽器）",
     "description": ""
@@ -527,148 +518,1144 @@
     "message": "深色",
     "description": ""
   },
+
   "options_sync": {
     "message": "同步",
     "description": ""
   },
+
   "sync_title": {
     "message": "跨裝置同步",
     "description": ""
   },
+
   "sync_help_profile": {
     "message": "每部裝置都會將其群組儲存在一個設定檔中，預設以裝置名稱命名。",
     "description": ""
   },
+
   "sync_help_link": {
     "message": "與另一部裝置的設定檔同步以共用其群組：兩部裝置都會保持更新。",
     "description": ""
   },
+
   "sync_help_import": {
     "message": "匯入副本可一次性加入某個設定檔的群組，而不與其同步。",
     "description": ""
   },
+
   "sync_help_conflict": {
     "message": "同步絕不會變更在視窗中開啟的群組。若已關閉的群組在兩部裝置上都被修改，兩個版本都會保留。",
     "description": ""
   },
+
   "sync_help_private": {
     "message": "私密視窗的群組永遠不會同步。",
     "description": ""
   },
+
   "sync_enable": {
     "message": "同步我的群組",
     "description": ""
   },
+
   "sync_storage": {
     "message": "儲存位置",
     "description": ""
   },
+
   "sync_backend_chrome": {
     "message": "Chrome 同步（無需登入，上限 100 KB）",
     "description": ""
   },
+
   "sync_backend_bookmarks": {
     "message": "書籤（與您的書籤一起同步）",
     "description": ""
   },
+
   "sync_backend_folder": {
     "message": "這部電腦上的資料夾",
     "description": ""
   },
+
   "sync_chrome_help": {
     "message": "使用瀏覽器的同步功能：請在瀏覽器設定中開啟同步。不支援沒有 Google 同步的瀏覽器。",
     "description": ""
   },
+
   "sync_bookmarks_help": {
     "message": "儲存在「其他書籤/SyncTabGroups/_sync」。適用於任何會同步書籤的瀏覽器。",
     "description": ""
   },
+
   "sync_folder_help": {
     "message": "選擇由 Dropbox、OneDrive、Syncthing 等同步的資料夾，或將其作為離線備份。",
     "description": ""
   },
+
   "sync_folder_current": {
     "message": "資料夾：$1",
     "description": ""
   },
+
   "sync_folder_choose": {
     "message": "選擇資料夾",
     "description": ""
   },
+
   "sync_folder_allow": {
     "message": "再次允許存取",
     "description": ""
   },
+
   "sync_device": {
     "message": "這部裝置的名稱：",
     "description": ""
   },
+
   "sync_profile_current": {
     "message": "同步的設定檔：$1",
     "description": ""
   },
+
   "sync_last": {
     "message": "上次同步：$1",
     "description": ""
   },
+
   "sync_never": {
     "message": "從未",
     "description": ""
   },
+
   "sync_running": {
     "message": "同步中...",
     "description": ""
   },
+
   "sync_now": {
     "message": "立即同步",
     "description": ""
   },
+
   "sync_error": {
     "message": "錯誤：$1",
     "description": ""
   },
+
   "sync_profiles": {
     "message": "此儲存位置中的設定檔",
     "description": ""
   },
+
   "sync_profiles_empty": {
     "message": "尚無設定檔。",
     "description": ""
   },
+
   "sync_profiles_refresh": {
     "message": "重新整理",
     "description": ""
   },
+
   "sync_link": {
     "message": "與其同步",
     "description": ""
   },
+
   "sync_link_confirm": {
     "message": "要將這部裝置與設定檔「$1」同步嗎？其群組會加入此處，而這部裝置的群組也會加入該設定檔。",
     "description": ""
   },
+
   "sync_import": {
     "message": "匯入副本",
     "description": ""
   },
+
   "sync_this_device": {
     "message": "（在此同步）",
     "description": ""
   },
+
   "sync_by_device": {
     "message": "最後由 $1 儲存，$2",
     "description": ""
   },
+
   "sync_restore_title": {
     "message": "要還原您的群組嗎？",
     "description": ""
   },
+
   "sync_restore_message": {
     "message": "「$1」的群組在您的瀏覽器同步中。按一下即可還原。",
     "description": ""
   },
+
   "extension_description": {
     "message": "以群組管理分頁，每個視窗一個群組。切換、搜尋、備份群組，並在裝置間同步。",
+    "description": ""
+  },
+
+  "options_design": {
+    "message": "主題",
+    "description": ""
+  },
+
+  "design_ng": {
+    "message": "Next Generation",
+    "description": ""
+  },
+
+  "design_classic": {
+    "message": "經典（Morikko 原版）",
+    "description": ""
+  },
+
+  "options_color_mode": {
+    "message": "淺色或深色（頁面與工具列圖示）",
+    "description": ""
+  },
+
+  "ng_search_placeholder": {
+    "message": "搜尋群組與分頁",
+    "description": ""
+  },
+
+  "ng_clear": {
+    "message": "清除",
+    "description": ""
+  },
+
+  "ng_this_window": {
+    "message": "此視窗",
+    "description": ""
+  },
+
+  "ng_window_unsaved": {
+    "message": "此視窗不是群組",
+    "description": ""
+  },
+
+  "ng_window_unsaved_hint": {
+    "message": "儲存以保留其分頁",
+    "description": ""
+  },
+
+  "ng_save_window": {
+    "message": "存為群組",
+    "description": ""
+  },
+
+  "ng_window_name_placeholder": {
+    "message": "新群組名稱",
+    "description": ""
+  },
+
+  "ng_unlink_window": {
+    "message": "停止將此視窗存為群組",
+    "description": ""
+  },
+
+  "ng_groups_count": {
+    "message": "群組（$1）",
+    "description": ""
+  },
+
+  "ng_tabs_count": {
+    "message": "$1 個分頁",
+    "description": ""
+  },
+
+  "ng_sort_alphabetical": {
+    "message": "依名稱",
+    "description": ""
+  },
+
+  "ng_sort_recent": {
+    "message": "最近使用",
+    "description": ""
+  },
+
+  "ng_sort_custom": {
+    "message": "自訂順序（拖曳）",
+    "description": ""
+  },
+
+  "ng_sort_newest": {
+    "message": "最新的在前",
+    "description": ""
+  },
+
+  "ng_sort_oldest": {
+    "message": "最舊的在前",
+    "description": ""
+  },
+
+  "ng_here": {
+    "message": "此處",
+    "description": ""
+  },
+
+  "ng_open": {
+    "message": "已開啟",
+    "description": ""
+  },
+
+  "ng_switch_hint": {
+    "message": "點選：切換到此群組。Ctrl+點選：在新視窗開啟",
+    "description": ""
+  },
+
+  "ng_expand": {
+    "message": "顯示分頁",
+    "description": ""
+  },
+
+  "ng_collapse": {
+    "message": "隱藏分頁",
+    "description": ""
+  },
+
+  "ng_new_window": {
+    "message": "在新視窗開啟",
+    "description": ""
+  },
+
+  "ng_rename": {
+    "message": "重新命名",
+    "description": ""
+  },
+
+  "ng_close_group": {
+    "message": "關閉（保留群組）",
+    "description": ""
+  },
+
+  "ng_delete_group": {
+    "message": "刪除群組",
+    "description": ""
+  },
+
+  "ng_closing": {
+    "message": "正在關閉「$1」…",
+    "description": ""
+  },
+
+  "ng_deleting": {
+    "message": "正在刪除「$1」…",
+    "description": ""
+  },
+
+  "ng_undo": {
+    "message": "復原",
+    "description": ""
+  },
+
+  "ng_now": {
+    "message": "立即執行",
+    "description": ""
+  },
+
+  "ng_pinned": {
+    "message": "已釘選",
+    "description": ""
+  },
+
+  "ng_pin": {
+    "message": "釘選",
+    "description": ""
+  },
+
+  "ng_unpin": {
+    "message": "取消釘選",
+    "description": ""
+  },
+
+  "ng_close_tab": {
+    "message": "關閉分頁",
+    "description": ""
+  },
+
+  "ng_new_group": {
+    "message": "新群組",
+    "description": ""
+  },
+
+  "ng_new_group_hint": {
+    "message": "建立群組。將分頁拖放到此處可移到新群組",
+    "description": ""
+  },
+
+  "ng_new_group_placeholder": {
+    "message": "新群組名稱",
+    "description": ""
+  },
+
+  "ng_group_name_placeholder": {
+    "message": "群組名稱",
+    "description": ""
+  },
+
+  "ng_save": {
+    "message": "儲存",
+    "description": ""
+  },
+
+  "ng_cancel": {
+    "message": "取消",
+    "description": ""
+  },
+
+  "ng_no_result": {
+    "message": "找不到符合「$1」的項目",
+    "description": ""
+  },
+
+  "ng_empty_title": {
+    "message": "尚無群組",
+    "description": ""
+  },
+
+  "ng_empty_hint": {
+    "message": "儲存此視窗或建立新群組即可開始。",
+    "description": ""
+  },
+
+  "native_group_move": {
+    "message": "將此分頁群組移到新群組",
+    "description": ""
+  },
+
+  "native_group_move_all": {
+    "message": "將此視窗的所有分頁群組移到新群組",
+    "description": ""
+  },
+
+  "native_group_none_title": {
+    "message": "沒有分頁群組",
+    "description": ""
+  },
+
+  "native_group_none_tab": {
+    "message": "此分頁不在任何分頁群組中。",
+    "description": ""
+  },
+
+  "native_group_none_window": {
+    "message": "此視窗沒有分頁群組。",
+    "description": ""
+  },
+
+  "sync_remove": {
+    "message": "刪除",
+    "description": ""
+  },
+
+  "sync_remove_confirm": {
+    "message": "要從同步儲存空間刪除設定檔「$1」嗎？適用於已不存在的裝置。它的群組仍保留在已有的裝置上。仍在同步此設定檔的裝置會重新建立它。",
+    "description": ""
+  },
+
+  "tribute": {
+    "message": "向 Eric Masseran（Morikko）致上最高敬意：這個點子與設計全歸功於他。他打造了 Sync Tab Groups 並維護多年，許多人每天都用它管理分頁。這個專案的存在，是為了讓他的作品延續下去。",
+    "description": "Thanks to the original author, on the About page"
+  },
+
+  "ngo_settings_nav": {
+    "message": "設定區段",
+    "description": ""
+  },
+
+  "ngo_page_general": {
+    "message": "一般",
+    "description": ""
+  },
+
+  "ngo_page_general_desc": {
+    "message": "視窗、私密視窗、釘選分頁及分頁載入的行為方式。",
+    "description": ""
+  },
+
+  "ngo_page_appearance": {
+    "message": "外觀",
+    "description": ""
+  },
+
+  "ngo_page_appearance_desc": {
+    "message": "主題、淺色或深色，以及工具列選單顯示的內容。",
+    "description": ""
+  },
+
+  "ngo_page_shortcuts_desc": {
+    "message": "瀏覽器與選單的鍵盤快捷鍵。",
+    "description": ""
+  },
+
+  "ngo_page_backups": {
+    "message": "備份",
+    "description": ""
+  },
+
+  "ngo_page_backups_desc": {
+    "message": "匯出、匯入及自動備份群組。",
+    "description": ""
+  },
+
+  "ngo_page_sync_desc": {
+    "message": "在您的裝置之間共用群組。",
+    "description": ""
+  },
+
+  "ngo_windows": {
+    "message": "視窗",
+    "description": ""
+  },
+
+  "ngo_windows_desc": {
+    "message": "在擴充功能之外開啟視窗時的處理方式。之後可隨時從選單變更任一視窗。",
+    "description": ""
+  },
+
+  "ngo_new_windows": {
+    "message": "新視窗",
+    "description": ""
+  },
+
+  "ngo_new_windows_help": {
+    "message": "將每個新視窗存為未命名群組，或保持原狀。",
+    "description": ""
+  },
+
+  "ngo_save_as_group": {
+    "message": "存為群組",
+    "description": ""
+  },
+
+  "ngo_leave_alone": {
+    "message": "保持原狀",
+    "description": ""
+  },
+
+  "ngo_private_windows": {
+    "message": "私密視窗",
+    "description": ""
+  },
+
+  "ngo_private_windows_help": {
+    "message": "私密群組永遠不會存到磁碟，關閉時即刪除。",
+    "description": ""
+  },
+
+  "ngo_private_group": {
+    "message": "私密群組",
+    "description": ""
+  },
+
+  "ngo_pinned_tabs": {
+    "message": "釘選的分頁",
+    "description": ""
+  },
+
+  "ngo_pinned_tabs_help": {
+    "message": "讓釘選的分頁（郵件、音樂…）不納入群組，或隨其視窗的群組一起儲存。",
+    "description": ""
+  },
+
+  "ngo_pinned_out": {
+    "message": "不納入群組",
+    "description": ""
+  },
+
+  "ngo_pinned_in": {
+    "message": "隨群組儲存",
+    "description": ""
+  },
+
+  "ngo_tabs": {
+    "message": "分頁",
+    "description": ""
+  },
+
+  "ngo_tabs_desc": {
+    "message": "群組開啟時分頁的載入方式。",
+    "description": ""
+  },
+
+  "ngo_tabs_opening": {
+    "message": "載入分頁",
+    "description": ""
+  },
+
+  "ngo_tabs_opening_help": {
+    "message": "按需載入較快速且輕量：點選分頁時才載入。表單資料與分頁紀錄一律不會復原。",
+    "description": ""
+  },
+
+  "ngo_tabs_on_demand": {
+    "message": "按需載入",
+    "description": ""
+  },
+
+  "ngo_tabs_all": {
+    "message": "一次全部載入",
+    "description": ""
+  },
+
+  "ngo_lazy_tabs": {
+    "message": "等待載入的分頁",
+    "description": ""
+  },
+
+  "ngo_lazy_tabs_help": {
+    "message": "有 $1 個分頁等待載入。停用或更新擴充功能前請先載入，以免分頁被關閉。",
+    "description": ""
+  },
+
+  "ngo_load_now": {
+    "message": "立即載入",
+    "description": ""
+  },
+
+  "ngo_remove_empty_help": {
+    "message": "群組的最後一個分頁關閉時，刪除該群組。",
+    "description": ""
+  },
+
+  "ngo_troubleshooting": {
+    "message": "疑難排解",
+    "description": ""
+  },
+
+  "ngo_error_log_help": {
+    "message": "在瀏覽器中保留錯誤記錄，以便附在錯誤回報中。",
+    "description": ""
+  },
+
+  "ngo_download_log": {
+    "message": "下載記錄檔",
+    "description": ""
+  },
+
+  "ngo_theme_desc": {
+    "message": "選擇選單與這些頁面的外觀。",
+    "description": ""
+  },
+
+  "ngo_design_ng_desc": {
+    "message": "搜尋優先、目前視窗置頂、滑鼠停留顯示動作、可復原、支援全鍵盤操作。",
+    "description": ""
+  },
+
+  "ngo_design_classic_desc": {
+    "message": "Morikko 原版 Sync Tab Groups 的外觀。",
+    "description": ""
+  },
+
+  "ngo_color_mode": {
+    "message": "淺色或深色",
+    "description": ""
+  },
+
+  "ngo_color_mode_help": {
+    "message": "「系統」會跟隨瀏覽器與作業系統。",
+    "description": ""
+  },
+
+  "ngo_system": {
+    "message": "系統",
+    "description": ""
+  },
+
+  "ngo_menu": {
+    "message": "工具列選單",
+    "description": ""
+  },
+
+  "ngo_menu_desc": {
+    "message": "工具列圖示選單顯示的內容。",
+    "description": ""
+  },
+
+  "ngo_sort_help": {
+    "message": "群組在選單、群組管理員及右鍵選單中的順序。",
+    "description": ""
+  },
+
+  "ngo_show_tab_count": {
+    "message": "顯示分頁數量",
+    "description": ""
+  },
+
+  "ngo_show_tab_count_help": {
+    "message": "顯示在每個群組名稱旁。",
+    "description": ""
+  },
+
+  "ngo_show_search_help": {
+    "message": "位於選單頂端。",
+    "description": ""
+  },
+
+  "ngo_browser_shortcuts": {
+    "message": "瀏覽器快捷鍵",
+    "description": ""
+  },
+
+  "ngo_browser_shortcuts_desc": {
+    "message": "可在任何分頁使用。這些快捷鍵由瀏覽器管理：請到瀏覽器的快捷鍵頁面變更。",
+    "description": ""
+  },
+
+  "ngo_change_shortcuts": {
+    "message": "變更快捷鍵",
+    "description": ""
+  },
+
+  "ngo_action": {
+    "message": "動作",
+    "description": ""
+  },
+
+  "ngo_shortcut": {
+    "message": "快捷鍵",
+    "description": ""
+  },
+
+  "ngo_not_set": {
+    "message": "未設定",
+    "description": ""
+  },
+
+  "ngo_global_help": {
+    "message": "焦點在瀏覽器視窗之外時也有效。",
+    "description": ""
+  },
+
+  "ngo_menu_keys": {
+    "message": "選單中的按鍵",
+    "description": ""
+  },
+
+  "ngo_menu_keys_desc": {
+    "message": "不使用滑鼠即可在選單與群組管理員中移動。",
+    "description": ""
+  },
+
+  "ngo_classic_and_manager": {
+    "message": "經典選單與群組管理員",
+    "description": ""
+  },
+
+  "ngo_keys_general": {
+    "message": "一般",
+    "description": ""
+  },
+
+  "ngo_keys_popup": {
+    "message": "僅限選單",
+    "description": ""
+  },
+
+  "ngo_keys_group": {
+    "message": "在群組上",
+    "description": ""
+  },
+
+  "ngo_keys_tab": {
+    "message": "在分頁上",
+    "description": ""
+  },
+
+  "ngo_keys_search": {
+    "message": "搜尋框與「新群組」按鈕",
+    "description": ""
+  },
+
+  "ngo_key_move": {
+    "message": "移到下一個或上一個群組或分頁",
+    "description": ""
+  },
+
+  "ngo_key_open": {
+    "message": "切換到群組，或開啟分頁",
+    "description": ""
+  },
+
+  "ngo_key_open_window": {
+    "message": "在新視窗開啟",
+    "description": ""
+  },
+
+  "ngo_key_expand": {
+    "message": "顯示或隱藏群組的分頁",
+    "description": ""
+  },
+
+  "ngo_key_rename": {
+    "message": "重新命名群組",
+    "description": ""
+  },
+
+  "ngo_key_escape": {
+    "message": "清除搜尋，或關閉選單",
+    "description": ""
+  },
+
+  "ngo_export_import": {
+    "message": "匯出與匯入",
+    "description": ""
+  },
+
+  "ngo_export_import_desc": {
+    "message": "將所有群組儲存到檔案，或從檔案加入群組。",
+    "description": ""
+  },
+
+  "ngo_export_help": {
+    "message": "包含私密群組以外所有群組的 JSON 檔案。",
+    "description": ""
+  },
+
+  "ngo_export": {
+    "message": "匯出",
+    "description": ""
+  },
+
+  "ngo_import_help": {
+    "message": "支援 Sync Tab Groups（舊版與 NG）及 Tab Groups 的檔案。匯入的群組以關閉狀態加入。",
+    "description": ""
+  },
+
+  "ngo_import": {
+    "message": "匯入檔案",
+    "description": ""
+  },
+
+  "ngo_local_backup_desc": {
+    "message": "定期保存在瀏覽器內的群組副本。",
+    "description": ""
+  },
+
+  "ngo_backup_every": {
+    "message": "備份間隔",
+    "description": ""
+  },
+
+  "ngo_backup_every_help": {
+    "message": "例如 0.5 代表 30 分鐘，24 代表一天。",
+    "description": ""
+  },
+
+  "ngo_hours": {
+    "message": "小時",
+    "description": ""
+  },
+
+  "ngo_backup_keep": {
+    "message": "最多保留",
+    "description": ""
+  },
+
+  "ngo_backup_keep_help": {
+    "message": "最舊的備份會先刪除。",
+    "description": ""
+  },
+
+  "ngo_backups": {
+    "message": "份備份",
+    "description": ""
+  },
+
+  "ngo_no_backups": {
+    "message": "尚無備份。",
+    "description": ""
+  },
+
+  "ngo_backup_date": {
+    "message": "日期",
+    "description": ""
+  },
+
+  "ngo_backup_content": {
+    "message": "內容",
+    "description": ""
+  },
+
+  "ngo_backup_counts": {
+    "message": "群組：$1 · 分頁：$2",
+    "description": ""
+  },
+
+  "ngo_actions": {
+    "message": "動作",
+    "description": ""
+  },
+
+  "ngo_latest": {
+    "message": "最新",
+    "description": ""
+  },
+
+  "ngo_restore": {
+    "message": "還原",
+    "description": ""
+  },
+
+  "ngo_restore_help": {
+    "message": "從此備份中選擇要加入的群組",
+    "description": ""
+  },
+
+  "ngo_download_file": {
+    "message": "下載為檔案",
+    "description": ""
+  },
+
+  "ngo_delete": {
+    "message": "刪除",
+    "description": ""
+  },
+
+  "ngo_show_all": {
+    "message": "顯示全部 $1 份備份",
+    "description": ""
+  },
+
+  "ngo_show_less": {
+    "message": "顯示較少",
+    "description": ""
+  },
+
+  "ngo_file_backup_desc": {
+    "message": "檔案儲存在下載資料夾中的 synctabgroups-backup 資料夾，不會顯示在下載清單。",
+    "description": ""
+  },
+
+  "ngo_file_backup_when": {
+    "message": "儲存檔案間隔",
+    "description": ""
+  },
+
+  "ngo_file_backup_when_help": {
+    "message": "每種間隔各有一個檔案，每次覆寫。瀏覽器重新啟動後會重新計時。",
+    "description": ""
+  },
+
+  "ngo_bookmarks_desc": {
+    "message": "每 30 秒將群組存成書籤，位於「其他書籤 > SyncTabGroups」。",
+    "description": ""
+  },
+
+  "ngo_bookmarks_folder_help": {
+    "message": "這部電腦的資料夾名稱。SyncTabGroups 資料夾可移到任何位置。",
+    "description": ""
+  },
+
+  "ngo_danger_zone": {
+    "message": "危險區域",
+    "description": ""
+  },
+
+  "ngo_sync_desc": {
+    "message": "每部裝置會將群組儲存在一個設定檔中。與另一部裝置的設定檔同步即可共用其群組。",
+    "description": ""
+  },
+
+  "ngo_sync_folder": {
+    "message": "資料夾",
+    "description": ""
+  },
+
+  "ngo_no_folder": {
+    "message": "尚未選擇資料夾。",
+    "description": ""
+  },
+
+  "ngo_device_help": {
+    "message": "顯示給您的其他裝置。設定檔預設以此命名。",
+    "description": ""
+  },
+
+  "ngo_status": {
+    "message": "狀態",
+    "description": ""
+  },
+
+  "ngo_off": {
+    "message": "關閉",
+    "description": ""
+  },
+
+  "ngo_failed": {
+    "message": "失敗",
+    "description": ""
+  },
+
+  "ngo_up_to_date": {
+    "message": "已是最新",
+    "description": ""
+  },
+
+  "ngo_synced_profile": {
+    "message": "同步的設定檔",
+    "description": ""
+  },
+
+  "ngo_last_sync": {
+    "message": "上次同步",
+    "description": ""
+  },
+
+  "ngo_profiles_desc": {
+    "message": "此儲存位置中各裝置的設定檔。可與其同步以共用群組，或一次性匯入副本。",
+    "description": ""
+  },
+
+  "ngo_profile": {
+    "message": "設定檔",
+    "description": ""
+  },
+
+  "ngo_last_saved": {
+    "message": "上次儲存",
+    "description": ""
+  },
+
+  "ngo_synced_here": {
+    "message": "在此同步",
+    "description": ""
+  },
+
+  "ngo_saved_by": {
+    "message": "由 $1 儲存，$2",
+    "description": ""
+  },
+
+  "ngo_version": {
+    "message": "版本 $1",
+    "description": ""
+  },
+
+  "ngo_tagline": {
+    "message": "將分頁分組，每個視窗一個群組。可切換、搜尋、備份，並跨裝置同步。",
+    "description": ""
+  },
+
+  "ngo_link_guide": {
+    "message": "使用指南",
+    "description": ""
+  },
+
+  "ngo_link_source": {
+    "message": "原始碼",
+    "description": ""
+  },
+
+  "ngo_link_issues": {
+    "message": "回報錯誤",
+    "description": ""
+  },
+
+  "ngo_link_changelog": {
+    "message": "更新日誌",
+    "description": ""
+  },
+
+  "ngo_link_privacy": {
+    "message": "隱私權政策",
+    "description": ""
+  },
+
+  "ngo_credits": {
+    "message": "致謝",
+    "description": ""
+  },
+
+  "ngo_credits_text": {
+    "message": "本專案是 Eric Masseran（Morikko）所作 Sync Tab Groups 的分支版本，在此致上最高敬意：這個點子與設計全歸功於他。感謝原版的所有貢獻者與譯者。",
+    "description": ""
+  },
+
+  "ngo_local_backups": {
+    "message": "瀏覽器中的備份",
+    "description": ""
+  },
+
+  "ngo_file_backups": {
+    "message": "備份檔案",
+    "description": ""
+  },
+
+  "ngo_export_label": {
+    "message": "匯出群組",
+    "description": ""
+  },
+
+  "ngo_import_label": {
+    "message": "從檔案匯入群組",
+    "description": ""
+  },
+
+  "ngo_bookmarks_folder": {
+    "message": "資料夾名稱",
+    "description": ""
+  },
+
+  "ngo_save_now": {
+    "message": "立即儲存",
+    "description": ""
+  },
+
+  "ngo_remove_empty": {
+    "message": "刪除空群組",
+    "description": ""
+  },
+
+  "ngo_sort": {
+    "message": "群組排序",
+    "description": ""
+  },
+
+  "ngo_show_search": {
+    "message": "顯示搜尋框",
+    "description": ""
+  },
+
+  "ngo_device": {
+    "message": "裝置名稱",
+    "description": ""
+  },
+
+  "options_about_contribute": {
+    "message": "你可以在 GitHub 上協助：回報錯誤、建議新功能，或把擴充功能翻譯成你的語言。",
+    "description": ""
+  },
+
+  "options_about_enjoy": {
+    "message": "希望你喜歡 Sync Tab Groups NG。如果喜歡，歡迎到擴充功能的下載頁面留下好評。",
+    "description": ""
+  },
+
+  "options_behaviors_tabsopening_confirm_reload": {
+    "message": "確定要立即載入所有尚未載入的分頁嗎？",
+    "description": ""
+  },
+
+  "options_shortcuts_navigation_allow": {
+    "message": "允許在群組清單中使用導覽快捷鍵",
+    "description": ""
+  },
+
+  "reduce_all_groups": {
+    "message": "收合所有群組（隱藏分頁）",
+    "description": ""
+  },
+
+  "open_manager": {
+    "message": "在分頁中開啟群組管理員",
     "description": ""
   }
 }

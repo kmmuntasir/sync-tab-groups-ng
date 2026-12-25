@@ -14,7 +14,30 @@ class InterfaceSection extends React.Component {
           {browser.i18n.getMessage("options_interface")}
         </h1>
         <SubSection
-          title={browser.i18n.getMessage("options_theme")}
+          title={browser.i18n.getMessage("options_design")}
+          content={
+            <div>
+              <OptionSelect
+                selected= {this.props.options.popup.design}
+                label=""
+                onValueChange= {this.props.onOptionChange}
+                id="popup-design"
+                choices= { [
+                  {
+                    value: OPTION_CONSTANTS.DESIGN_NG,
+                    label: browser.i18n.getMessage("design_ng"),
+                  },
+                  {
+                    value: OPTION_CONSTANTS.DESIGN_CLASSIC,
+                    label: browser.i18n.getMessage("design_classic"),
+                  },
+                ]}
+              />
+            </div>
+          }
+        />
+        <SubSection
+          title={browser.i18n.getMessage("options_color_mode")}
           content={
             <div>
               <OptionSelect

@@ -7,6 +7,40 @@ import {getTabsInWindowId} from './getTabs'
 import {removeTabs} from './removeTabs'
 
 /**
+ * Put the opened tabs back in their browser tab groups (see addNativeGroups)
+ * @param {Array<Tab>} tabsToOpen - saved tabs, with tab.groupId and tab.tabGroup
+ * @param {Array<Tab>} createdTabs - opened tabs, same order
+ * @param {number} windowId
+ */
+async function restoreNativeGroups(tabsToOpen, createdTabs, windowId) {
+  if (!browser.tabGroups) return;
+  const groups = new Map();
+  tabsToOpen.forEach((tab, i) => {
+    // Pinned tabs can not be in a tab group
+    if (!tab.tabGroup || tab.pinned || !createdTabs[i]) return;
+    // groupId is only unique in one window: tabs moved from other groups may reuse it
+    const key = [tab.groupId, tab.tabGroup.title, tab.tabGroup.color].join("|");
+    if (!groups.has(key)) groups.set(key, {info: tab.tabGroup, ids: [], active: false});
+    const group = groups.get(key);
+    group.ids.push(createdTabs[i].id);
+    group.active = group.active || tab.active;
+  });
+  for (const {info, ids, active} of groups.values()) {
+    try {
+      const groupId = await browser.tabs.group({tabIds: ids, createProperties: {windowId}});
+      await browser.tabGroups.update(groupId, {
+        title: info.title,
+        color: info.color,
+        // Collapsing the group of the active tab would hide it
+        collapsed: info.collapsed && !active,
+      });
+    } catch (e) {
+      LogManager.warning(e.message);
+    }
+  }
+}
+
+/**
  * Open A Tab
  * @param {Tab} tab
  * @param {number} windowId
@@ -44,7 +78,6 @@ async function openTab(
     index: index,
     windowId: windowId,
   };
-
 
   if (tab.hasOwnProperty("openerTabId")
         && tabIdsCrossRef !== undefined) {
@@ -189,6 +222,8 @@ async function openListOfTabs(tabsToOpen, windowId, {
         }
       }
     }
+
+    await restoreNativeGroups(tabsToOpen, createdTabs, windowId);
 
     return createdTabs;
 
