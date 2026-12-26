@@ -1,6 +1,6 @@
 {
   "name": "sync-tab-groups-ng",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Sync Tab Groups NG: manage your tabs in groups (Manifest V3 browser extension).",
   "scripts": {
     "build": "rm -rf build && webpack --mode development",
