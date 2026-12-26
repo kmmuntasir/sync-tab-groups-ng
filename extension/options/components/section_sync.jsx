@@ -111,6 +111,12 @@ class SyncSection extends React.Component {
     }
   }
 
+  onRename() {
+    const sync = this.props.options.sync;
+    const name = prompt(msg("sync_rename_help"), sync.device !== sync.profile ? sync.device : sync.profile);
+    if (name && name.trim() && name.trim() !== sync.profile) Utils.sendMessage("Sync:Rename", {name: name.trim()});
+  }
+
   onLink(profile) {
     if (confirm(msg("sync_link_confirm", profile))) {
       Utils.sendMessage("Sync:Link", {profile});
@@ -169,6 +175,10 @@ class SyncSection extends React.Component {
                 <br/>
                 <small>{msg("sync_by_device", p.device || "?", new Date(p.updatedAt).toLocaleString())}</small>
               </div>
+              {p.profile === current && this.props.options.sync.enable && (
+                <div className="double-buttons">
+                  <OptionButton title={msg("sync_rename")} onClick={() => this.onRename()}/>
+                </div>)}
               {p.profile !== current && (
                 <div className="double-buttons">
                   <OptionButton title={msg("sync_link")} onClick={() => this.onLink(p.profile)} highlight={true}/>

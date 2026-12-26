@@ -1972,5 +1972,40 @@
   "options_shortcuts_navigation_allow": {
     "message": "Navigationskürzel in der Gruppenliste erlauben",
     "description": ""
+  },
+
+  "ng_group_color": {
+    "message": "Gruppenfarbe",
+    "description": "Tooltip of the color dot of a group"
+  },
+
+  "ngo_group_colors": {
+    "message": "Gruppenfarben",
+    "description": ""
+  },
+
+  "ngo_group_colors_help": {
+    "message": "Neue Gruppen erhalten eine zufällige Farbe. Klicke auf den Punkt vor dem Gruppennamen, um sie zu ändern.",
+    "description": ""
+  },
+
+  "sync_rename": {
+    "message": "Umbenennen",
+    "description": ""
+  },
+
+  "sync_rename_title": {
+    "message": "Dieses Profil umbenennen",
+    "description": ""
+  },
+
+  "sync_rename_help": {
+    "message": "Deine Gruppen werden unter dem neuen Namen gespeichert. Ein anderes Gerät, das dieses Profil synchronisiert, behält den alten Namen: Wähle dort Synchronisieren mit dem neuen Namen.",
+    "description": ""
+  },
+
+  "sync_rename_taken": {
+    "message": "Ein Profil namens „$1“ gibt es schon. Wähle einen anderen Namen oder nutze Synchronisieren, um seine Gruppen zu teilen.",
+    "description": "$1: profile name"
   }
 }

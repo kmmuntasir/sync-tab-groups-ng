@@ -81,6 +81,7 @@ class NgOptionsStandalone extends React.Component {
                   <ReaderIcon/> {t("options_guide")} <ExternalLinkIcon className="ngo-nav-ext"/>
                 </a>
               </Flex>
+              <Text size="1" color="gray" className="ngo-version">{t("ngo_version", [browser.runtime.getManifest().version])}</Text>
             </nav>
           </Box>
           <ScrollArea className="ngo-main" scrollbars="vertical">

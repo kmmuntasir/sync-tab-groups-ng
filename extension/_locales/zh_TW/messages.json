@@ -1657,5 +1657,40 @@
   "open_manager": {
     "message": "在分頁中開啟群組管理員",
     "description": ""
+  },
+
+  "ng_group_color": {
+    "message": "群組顏色",
+    "description": "Tooltip of the color dot of a group"
+  },
+
+  "ngo_group_colors": {
+    "message": "群組顏色",
+    "description": ""
+  },
+
+  "ngo_group_colors_help": {
+    "message": "新群組會隨機取得一個顏色。按一下群組名稱前的圓點即可變更。",
+    "description": ""
+  },
+
+  "sync_rename": {
+    "message": "重新命名",
+    "description": ""
+  },
+
+  "sync_rename_title": {
+    "message": "重新命名此設定檔",
+    "description": ""
+  },
+
+  "sync_rename_help": {
+    "message": "你的群組會移到新名稱下。其他同步此設定檔的裝置仍使用舊名稱：請在該裝置上選擇與新名稱同步。",
+    "description": ""
+  },
+
+  "sync_rename_taken": {
+    "message": "已有名為「$1」的設定檔。請選擇其他名稱，或使用同步來共用其群組。",
+    "description": "$1: profile name"
   }
 }

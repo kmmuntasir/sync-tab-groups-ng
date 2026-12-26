@@ -110,3 +110,13 @@ test('both edited, local newer: the remote version is kept as a copy named after
   assert.deepEqual(r.snapshotGroups[0].tabs, [tab('local')]);
   assert.equal(r.snapshotGroups[1].title, 'A (conflict: Desktop)');
 });
+
+test('group color travels both ways', () => {
+  const pushed = run({local: [G('a', 'A', [tab('x')], {color: 'blue'})], remote: null});
+  assert.equal(pushed.snapshotGroups[0].color, 'blue');
+  const lastSynced = synced(G('a', 'A', [tab('x')], {color: 'blue'}));
+  const pulled = run({local: [G('a', 'A', [tab('x')], {color: 'blue'})],
+    remote: {groups: [G('a', 'A', [tab('x')], {color: 'red', updatedAt: 5})], tombstones: {}}, lastSynced});
+  assert.equal(pulled.localOps[0].op, 'update');
+  assert.equal(pulled.localOps[0].group.color, 'red');
+});

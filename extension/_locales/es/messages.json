@@ -1790,5 +1790,40 @@
   "ngo_device": {
     "message": "Nombre del dispositivo",
     "description": ""
+  },
+
+  "ng_group_color": {
+    "message": "Color del grupo",
+    "description": "Tooltip of the color dot of a group"
+  },
+
+  "ngo_group_colors": {
+    "message": "Colores de grupo",
+    "description": ""
+  },
+
+  "ngo_group_colors_help": {
+    "message": "Los grupos nuevos reciben un color al azar. Haz clic en el punto delante del nombre de un grupo para cambiarlo.",
+    "description": ""
+  },
+
+  "sync_rename": {
+    "message": "Renombrar",
+    "description": ""
+  },
+
+  "sync_rename_title": {
+    "message": "Renombrar este perfil",
+    "description": ""
+  },
+
+  "sync_rename_help": {
+    "message": "Tus grupos pasan al nombre nuevo. Otro dispositivo que sincroniza este perfil conserva el nombre antiguo: en ese dispositivo, elige Sincronizar con el nombre nuevo.",
+    "description": ""
+  },
+
+  "sync_rename_taken": {
+    "message": "Ya existe un perfil llamado «$1». Elige otro nombre o usa Sincronizar para compartir sus grupos.",
+    "description": "$1: profile name"
   }
 }

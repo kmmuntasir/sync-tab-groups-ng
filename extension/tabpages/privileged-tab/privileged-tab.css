@@ -75,3 +75,98 @@ button {
 button:focus, button:hover {
   background: var(--checked-hover);
 }
+
+/*** Next Generation theme ***/
+:root[data-design="ng"] body {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+:root[data-design="ng"] #content {
+  max-width: 720px;
+  padding: 40px 24px;
+}
+
+:root[data-design="ng"] .title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: auto;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+:root[data-design="ng"] .title img {
+  width: 36px;
+  height: 36px;
+  margin: 0;
+}
+
+:root[data-design="ng"] .title span {
+  line-height: normal;
+}
+
+:root[data-design="ng"] h1 {
+  margin: 32px 0 12px;
+  border: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+:root[data-design="ng"] .help > ul,
+:root[data-design="ng"] .help > table,
+:root[data-design="ng"] .tab_information > ul {
+  padding: 16px 20px;
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-radius);
+  background: var(--ng-surface);
+}
+
+:root[data-design="ng"] .help > ul,
+:root[data-design="ng"] .tab_information > ul {
+  margin: 0;
+  padding-left: 36px;
+}
+
+:root[data-design="ng"] .help > table {
+  display: block;
+}
+
+:root[data-design="ng"] table {
+  width: 100%;
+  font-size: 14px;
+}
+
+:root[data-design="ng"] th {
+  color: var(--ng-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+:root[data-design="ng"] .command_shortcuts {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+:root[data-design="ng"] .command_description {
+  border-left-color: var(--ng-border);
+}
+
+:root[data-design="ng"] button {
+  margin: 16px auto 0;
+  padding: 0 18px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--ng-accent);
+  font: 600 14px var(--ng-font);
+}
+
+:root[data-design="ng"] button:hover,
+:root[data-design="ng"] button:focus {
+  background: var(--ng-accent-strong);
+}

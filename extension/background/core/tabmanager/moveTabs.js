@@ -197,7 +197,9 @@ async function moveNativeGroupsToNewGroups(tabId, all = false) {
     const ids = nativeGroups.map(g => GroupManager.addGroupWithTab(
       tabsToMove.filter(t => t.groupId === g.id)
         .map(t => ({...t, url: Utils.extractTabUrl(t.url), groupId: -1})),
-      {title: g.title || ""}));
+      // The new group keeps the color of the tab group (if colors are on)
+      {title: g.title || "",
+        color: OptionManager.options.groups.color ? g.color : undefined}));
     await removeTabs(tabsToMove.map(t => t.id));
     return ids;
   } catch (e) {

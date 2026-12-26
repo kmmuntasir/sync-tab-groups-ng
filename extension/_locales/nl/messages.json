@@ -1217,5 +1217,40 @@
   "open_manager": {
     "message": "Groepsbeheerder openen in een tabblad",
     "description": ""
+  },
+
+  "ng_group_color": {
+    "message": "Groepskleur",
+    "description": "Tooltip of the color dot of a group"
+  },
+
+  "ngo_group_colors": {
+    "message": "Groepskleuren",
+    "description": ""
+  },
+
+  "ngo_group_colors_help": {
+    "message": "Nieuwe groepen krijgen een willekeurige kleur. Klik op de stip voor de groepsnaam om die te wijzigen.",
+    "description": ""
+  },
+
+  "sync_rename": {
+    "message": "Hernoemen",
+    "description": ""
+  },
+
+  "sync_rename_title": {
+    "message": "Dit profiel hernoemen",
+    "description": ""
+  },
+
+  "sync_rename_help": {
+    "message": "Je groepen gaan naar de nieuwe naam. Een ander apparaat dat dit profiel synchroniseert, houdt de oude naam: kies op dat apparaat Synchroniseren met de nieuwe naam.",
+    "description": ""
+  },
+
+  "sync_rename_taken": {
+    "message": "Er bestaat al een profiel met de naam ‘$1’. Kies een andere naam, of gebruik Synchroniseren om de groepen te delen.",
+    "description": "$1: profile name"
   }
 }

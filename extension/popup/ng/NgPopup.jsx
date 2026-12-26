@@ -12,6 +12,7 @@ import TASKMANAGER_CONSTANTS from '../../background/utils/TASKMANAGER_CONSTANTS'
 import getGroupIndexSortedByPosition from '../../background/core/getGroupIndexSortedByPosition'
 import ActionCreators from '../../share/components/groups/wrapper/actionCreators'
 import {NATIVE_COLORS} from '../../share/ng/avatar'
+import ColorDot from '../../share/ng/ColorDot'
 
 const t = (key, subs) => browser.i18n.getMessage(key, subs);
 const {ASK, CANCEL, FORCE, CLOSE_REFERENCE, REMOVE_REFERENCE} = TASKMANAGER_CONSTANTS;
@@ -209,6 +210,7 @@ class NgPopupStandalone extends React.Component {
         onAuxClick={e => e.button === 1 && this.openGroup(g, true)}
         title={isHere ? t("ng_this_window") : t("ng_switch_hint")}>
         {g.incognito && <i className="fa fa-user-secret ng-muted" aria-hidden="true"/>}
+        <ColorDot color={g.color} onPick={color => this.props.onSetColor(g.id, color)}/>
         <span className="ng-title">{Utils.getGroupTitle(g)}</span>
         <span className="ng-actions" onClick={e => e.stopPropagation()}>
           {!isHere && (
@@ -497,6 +499,7 @@ NgPopupStandalone.propTypes = {
   onGroupChangePosition: PropTypes.func,
   onChangePinState: PropTypes.func,
   onChangeExpand: PropTypes.func,
+  onSetColor: PropTypes.func,
 };
 
 const NgPopup = ReactRedux.connect((state) => ({

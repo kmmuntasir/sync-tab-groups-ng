@@ -193,3 +193,155 @@
 :root[data-design="ng"] img[src*="tabspace-active"] {
   content: url("/share/icons/ng-64.png");
 }
+
+/* Group color palette (share/ng/avatar.js): a light and a dark shade, each at
+ * least 3:1 against the cards and the selected card of its theme */
+:root {
+  --gc-red: #dc2626;
+  --gc-orange: #ea580c;
+  --gc-amber: #c07000;
+  --gc-yellow: #a88300;
+  --gc-lime: #5b8c0a;
+  --gc-green: #138a3e;
+  --gc-teal: #0d9488;
+  --gc-cyan: #0891b2;
+  --gc-sky: #0284c7;
+  --gc-blue: #2563eb;
+  --gc-indigo: #4f46e5;
+  --gc-purple: #9333ea;
+  --gc-magenta: #c026d3;
+  --gc-pink: #db2777;
+  --gc-brown: #92400e;
+  --gc-grey: #6b7280;
+}
+
+:root[data-theme="dark"] {
+  --gc-red: #f87171;
+  --gc-orange: #fb923c;
+  --gc-amber: #fbbf24;
+  --gc-yellow: #fde047;
+  --gc-lime: #a3e635;
+  --gc-green: #4ade80;
+  --gc-teal: #2dd4bf;
+  --gc-cyan: #22d3ee;
+  --gc-sky: #7dd3fc;
+  --gc-blue: #60a5fa;
+  --gc-indigo: #818cf8;
+  --gc-purple: #c084fc;
+  --gc-magenta: #e879f9;
+  --gc-pink: #f472b6;
+  --gc-brown: #c8915f;
+  --gc-grey: #9ca3af;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --gc-red: #f87171;
+    --gc-orange: #fb923c;
+    --gc-amber: #fbbf24;
+    --gc-yellow: #fde047;
+    --gc-lime: #a3e635;
+    --gc-green: #4ade80;
+    --gc-teal: #2dd4bf;
+    --gc-cyan: #22d3ee;
+    --gc-sky: #7dd3fc;
+    --gc-blue: #60a5fa;
+    --gc-indigo: #818cf8;
+    --gc-purple: #c084fc;
+    --gc-magenta: #e879f9;
+    --gc-pink: #f472b6;
+    --gc-brown: #c8915f;
+    --gc-grey: #9ca3af;
+  }
+}
+
+/* Group color (ColorDot.jsx): Next Generation only, hidden when colors are off */
+:root:not([data-design="ng"]) .ng-color,
+:root[data-colors="off"] .ng-color {
+  display: none !important;
+}
+
+.ng-color {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  margin-right: 10px;
+}
+
+.ng-color-dot {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.ng-color-dot.ng-color-none {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ng-muted);
+  opacity: .55;
+}
+
+.ng-color-dot:hover,
+.ng-color-dot:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ng-hover), inset 0 0 0 1.5px var(--ng-muted);
+  opacity: 1;
+}
+
+.ng-color-dot:not(.ng-color-none):hover,
+.ng-color-dot:not(.ng-color-none):focus-visible {
+  box-shadow: 0 0 0 3px var(--ng-hover);
+}
+
+.ng-color-menu {
+  position: fixed; /* top/left set by ColorDot.jsx */
+  z-index: 30;
+  box-sizing: border-box;
+  width: 206px;
+  height: 62px;
+  display: grid;
+  grid-template-columns: repeat(8, 18px);
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-radius);
+  background: var(--ng-surface);
+  box-shadow: var(--ng-shadow);
+}
+
+/* Bridges the gap so the menu stays open when the pointer moves down to it */
+.ng-color-menu::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+
+.ng-color-menu.ng-color-up::before {
+  top: auto;
+  bottom: -10px;
+}
+
+.ng-color-swatch {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.ng-color-swatch:hover,
+.ng-color-swatch:focus-visible {
+  outline: none;
+  transform: scale(1.15);
+}
+
+.ng-color-swatch[aria-checked="true"] {
+  box-shadow: 0 0 0 2px var(--ng-surface), 0 0 0 4px var(--ng-text);
+}

@@ -11,7 +11,8 @@ import OptionManager from '../core/optionmanager'
 import OPTION_CONSTANTS from '../core/OPTION_CONSTANTS'
 import Utils from '../utils/utils'
 import LogManager from '../error/logmanager'
-import {mergeGroups, hashGroup, SNAPSHOT_VERSION} from './merge'
+import {mergeGroups, hashGroup, packTabs, unpackTabs, SNAPSHOT_VERSION} from './merge'
+import {browserName} from './device'
 import ChromeSyncBackend from './backends/chromeSync'
 import BookmarksBackend from './backends/bookmarks'
 import FolderBackend from './backends/folder'
@@ -64,11 +65,11 @@ const saveState = () => chrome.storage.local.set({[STATE_KEY]: SyncManager.state
 
 const syncedGroups = () => GroupManager.getGroupsWithoutPrivate(GroupManager.groups);
 
-const compact = g => ({
+const compact = g => Object.assign({
   uid: g.uid,
   title: g.title,
-  tabs: g.tabs.map(t => [t.url, t.title, t.pinned ? 1 : 0]),
-});
+  tabs: packTabs(g.tabs),
+}, g.color ? {color: g.color} : {});
 
 function broadcast() {
   Utils.sendMessage("Sync:Status", {status: SyncManager.getStatus()});
@@ -128,9 +129,8 @@ async function trackLocalChanges() {
 const newGroup = g => {
   const group = new GroupManager.Group({
     title: g.title,
-    tabs: g.tabs.map(([url, title, pinned]) => ({url,
-      title,
-      pinned: Boolean(pinned)})),
+    color: g.color,
+    tabs: unpackTabs(g.tabs),
   });
   return group;
 };
@@ -145,6 +145,8 @@ function applyLocalOps(ops, state) {
     } else if (op === "update" && index >= 0
         && GroupManager.groups[index].windowId === browser.windows.WINDOW_ID_NONE) {
       GroupManager.groups[index].title = group.title;
+      if (group.color) GroupManager.groups[index].color = group.color;
+      else delete GroupManager.groups[index].color;
       GroupManager.groups[index].tabs = newGroup(group).tabs;
     } else if (op === "remove" && index >= 0
         && GroupManager.groups[index].windowId === browser.windows.WINDOW_ID_NONE) {
@@ -259,6 +261,30 @@ SyncManager.link = async function(profile) {
 }
 
 /**
+ * Rename the profile this device syncs. The groups and the sync history move
+ * to the new name; the old profile is deleted once the new one is written.
+ * A device that still syncs the old name creates it again (its user links it to the new name).
+ * @param {string} newName
+ */
+SyncManager.renameProfile = async function(newName) {
+  const name = String(newName || "").trim();
+  const old = options().profile;
+  if (!name || name === old || !options().enable) return;
+  const be = backend();
+  if ((await be.list()).some(p => p.profile === name)) {
+    throw new Error(browser.i18n.getMessage("sync_rename_taken", [name]));
+  }
+  // Keep lastSynced: the same groups, nothing to merge again
+  const state = await loadState();
+  state.key = options().backend + "|" + name;
+  await saveState();
+  await OptionManager.updateOption("sync-profile", name);
+  await SyncManager.syncNow();
+  if (SyncManager.status.lastError) throw new Error(SyncManager.status.lastError);
+  await be.remove(old);
+}
+
+/**
  * Delete a profile from the backend (e.g. a device that no longer exists).
  * The profile this device syncs can not be deleted.
  */
@@ -286,8 +312,10 @@ async function defaultDevice() {
     linux: "Linux",
     cros: "ChromeOS",
     android: "Android"}[os] || os;
-  return `${name} ${crypto.randomUUID().slice(0, 4)}`;
+  // The suffix keeps two devices of the same kind on separate profiles.
+  return `${browserName()} on ${name} (${crypto.randomUUID().slice(0, 4)})`;
 }
+
 
 let previous = null;
 async function onOptionsChange() {

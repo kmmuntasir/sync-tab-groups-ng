@@ -137,7 +137,51 @@ body {
   background-color: var(--not-checked);
 }
 
-
-
 /** End Below Actions **/
 /*** End Manage Panel ***/
+
+/*** Next Generation theme: same components, the look of the NG menu ***/
+
+/* New group: a button, not a bar */
+
+:root[data-design="ng"] .belowActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  border-top: 1px solid var(--ng-border);
+  background: var(--ng-surface);
+}
+
+:root[data-design="ng"] .belowActions .addButton {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 9px;
+  background: var(--ng-accent);
+  color: var(--ng-accent-text);
+  font: 600 13.5px var(--ng-font);
+}
+
+:root[data-design="ng"] .belowActions .addButton:hover {
+  background: var(--ng-accent-strong);
+}
+
+:root[data-design="ng"] .belowActions .add-button-title span::before {
+  content: "+";
+  margin-right: 6px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+:root[data-design="ng"] .belowActions .addButton .edit-group-title {
+  background: transparent;
+}
+
+:root[data-design="ng"] .belowActions .addButton input {
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 8px;
+  font: 13.5px var(--ng-font);
+}
+

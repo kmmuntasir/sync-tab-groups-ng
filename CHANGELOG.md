@@ -3,6 +3,25 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Group colors (Next Generation theme): each new group gets a color from a palette of 16, with a shade for light and one for dark mode. New groups get a color no other group uses while one is left (grey last), shown as a dot before its name in the menu and the Groups Manager. Click the dot to change it. Turn it off in Preferences > Appearance > Group colors. Colors sync; a group made from a browser tab group keeps its color.
+- Preferences > Sync: rename the profile this device syncs. The groups move to the new name and the old profile is deleted once the new one is saved.
+- Preferences (Next Generation): the version number at the bottom of the side menu.
+- Sync carries the browser tab groups (title, color, collapsed) to the other devices, with every storage. Devices on 0.10.0 still read the tabs, without their tab group.
+- Store screenshot of the Next Generation theme.
+
+### Changed
+- Next Generation theme: the Groups Manager and the import/export selector get the new look: cards, a search box, a Single/Split switch and a New group button. Same features. The shortcuts and privileged URL pages follow the theme too.
+- New devices get a clearer default sync name, like "Chrome on Linux (6c45)". Existing names are kept.
+
+### Fixed
+- Next Generation menu: expanding a long group no longer squeezes the search box or narrows the list. The list has a slim 4 px scrollbar with its space always kept.
+- Next Generation menu: the list keeps a minimum height, like the original, so a short list no longer cuts off the color picker. The picker floats above the list and opens upward near the bottom.
+- The page shown while a tab waits to load follows the system light or dark mode: no more white flash in dark mode.
+- Classic theme: tabs without an icon no longer log an error in the menu.
+
 ## [0.10.0] - 2026-12-26
 
 ### Added

@@ -1,6 +1,7 @@
 /**
  * Apply the "theme" (light/dark) and "design" (Next Generation/Classic)
  * options to an extension page: sets <html data-theme> and <html data-design>,
+ * and <html data-colors="off"> when the group colors are turned off,
  * read by share/components/css/tabgroups-colors.css and share/ng/ng.css.
  * No data-theme = system. Cached in localStorage so the page paints at once.
  */
@@ -18,12 +19,16 @@ function setData(name, value) {
   }
 }
 
-function applyTheme(popup) {
+function applyTheme(popup, groups) {
   setData("theme", THEMES[popup.theme]);
   setData("design", DESIGNS[popup.design] || "classic");
+  // Group colors (options.groups.color), on by default
+  const colorsOff = groups ? groups.color === false : localStorage.getItem("colors") === "off";
+  setData("colors", colorsOff ? "off" : "");
   try {
     localStorage.setItem("theme", String(popup.theme));
     localStorage.setItem("design", String(popup.design));
+    localStorage.setItem("colors", colorsOff ? "off" : "on");
   } catch (e) {
     // Storage disabled: the theme is applied a bit later only
   }
@@ -35,12 +40,12 @@ applyTheme({
 });
 
 chrome.storage.local.get("options").then(({options}) => {
-  if (options && options.popup) applyTheme(options.popup);
+  if (options && options.popup) applyTheme(options.popup, options.groups || {});
 });
 
 // Live update when changed in the preferences
 chrome.runtime.onMessage.addListener((message) => {
   if (message && message.task === "Option:Changed") {
-    applyTheme(message.params.options.popup);
+    applyTheme(message.params.options.popup, message.params.options.groups || {});
   }
 });

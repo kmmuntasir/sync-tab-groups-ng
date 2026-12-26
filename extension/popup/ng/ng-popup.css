@@ -14,6 +14,13 @@
   font-family: inherit;
 }
 
+/* Search, unsaved line and footer keep their size: only the list scrolls */
+.ng-search,
+.ng-unsaved,
+.ng-footer {
+  flex: none;
+}
+
 /* Search */
 .ng-search {
   display: flex;
@@ -86,9 +93,29 @@
 /* List */
 .ng-list {
   flex: 1;
-  min-height: 60px;
+  /* Like the original: the menu keeps a size even with one or two groups */
+  min-height: 220px;
   overflow-y: auto;
-  padding: 10px 12px;
+  /* The slim scrollbar has its space even when hidden: the width never jumps */
+  scrollbar-gutter: stable;
+  padding: 10px 8px 10px 12px;
+}
+
+.ng-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ng-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ng-list::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background: var(--ng-border);
+}
+
+.ng-list::-webkit-scrollbar-thumb:hover {
+  background: var(--ng-muted);
 }
 
 .ng-row {

@@ -117,3 +117,48 @@ body {
 
 /** End Below Actions **/
 /*** End Manage Panel ***/
+
+/*** Next Generation theme (group cards: /share/ng/ng-groups.css) ***/
+:root[data-design="ng"] #manage-panel,
+:root[data-design="ng"] .group-lists {
+  border: 0;
+}
+
+:root[data-design="ng"] .group-lists {
+  max-width: 760px;
+}
+
+:root[data-design="ng"] .group-list {
+  /* The panel sets the window width inline: fit the column instead */
+  width: auto !important;
+  height: calc(100vh - 150px) !important;
+  box-sizing: border-box;
+}
+
+:root[data-design="ng"] .bar-buttons {
+  padding: 0;
+}
+
+:root[data-design="ng"] #menu .option-button {
+  width: auto;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 9px;
+  font: 600 13.5px var(--ng-font);
+}
+
+:root[data-design="ng"] #menu .option-button.highlight:hover {
+  background: var(--ng-accent-strong);
+}
+
+:root[data-design="ng"] .control__indicator {
+  border: 1px solid var(--ng-border);
+  border-radius: 5px;
+  background: var(--ng-surface);
+  box-sizing: border-box;
+}
+
+:root[data-design="ng"] .control input:checked ~ .control__indicator,
+:root[data-design="ng"] .control input[indeterminate="true"] ~ .control__indicator {
+  border-color: var(--ng-accent);
+}

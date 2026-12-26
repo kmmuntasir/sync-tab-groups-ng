@@ -45,6 +45,7 @@ OPTION_CONSTANTS.TEMPLATE = function() {
       removeEmptyGroup: false,
       sortingType: OPTION_CONSTANTS.SORT_ALPHABETICAL,
       discardedOpen: true,
+      color: true, // a random color for each new group
     },
     popup: {
       maximized: false,

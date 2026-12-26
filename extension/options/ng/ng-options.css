@@ -17,12 +17,19 @@ html[data-design="ng"] #content {
 }
 
 .ngo-sidebar {
+  display: flex;
+  flex-direction: column;
   flex: none;
   width: 260px;
   padding: 24px 14px;
   border-right: 1px solid var(--gray-a5);
   background: var(--color-panel-solid);
   overflow-y: auto;
+}
+
+.ngo-version {
+  margin-top: auto;
+  padding: 16px 12px 0;
 }
 
 .ngo-nav {

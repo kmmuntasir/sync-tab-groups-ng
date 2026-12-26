@@ -2234,5 +2234,40 @@
   "tribute": {
     "message": "Huge respect to Eric Masseran (Morikko): all credit for the idea and the design goes to him. He built Sync Tab Groups and maintained it for years, and many people managed their tabs with it every day. This project exists to keep his work alive.",
     "description": "Thanks to the original author, on the About page"
+  },
+
+  "ng_group_color": {
+    "message": "Group color",
+    "description": "Tooltip of the color dot of a group"
+  },
+
+  "ngo_group_colors": {
+    "message": "Group colors",
+    "description": ""
+  },
+
+  "ngo_group_colors_help": {
+    "message": "New groups get a random color. Click the dot before a group name to change it.",
+    "description": ""
+  },
+
+  "sync_rename": {
+    "message": "Rename",
+    "description": ""
+  },
+
+  "sync_rename_title": {
+    "message": "Rename this profile",
+    "description": ""
+  },
+
+  "sync_rename_help": {
+    "message": "Your groups move to the new name. Another device that syncs this profile keeps the old name: on that device, choose Sync with the new name.",
+    "description": ""
+  },
+
+  "sync_rename_taken": {
+    "message": "A profile named \"$1\" already exists. Choose another name, or use Sync with to share its groups.",
+    "description": "$1: profile name"
   }
 }

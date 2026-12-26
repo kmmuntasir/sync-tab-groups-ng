@@ -2,7 +2,7 @@
  * Bookmarks: synced by the browser's bookmark sync (Chrome, Edge, Brave...),
  * no size limit, and readable by the user.
  *   Other bookmarks / SyncTabGroups / _sync / <profile> /
- *     _meta  (data: URL with the group ids, pinned tabs and dates)
+ *     _meta  (data: URL with the group ids, pinned tabs, tab groups and dates)
  *     <group title> / <tab bookmarks>
  * Needs the optional "bookmarks" permission.
  */
@@ -52,9 +52,14 @@ async function readFolder(node) {
       return {
         uid: m.uid,
         title: f.title,
+        ...(m.color ? {color: m.color} : {}),
         updatedAt: m.updatedAt,
         tabs: (f.children || []).filter(b => b.url)
-          .map((b, j) => [b.url, b.title, m.pinned.includes(j) ? 1 : 0]),
+          .map((b, j) => {
+            const tab = [b.url, b.title, m.pinned.includes(j) ? 1 : 0];
+            if (m.tg && m.tg[j]) tab.push(m.tg[j]);
+            return tab;
+          }),
       };
     }),
   });
@@ -101,6 +106,9 @@ const BookmarksBackend = {
           uid: g.uid,
           updatedAt: g.updatedAt,
           pinned: g.tabs.map((t, i) => (t[2] ? i : -1)).filter(i => i >= 0),
+          ...(g.color ? {color: g.color} : {}),
+          // Browser tab groups: a bookmark can not hold them
+          ...(g.tabs.some(t => t[3]) ? {tg: g.tabs.map(t => t[3] || 0)} : {}),
         })),
       })});
     for (const g of snapshot.groups) {

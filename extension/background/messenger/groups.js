@@ -1,4 +1,5 @@
 import BackgroundHelper from '../core/backgroundHelper'
+import GroupManager from '../core/groupmanager'
 const GroupsMessenger = {};
 
 // Event from: popup
@@ -18,6 +19,9 @@ GroupsMessenger.popupMessenger = function(message) {
     break;
   case "Group:Remove":
     BackgroundHelper.onGroupRemove(message.params);
+    break;
+  case "Group:SetColor":
+    GroupManager.setGroupColor(message.params.groupId, message.params.color);
     break;
   case "Group:Rename":
     BackgroundHelper.onGroupRename(message.params);

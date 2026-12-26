@@ -1,12 +1,14 @@
 import SyncManager from '../sync/syncManager'
 import Utils from '../utils/utils'
+import OptionManager from '../core/optionmanager'
 
 const SyncMessenger = {};
 
-function sendProfiles(backend) {
+function sendProfiles(backend, error=undefined) {
   SyncManager.listProfiles(backend).then(
     profiles => Utils.sendMessage("Sync:Profiles", {backend,
-      profiles}),
+      profiles,
+      error}),
     e => Utils.sendMessage("Sync:Profiles", {backend,
       profiles: [],
       error: e.message}),
@@ -32,6 +34,12 @@ SyncMessenger.syncMessenger = function(message) {
       e => Utils.sendMessage("Sync:Profiles", {backend: p.backend,
         profiles: [],
         error: e.message}),
+    );
+    break;
+  case "Sync:Rename":
+    SyncManager.renameProfile(p.name).then(
+      () => sendProfiles(OptionManager.options.sync.backend),
+      e => sendProfiles(OptionManager.options.sync.backend, e.message),
     );
     break;
   case "Sync:Link":

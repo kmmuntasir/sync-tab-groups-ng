@@ -53,8 +53,7 @@ class Tab extends React.Component {
     if (!favIconUrl) {
       return "";
     }
-    if (favIconUrl !== "chrome://branding/content/icon32.png"
-      && Utils.isPrivilegedURL(favIconUrl)) {
+    if (Utils.isPrivilegedURL(favIconUrl)) {
       return "";
     }
     return favIconUrl;

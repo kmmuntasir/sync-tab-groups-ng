@@ -1557,5 +1557,40 @@
   "open_manager": {
     "message": "Открыть менеджер групп во вкладке",
     "description": ""
+  },
+
+  "ng_group_color": {
+    "message": "Цвет группы",
+    "description": "Tooltip of the color dot of a group"
+  },
+
+  "ngo_group_colors": {
+    "message": "Цвета групп",
+    "description": ""
+  },
+
+  "ngo_group_colors_help": {
+    "message": "Новые группы получают случайный цвет. Нажмите на точку перед названием группы, чтобы изменить его.",
+    "description": ""
+  },
+
+  "sync_rename": {
+    "message": "Переименовать",
+    "description": ""
+  },
+
+  "sync_rename_title": {
+    "message": "Переименовать этот профиль",
+    "description": ""
+  },
+
+  "sync_rename_help": {
+    "message": "Ваши группы переходят под новое имя. Другое устройство, которое синхронизирует этот профиль, сохраняет старое имя: на нём выберите «Синхронизировать» с новым именем.",
+    "description": ""
+  },
+
+  "sync_rename_taken": {
+    "message": "Профиль «$1» уже существует. Выберите другое имя или используйте «Синхронизировать», чтобы делиться его группами.",
+    "description": "$1: profile name"
   }
 }

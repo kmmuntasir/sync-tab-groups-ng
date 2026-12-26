@@ -66,6 +66,9 @@ export default function Appearance({options, onOptionChange: set}) {
             </Select.Content>
           </Select.Root>
         </Row>
+        <Row label={t("ngo_group_colors")} help={t("ngo_group_colors_help")}>
+          <Switch checked={options.groups.color} onCheckedChange={v => set("groups-color", v)}/>
+        </Row>
         <Row label={t("ngo_show_tab_count")} help={t("ngo_show_tab_count_help")}>
           <Switch checked={options.popup.showTabsNumber} onCheckedChange={v => set("popup-showTabsNumber", v)}/>
         </Row>

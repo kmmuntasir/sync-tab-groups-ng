@@ -84,6 +84,7 @@ import ExtensionStorageManager from '../storage/storageManager'
 
 import OPTION_CONSTANTS from '../core/OPTION_CONSTANTS'
 import TAB_CONSTANTS from '../core/TAB_CONSTANTS'
+import {pickGroupColor, ALL_GROUP_COLORS} from '../../share/ng/avatar'
 
 const GroupManager = {};
 globalThis.GroupManager = GroupManager;
@@ -104,8 +105,10 @@ GroupManager.Group = function({
   tabs = [],
   windowId = browser.windows.WINDOW_ID_NONE,
   incognito = false,
+  color = undefined,
 }={}) {
   this.title = title;
+  if (color) this.color = color; // a name of ALL_GROUP_COLORS
   this.tabs = tabs.map(tab => TabManager.getTabFactory(tab));
   this.id = id; // Unique in all group
   this.windowId = windowId;
@@ -692,6 +695,20 @@ GroupManager.updateAllOpenedGroups = async function() {
   }
 }
 
+// Only new groups get one: existing groups keep no color until the user picks
+GroupManager.newGroupColor = function() {
+  return OptionManager.options.groups.color
+    ? pickGroupColor(GroupManager.groups.map(g => g.color).filter(Boolean))
+    : undefined;
+}
+
+GroupManager.setGroupColor = function(groupId, color) {
+  const groupIndex = GroupManager.getGroupIndexFromGroupId(groupId, {error: false});
+  if (groupIndex === -1 || !ALL_GROUP_COLORS.includes(color)) return;
+  GroupManager.groups[groupIndex].color = color;
+  GroupManager.eventlistener.fire(GroupManager.EVENT_PREPARE);
+}
+
 /**
  * Renames a given group.
  *
@@ -718,6 +735,7 @@ GroupManager.addGroup = function({
   title = "",
   windowId = browser.windows.WINDOW_ID_NONE,
   incognito = false,
+  color = GroupManager.newGroupColor(),
 }={}) {
   if (GroupManager.isWindowAlreadyRegistered(windowId)) {
     return;
@@ -737,7 +755,8 @@ GroupManager.addGroup = function({
       title,
       tabs,
       windowId,
-      incognito}));
+      incognito,
+      color}));
   } catch (e) {
     throw Error("addGroup: Group not created because " + e);
   }
@@ -756,12 +775,14 @@ GroupManager.addGroupWithTab = function(tabs, {
   windowId = browser.windows.WINDOW_ID_NONE,
   title = "",
   incognito = false,
+  color = GroupManager.newGroupColor(),
 }={}) {
   if (tabs.length === 0) {
     return GroupManager.addGroup({
       title,
       windowId,
       incognito,
+      color,
     });
   }
 
@@ -772,7 +793,8 @@ GroupManager.addGroupWithTab = function(tabs, {
       title,
       tabs,
       windowId,
-      incognito}));
+      incognito,
+      color}));
   } catch (e) {
     // Propagate Error
     throw Error("addGroupWithTab: Group not created because " + e.message);

@@ -1,11 +1,51 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import {Badge, Box, Button, Callout, DataList, Flex, IconButton, Select, Switch, Table, Text, Tooltip} from '@radix-ui/themes'
-import {ExclamationTriangleIcon, InfoCircledIcon, ReloadIcon, UpdateIcon, Link2Icon, CopyIcon, TrashIcon} from '@radix-ui/react-icons'
+import {AlertDialog, Badge, Box, Button, Callout, DataList, Flex, IconButton, Select, Switch, Table, Text, TextField, Tooltip} from '@radix-ui/themes'
+import {ExclamationTriangleIcon, InfoCircledIcon, ReloadIcon, UpdateIcon, Link2Icon, CopyIcon, TrashIcon, Pencil1Icon} from '@radix-ui/react-icons'
 import OPTION_CONSTANTS from '../../../background/core/OPTION_CONSTANTS'
 import Utils from '../../../background/utils/utils'
 import {getFolderHandle, setFolderHandle} from '../../../share/folderHandle'
 import {Section, Row, CommitField, ConfirmButton, t, timeAgo} from '../parts'
+
+// Rename the profile this device syncs (the device name is a good default)
+function RenameProfileButton({current, suggestion, disabled}) {
+  const [name, setName] = React.useState(suggestion);
+  const valid = name.trim() && name.trim() !== current;
+  const rename = () => Utils.sendMessage("Sync:Rename", {name: name.trim()});
+  return (
+    <AlertDialog.Root onOpenChange={open => open && setName(suggestion)}>
+      <AlertDialog.Trigger>
+        <Button size="1" variant="ghost" disabled={disabled}><Pencil1Icon/> {t("sync_rename")}</Button>
+      </AlertDialog.Trigger>
+      <AlertDialog.Content maxWidth="440px">
+        <AlertDialog.Title>{t("sync_rename_title")}</AlertDialog.Title>
+        <AlertDialog.Description size="2">{t("sync_rename_help")}</AlertDialog.Description>
+        <form onSubmit={(e) => {
+          e.preventDefault();
+          if (valid) {
+            rename();
+            // Close: the Cancel button is the dialog close
+            e.currentTarget.querySelector("[data-close]").click();
+          }
+        }}>
+          <TextField.Root mt="3" value={name} onChange={e => setName(e.target.value)} autoFocus aria-label={t("sync_rename_title")}/>
+          <Flex gap="3" mt="4" justify="end">
+            <AlertDialog.Cancel>
+              <Button type="button" variant="soft" color="gray" data-close>{t("ng_cancel")}</Button>
+            </AlertDialog.Cancel>
+            <Button type="submit" disabled={!valid}>{t("sync_rename")}</Button>
+          </Flex>
+        </form>
+      </AlertDialog.Content>
+    </AlertDialog.Root>
+  );
+}
+
+RenameProfileButton.propTypes = {
+  current: PropTypes.string.isRequired,
+  suggestion: PropTypes.string,
+  disabled: PropTypes.bool,
+};
 
 // Optional permission each storage needs (asked in a click: user gesture)
 const PERMISSION = {
@@ -182,6 +222,11 @@ export default class Sync extends React.Component {
                         <Text size="2" color="gray">{t("ngo_saved_by", [p.device || "?", timeAgo(p.updatedAt)])}</Text>
                       </Table.Cell>
                       <Table.Cell justify="end">
+                        {p.profile === current && (
+                          <RenameProfileButton current={current}
+                            suggestion={this.props.options.sync.device !== current ? this.props.options.sync.device : current}
+                            disabled={!this.props.options.sync.enable}/>
+                        )}
                         {p.profile !== current && (
                           <Flex gap="2" justify="end">
                             <ConfirmButton

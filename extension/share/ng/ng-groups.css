@@ -1,0 +1,283 @@
+/* Next Generation look for the pages built from the classic group components
+ * (Groups Manager, Selector). Scoped: the Classic theme is untouched. */
+:root[data-design="ng"] body {
+  font-size: 14px;
+}
+
+:root[data-design="ng"] #menu {
+  height: 56px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--ng-border);
+  background: var(--ng-surface);
+}
+
+:root[data-design="ng"] #menu .title {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -.2px;
+}
+
+:root[data-design="ng"] #menu .title img {
+  height: 24px;
+}
+
+/* Single / Split: segmented control */
+
+:root[data-design="ng"] .radio-button {
+  height: 32px;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--ng-border);
+  border-radius: 9px;
+  background: var(--ng-surface-2);
+  box-sizing: border-box;
+}
+
+:root[data-design="ng"] .radio-button .left,
+
+:root[data-design="ng"] .radio-button .right {
+  gap: 4px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ng-muted);
+  font: 500 13px var(--ng-font);
+}
+
+:root[data-design="ng"] .radio-button .highlight {
+  background: var(--ng-surface);
+  color: var(--ng-text);
+  box-shadow: 0 1px 2px rgba(15, 30, 50, .12);
+}
+
+:root[data-design="ng"] #manage-panel {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root[data-design="ng"] .group-lists {
+  gap: 24px;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+:root[data-design="ng"] #manage-panel .left-list,
+:root[data-design="ng"] #manage-panel .right-list {
+  border: 0;
+}
+
+/* Search row */
+
+:root[data-design="ng"] .group-action {
+  align-items: center;
+  gap: 2px;
+  padding: 16px 0 8px;
+  background: transparent;
+}
+
+:root[data-design="ng"] .group-action > i {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--ng-muted);
+  font-size: 16px;
+  line-height: 32px;
+  text-align: center;
+}
+
+:root[data-design="ng"] .group-action > i:hover {
+  background: var(--ng-hover);
+  color: var(--ng-text);
+}
+
+:root[data-design="ng"] .searchbar {
+  margin: 0 0 0 6px;
+  padding: 0;
+}
+
+:root[data-design="ng"] .searchbar::before {
+  content: "\f002";
+  position: absolute;
+  top: 0;
+  left: 13px;
+  color: var(--ng-muted);
+  font: 13px/40px FontAwesome;
+  pointer-events: none;
+}
+
+:root[data-design="ng"] .searchbar input {
+  height: 40px;
+  padding: 0 36px;
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-radius);
+  background: var(--ng-surface);
+  color: var(--ng-text);
+  font: 14px var(--ng-font);
+  box-sizing: border-box;
+}
+
+:root[data-design="ng"] .searchbar input:focus {
+  border-color: var(--ng-accent);
+  outline: none;
+  box-shadow: var(--ng-focus);
+}
+
+:root[data-design="ng"] .cancel-search {
+  right: 10px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 40px;
+}
+
+/* Groups: cards */
+
+:root[data-design="ng"] .group-list {
+  height: calc(100vh - 186px) !important;
+  padding: 0 2px 16px;
+  font-size: 14px;
+}
+
+:root[data-design="ng"] .group {
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 8px;
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-radius);
+  background: var(--ng-surface);
+  overflow: hidden;
+}
+
+:root[data-design="ng"] .group:not(.expanded),
+
+:root[data-design="ng"] .group-controls {
+  height: 44px;
+  min-height: 44px;
+}
+
+:root[data-design="ng"] .group.hoverStyle:hover {
+  border-color: var(--ng-accent);
+  background: var(--ng-surface) !important;
+}
+
+:root[data-design="ng"] .group:focus-visible {
+  box-shadow: var(--ng-focus);
+}
+
+:root[data-design="ng"] .group-title {
+  align-items: center;
+  min-height: 42px;
+  padding: 0 8px 0 14px;
+  font-weight: 500;
+}
+
+:root[data-design="ng"] .focusGroup .group-title {
+  font-weight: 600;
+}
+
+:root[data-design="ng"] .group.active {
+  border-color: var(--ng-accent);
+  background: var(--ng-accent-soft);
+}
+
+:root[data-design="ng"] .group.active .group-title-text {
+  color: var(--ng-accent-strong);
+}
+
+:root[data-design="ng"] .window-open {
+  height: 20px;
+  margin-right: 8px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--ng-accent);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: .4px;
+  line-height: 20px;
+}
+
+:root[data-design="ng"] .group-controls {
+  align-self: center;
+  align-items: center;
+  gap: 2px;
+}
+
+:root[data-design="ng"] .group-controls i,
+
+:root[data-design="ng"] .group-controls .group-control {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  color: var(--ng-muted);
+  font-size: 14px;
+  align-items: center;
+  justify-content: center;
+}
+
+:root[data-design="ng"] .group-controls .group-control:hover,
+
+:root[data-design="ng"] .group-controls i:hover {
+  background: var(--ng-hover);
+  color: var(--ng-text);
+}
+
+:root[data-design="ng"] .group-controls .fa-trash:hover {
+  background: var(--ng-danger-soft);
+  color: var(--ng-danger);
+}
+
+/* Tabs: inside the card, under a divider */
+
+:root[data-design="ng"] .tab-list {
+  margin: 0;
+  padding: 4px 6px 6px;
+  border: 0;
+  border-top: 1px solid var(--ng-border);
+  background: transparent;
+}
+
+:root[data-design="ng"] .tab-list.hoverStyle:hover {
+  border: 0;
+  border-top: 1px solid var(--ng-border);
+}
+
+:root[data-design="ng"] .tab {
+  height: 32px;
+  padding: 0 4px 0 10px;
+  border-radius: 7px;
+  color: var(--ng-muted);
+  font-size: 13px;
+}
+
+:root[data-design="ng"] .tab.hoverStyle:hover {
+  background: var(--ng-hover) !important;
+  color: var(--ng-text);
+}
+
+:root[data-design="ng"] .tab.active .tab-title {
+  color: var(--ng-text);
+  font-weight: 600;
+}
+
+:root[data-design="ng"] .tab-icon {
+  margin-right: 8px;
+}
+
+:root[data-design="ng"] .tab-controls {
+  align-self: center;
+  align-items: center;
+}
+
+:root[data-design="ng"] .tab .tab-controls .tab-edit {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--ng-muted);
+}
+
+:root[data-design="ng"] .tab .tab-controls .tab-edit:hover {
+  background: var(--ng-surface-2);
+  color: var(--ng-text);
+}
+

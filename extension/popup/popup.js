@@ -45,6 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
         onGroupChangePosition: GroupActions.changeGroupPosition,
         onChangePinState: GroupActions.onChangePinState,
         onChangeExpand: GroupActions.onChangeExpand,
+        onSetColor: GroupActions.setGroupColor,
       })
     ));
 });

@@ -13,6 +13,7 @@ import {
 } from './wrapper/navigation'
 import sharedVariable from './sharedVariable'
 import GroupTitle from './GroupTitle';
+import ColorDot from '../../ng/ColorDot'
 
 class Group extends React.Component {
   constructor(props) {
@@ -302,6 +303,12 @@ class Group extends React.Component {
           {checkbox}
           {openedIcon}
           {hasFocusIcon}
+          {/* Not in the selector: its groups are copies */}
+          {this.props.selectionFilter === undefined && (
+            <ColorDot color={this.props.group.color}
+              onPick={color => Utils.sendMessage("Group:SetColor", {groupId: this.props.group.id,
+                color})}/>
+          )}
           {this.getTitleElement()}
           {this.getGroupControls()}
         </span>

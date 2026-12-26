@@ -4,7 +4,10 @@
  *
  * Snapshot (what the backends store):
  * {v: 1, profile, device, updatedAt,
- *  groups: [{uid, title, updatedAt, tabs: [[url, title, pinned(0|1)]]}],
+ *  groups: [{uid, title, color?, updatedAt, tabs: [[url, title, pinned(0|1), tabGroup?]]}],
+ *  color: a group color (tab group palette name), only when set. Older versions ignore it.
+ *  tabGroup (browser tab group, only when the tab is in one): [n, title, color, collapsed(0|1)],
+ *  n numbers the tab groups inside the group. Older versions ignore it.
  *  tombstones: {uid: deletedAt}}
  *
  * Rules, per group (uid):
@@ -31,8 +34,39 @@ export function hashString(str) {
   return (h >>> 0).toString(16);
 }
 
+/**
+ * Saved tabs to snapshot tuples (see the format above)
+ * @param {Array<Tab>} tabs - with tab.groupId and tab.tabGroup (see addNativeGroups)
+ * @returns {Array}
+ */
+export function packTabs(tabs) {
+  const keys = new Map();
+  return tabs.map((t) => {
+    const tuple = [t.url, t.title, t.pinned ? 1 : 0];
+    // Pinned tabs can not be in a tab group
+    if (t.tabGroup && !t.pinned) {
+      const key = [t.groupId, t.tabGroup.title, t.tabGroup.color].join("|");
+      if (!keys.has(key)) keys.set(key, keys.size);
+      tuple.push([keys.get(key), t.tabGroup.title || "", t.tabGroup.color, t.tabGroup.collapsed ? 1 : 0]);
+    }
+    return tuple;
+  });
+}
+
+export function unpackTabs(tuples) {
+  return tuples.map(([url, title, pinned, tg]) => Object.assign({url,
+    title,
+    pinned: Boolean(pinned)}, tg ? {groupId: tg[0],
+    tabGroup: {title: tg[1],
+      color: tg[2],
+      collapsed: Boolean(tg[3])}} : {}));
+}
+
 export function hashGroup(group) {
-  return hashString(JSON.stringify([group.title, group.tabs]));
+  // No color: the same hash as before colors existed
+  return hashString(JSON.stringify(group.color
+    ? [group.title, group.tabs, group.color]
+    : [group.title, group.tabs]));
 }
 
 /**
@@ -61,25 +95,26 @@ export function mergeGroups({
 
   const result = []; // groups of the new snapshot, in order
   const localOps = [];
-  const conflictCopy = (g, from) => ({
+  const withColor = (o, g) => (g.color ? Object.assign(o, {color: g.color}) : o);
+  const conflictCopy = (g, from) => withColor({
     uid: newUid(),
     title: `${g.title || ""} (conflict: ${from})`,
     tabs: g.tabs,
     updatedAt: now,
-  });
-  const strip = g => ({uid: g.uid,
+  }, g);
+  const strip = g => withColor({uid: g.uid,
     title: g.title,
     tabs: g.tabs,
-    updatedAt: g.updatedAt});
+    updatedAt: g.updatedAt}, g);
 
   // Local groups first: keeps this device's order
   for (const l of local) {
     const lHash = hashGroup(l);
     const lChanged = lastSynced[l.uid] !== lHash;
-    const lGroup = {uid: l.uid,
+    const lGroup = withColor({uid: l.uid,
       title: l.title,
       tabs: l.tabs,
-      updatedAt: l.modifiedAt || now};
+      updatedAt: l.modifiedAt || now}, l);
     const r = remoteByUid.get(l.uid);
 
     if (!r) {

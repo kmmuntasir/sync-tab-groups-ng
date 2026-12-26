@@ -55,6 +55,13 @@ backup file of the old version in **Preferences > Groups > Import** and your gro
 
 </details>
 
+<details>
+<summary>Next Generation theme</summary>
+
+![Next Generation theme](docs/store/screenshot-6-ng-theme.png)
+
+</details>
+
 ## Features
 
 - **One window per group.** Name your groups, switch between them, and close a group without
@@ -128,7 +135,7 @@ closed copy named `<group> (conflict: <device>)`. Nothing is lost. See
 
 - A group open in windows on two devices at once is not merged: each window keeps its tabs.
 - Folder sync: after a browser restart, the browser may ask to allow the folder access again.
-- Browser tab groups are not synced to other devices yet: the tabs are, without their tab group.
+- A device on 0.10.0 or older syncs the tabs without their browser tab group.
 
 ## Development
 

@@ -38,6 +38,11 @@ const GroupActions = {
     });
   },
 
+  setGroupColor: function(groupId, color) {
+    Utils.sendMessage("Group:SetColor", {groupId,
+      color});
+  },
+
   renameGroup: function(groupId, title) {
     Utils.sendMessage("Group:Rename", {
       groupId: groupId,
