@@ -10,7 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Preferences > Sync: rename the profile this device syncs. The groups move to the new name and the old profile is deleted once the new one is saved.
 - Preferences (Next Generation): the version number at the bottom of the side menu.
 - Sync carries the browser tab groups (title, color, collapsed) to the other devices, with every storage. Devices on 0.10.0 still read the tabs, without their tab group.
-- Store screenshot of the Next Generation theme.
+- README screenshot of the Next Generation theme.
 
 ### Changed
 - Next Generation theme: the Groups Manager and the import/export selector get the new look: cards, a search box, a Single/Split switch and a New group button. Same features. The shortcuts and privileged URL pages follow the theme too.

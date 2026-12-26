@@ -55,7 +55,8 @@ https://kmmuntasir.github.io/sync-tab-groups-ng/
 - Store icon (128x128): `extension/share/icons/tabspace-active-128.png` (Classic, while Classic is the default theme). The Next Generation icon is `extension/share/icons/ng-128.png`: the Classic tiles with a green-to-blue gradient (source: `ng-icon.svg`).
 - Screenshots (1280x800), in this order: `docs/store/screenshot-1-groups.png`,
   `screenshot-2-manager.png`, `screenshot-3-search.png`, `screenshot-4-sync.png`,
-  `screenshot-5-theme.png`, `screenshot-6-ng-theme.png`.
+  `screenshot-5-theme.png`. The store takes at most 5;
+  `screenshot-6-ng-theme.png` is used only in the README.
 - Small promo tile (440x280): `docs/store/promo-tile-440x280.png`.
 - Marquee promo tile (1400x560): `docs/store/marquee-1400x560.png`.
 - Promo video: none.
