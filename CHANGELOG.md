@@ -3,7 +3,7 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.11.0] - 2026-12-26
 
 ### Added
 - Group colors (Next Generation theme): each new group gets a color from a palette of 16, with a shade for light and one for dark mode. New groups get a color no other group uses while one is left (grey last), shown as a dot before its name in the menu and the Groups Manager. Click the dot to change it. Turn it off in Preferences > Appearance > Group colors. Colors sync; a group made from a browser tab group keeps its color.
