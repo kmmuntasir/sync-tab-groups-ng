@@ -2035,5 +2035,33 @@
 
   "sync_firefox_help": {
     "message": "Verwendet Firefox Sync: Melden Sie sich in Firefox an und aktivieren Sie Add-ons in den Sync-Einstellungen. Sonst bleiben die Gruppen auf diesem Gerät."
+  },
+
+  "bulk_select": {
+    "message": "Gruppen und Tabs auswählen"
+  },
+
+  "bulk_none": {
+    "message": "Gruppen oder Tabs ankreuzen"
+  },
+
+  "bulk_count": {
+    "message": "Gruppen: $1, Tabs: $2"
+  },
+
+  "bulk_delete_confirm": {
+    "message": "Löschen? Gruppen: $1, Tabs: $2"
+  },
+
+  "bulk_delete_help": {
+    "message": "Die angekreuzten Gruppen und Tabs löschen. Geöffnete werden auch geschlossen."
+  },
+
+  "bulk_move_hint": {
+    "message": "Zum Verschieben der Tabs auf der anderen Seite bei einer Gruppe auf „Hierher verschieben“ klicken"
+  },
+
+  "bulk_move_here": {
+    "message": "Hierher verschieben ($1)"
   }
 }

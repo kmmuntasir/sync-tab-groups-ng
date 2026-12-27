@@ -32,6 +32,12 @@ GroupsMessenger.popupMessenger = function(message) {
   case "Group:MoveTab":
     BackgroundHelper.onMoveTabToGroup(message.params);
     break;
+  case "Bulk:Remove":
+    BackgroundHelper.onBulkRemove(message.params);
+    break;
+  case "Bulk:MoveTabs":
+    BackgroundHelper.onBulkMoveTabs(message.params);
+    break;
   case "Tab:Select":
     BackgroundHelper.onTabSelect(message.params);
     break;

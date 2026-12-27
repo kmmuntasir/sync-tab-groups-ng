@@ -1853,5 +1853,33 @@
 
   "sync_firefox_help": {
     "message": "Utilise Firefox Sync : connectez-vous à Firefox et activez Modules complémentaires dans les paramètres de synchronisation. Sinon, les groupes restent sur cet appareil."
+  },
+
+  "bulk_select": {
+    "message": "Sélectionner des groupes et des onglets"
+  },
+
+  "bulk_none": {
+    "message": "Cochez des groupes ou des onglets"
+  },
+
+  "bulk_count": {
+    "message": "Groupes : $1, onglets : $2"
+  },
+
+  "bulk_delete_confirm": {
+    "message": "Supprimer ? Groupes : $1, onglets : $2"
+  },
+
+  "bulk_delete_help": {
+    "message": "Supprimer les groupes et onglets cochés. Ceux qui sont ouverts sont aussi fermés."
+  },
+
+  "bulk_move_hint": {
+    "message": "Pour déplacer les onglets, cliquez sur « Déplacer ici » sur un groupe de l'autre côté"
+  },
+
+  "bulk_move_here": {
+    "message": "Déplacer ici ($1)"
   }
 }

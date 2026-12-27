@@ -1280,5 +1280,33 @@
 
   "sync_firefox_help": {
     "message": "Gebruikt Firefox Sync: meld u aan bij Firefox en schakel Add-ons in bij de synchronisatie-instellingen. Anders blijven de groepen op dit apparaat."
+  },
+
+  "bulk_select": {
+    "message": "Groepen en tabbladen selecteren"
+  },
+
+  "bulk_none": {
+    "message": "Vink groepen of tabbladen aan"
+  },
+
+  "bulk_count": {
+    "message": "Groepen: $1, tabbladen: $2"
+  },
+
+  "bulk_delete_confirm": {
+    "message": "Verwijderen? Groepen: $1, tabbladen: $2"
+  },
+
+  "bulk_delete_help": {
+    "message": "De aangevinkte groepen en tabbladen verwijderen. Geopende worden ook gesloten."
+  },
+
+  "bulk_move_hint": {
+    "message": "Klik op \"Hierheen verplaatsen\" bij een groep aan de andere kant om de tabbladen te verplaatsen"
+  },
+
+  "bulk_move_here": {
+    "message": "Hierheen verplaatsen ($1)"
   }
 }

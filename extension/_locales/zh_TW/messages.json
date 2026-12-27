@@ -1720,5 +1720,33 @@
 
   "sync_firefox_help": {
     "message": "使用 Firefox Sync：登入 Firefox，並在同步設定中開啟「附加元件」。否則群組只會留在這台裝置上。"
+  },
+
+  "bulk_select": {
+    "message": "選取群組和分頁"
+  },
+
+  "bulk_none": {
+    "message": "勾選群組或分頁"
+  },
+
+  "bulk_count": {
+    "message": "群組：$1，分頁：$2"
+  },
+
+  "bulk_delete_confirm": {
+    "message": "要刪除嗎？群組：$1，分頁：$2"
+  },
+
+  "bulk_delete_help": {
+    "message": "刪除勾選的群組和分頁，已開啟的也會關閉。"
+  },
+
+  "bulk_move_hint": {
+    "message": "若要移動分頁，請在另一側的群組按「移到這裡」"
+  },
+
+  "bulk_move_here": {
+    "message": "移到這裡 ($1)"
   }
 }

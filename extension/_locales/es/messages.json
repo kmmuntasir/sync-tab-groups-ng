@@ -1853,5 +1853,33 @@
 
   "sync_firefox_help": {
     "message": "Usa Firefox Sync: inicie sesión en Firefox y active Complementos en los ajustes de sincronización. Si no, los grupos se quedan en este dispositivo."
+  },
+
+  "bulk_select": {
+    "message": "Seleccionar grupos y pestañas"
+  },
+
+  "bulk_none": {
+    "message": "Marca grupos o pestañas"
+  },
+
+  "bulk_count": {
+    "message": "Grupos: $1, pestañas: $2"
+  },
+
+  "bulk_delete_confirm": {
+    "message": "¿Eliminar? Grupos: $1, pestañas: $2"
+  },
+
+  "bulk_delete_help": {
+    "message": "Eliminar los grupos y pestañas marcados. Los abiertos también se cierran."
+  },
+
+  "bulk_move_hint": {
+    "message": "Para mover las pestañas, haz clic en «Mover aquí» en un grupo del otro lado"
+  },
+
+  "bulk_move_here": {
+    "message": "Mover aquí ($1)"
   }
 }

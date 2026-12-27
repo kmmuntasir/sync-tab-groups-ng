@@ -37,6 +37,8 @@ class TabList extends React.Component {
                   allowClickSwitch={this.props.allowClickSwitch}
                   hotkeysEnable={this.props.hotkeysEnable}
                   selected={selected}
+                  liveSelection={this.props.liveSelection}
+                  checkboxPrefix={this.props.checkboxPrefix}
                   hoverStyle={this.props.hoverStyle}
                   controlsEnable={this.props.controlsEnable}
                   draggable={this.props.draggable}

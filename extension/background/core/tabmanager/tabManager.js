@@ -1,3 +1,4 @@
+import * as bulkTabs from './bulkTabs'
 import * as getTabs from './getTabs'
 import * as moveTabs from './moveTabs'
 import * as openTabs from './openTabs'
@@ -7,6 +8,7 @@ import * as updateTabs from './updateTabs'
 import * as utilsTabs from './utilsTabs'
 
 const TabManager = {
+  ...bulkTabs,
   ...getTabs,
   ...moveTabs,
   ...openTabs,

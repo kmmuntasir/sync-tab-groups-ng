@@ -72,6 +72,21 @@ const GroupActions = {
     });
   },
 
+  // tabs: [{groupId, tabIds}]
+  bulkRemove: function(groupIds, tabs) {
+    Utils.sendMessage("Bulk:Remove", {
+      groupIds: groupIds,
+      tabs: tabs,
+    });
+  },
+
+  bulkMoveTabs: function(tabs, targetGroupId) {
+    Utils.sendMessage("Bulk:MoveTabs", {
+      tabs: tabs,
+      targetGroupId: targetGroupId,
+    });
+  },
+
   selectTab: function(groupId, tabIndex, newWindow) {
     Utils.sendMessage("Tab:Select", {
       groupId: groupId,

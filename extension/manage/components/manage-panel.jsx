@@ -11,6 +11,15 @@ import GroupList from '../../share/components/groups/grouplist'
 import GroupAddButton from '../../share/components/groups/groupaddbutton'
 import ActionCreators from '../../share/components/groups/wrapper/actionCreators'
 
+import BulkBar from './bulk-bar'
+import {
+  toggleTab,
+  toggleGroup,
+  toFilter,
+  summarize,
+  countMovable,
+} from '../bulkSelection'
+
 import OPTION_CONSTANTS from '../../background/core/OPTION_CONSTANTS'
 
 class ManagePanelStandAlone extends React.Component {
@@ -23,6 +32,9 @@ class ManagePanelStandAlone extends React.Component {
       leftForceReduce: false,
       rightForceExpand: false,
       rightForceReduce: false,
+      // Bulk selection of each side: undefined when off, else see bulkSelection.js
+      leftSelection: undefined,
+      rightSelection: undefined,
     };
     this.update = this.update.bind(this);
   }
@@ -81,6 +93,7 @@ class ManagePanelStandAlone extends React.Component {
         <li className="group-lists">
           <div className={classNames({
             "left-list": true,
+            "selecting": this.state.leftSelection !== undefined,
             "half": !this.props.singleMode})}>
             <div className="group-action left">
               <i
@@ -93,27 +106,28 @@ class ManagePanelStandAlone extends React.Component {
                 title={browser.i18n.getMessage("reduce_all_groups")}
                 onClick={this.handleLeftForceReduce.bind(this)}
               />
+              {this.getSelectButton("left")}
               {
                 <SearchBar
                   onSearchChange={this.onSearchLeftChange.bind(this)}
                   hotkeysEnable={this.props.options.shortcuts.navigation}/>
               }
             </div>
+            {this.getBulkBar("left")}
             <GroupList
               /*** Functions ***/
               onMoveTabToNewGroup= {this.props.onGroupAddDrop}
               onGroupCloseClick= {this.props.onGroupCloseClick}
               onGroupRemoveClick= {this.props.onGroupRemoveClick}
               onGroupTitleChange= {this.props.onGroupTitleChange}
-              onTabClick= {this.props.onTabClick}
               onOpenInNewWindowClick= {this.props.onOpenInNewWindowClick}
               onCloseTab= {this.props.onCloseTab}
               onOpenTab= {this.props.onOpenTab}
-              onGroupClick= {this.props.onGroupClick}
               onGroupDrop= {this.props.onGroupDrop}
               onGroupChangePosition= {this.props.onGroupChangePosition}
               onChangePinState= {this.props.onChangePinState}
               onChangeExpand= {this.props.onChangeExpand}
+              {...this.getSelectionProps("left", "right")}
               /*** Data ***/
               groups= {this.props.groups}
               currentWindowId= {this.props.currentWindowId}
@@ -137,6 +151,7 @@ class ManagePanelStandAlone extends React.Component {
           </div>
           <div className={classNames({
             "right-list": true,
+            "selecting": this.state.rightSelection !== undefined,
             "half": true,
             "invisible": this.props.singleMode})} >
             <div className="group-action right">
@@ -145,6 +160,7 @@ class ManagePanelStandAlone extends React.Component {
                   onSearchChange={this.onSearchRightChange.bind(this)}
                   hotkeysEnable={this.props.options.shortcuts.navigation} />
               }
+              {this.getSelectButton("right")}
               <i
                 className="app-pref fa fa-fw fa-angle-double-down"
                 title={browser.i18n.getMessage("expand_all_groups")}
@@ -156,21 +172,21 @@ class ManagePanelStandAlone extends React.Component {
                 onClick={this.handleRightForceReduce.bind(this)}
               />
             </div>
+            {this.getBulkBar("right")}
             <GroupList
               /*** Functions ***/
               onMoveTabToNewGroup= {this.props.onGroupAddDrop}
               onGroupCloseClick= {this.props.onGroupCloseClick}
               onGroupRemoveClick= {this.props.onGroupRemoveClick}
               onGroupTitleChange= {this.props.onGroupTitleChange}
-              onTabClick= {this.props.onTabClick}
               onOpenInNewWindowClick= {this.props.onOpenInNewWindowClick}
               onCloseTab= {this.props.onCloseTab}
               onOpenTab= {this.props.onOpenTab}
-              onGroupClick= {this.props.onGroupClick}
               onGroupDrop= {this.props.onGroupDrop}
               onGroupChangePosition= {this.props.onGroupChangePosition}
               onChangePinState= {this.props.onChangePinState}
               onChangeExpand= {this.props.onChangeExpand}
+              {...this.getSelectionProps("right", "left")}
               /*** Data ***/
               groups= {this.props.groups}
               currentWindowId= {this.props.currentWindowId}
@@ -205,6 +221,78 @@ class ManagePanelStandAlone extends React.Component {
         </li>
       </ul>
     );
+  }
+
+  /*** Bulk selection ***/
+
+  setSelection(side, selection) {
+    this.setState({
+      [side + "Selection"]: selection,
+    });
+  }
+
+  getSelectButton(side) {
+    const selecting = this.state[side + "Selection"] !== undefined;
+    return (
+      <i
+        className={classNames({
+          "app-pref fa fa-fw fa-check-square-o bulk-toggle": true,
+          "on": selecting,
+        })}
+        role="button"
+        aria-pressed={selecting}
+        title={browser.i18n.getMessage("bulk_select")}
+        onClick={()=>this.setSelection(side, selecting ? undefined : new Set())}
+      />
+    );
+  }
+
+  getBulkBar(side) {
+    const selection = this.state[side + "Selection"];
+    if (selection === undefined) {
+      return null;
+    }
+    const {groupIds, tabs, tabsCount} = summarize(selection, this.props.groups);
+    return (
+      <BulkBar
+        groupsCount={groupIds.length}
+        tabsCount={tabsCount}
+        canMove={!this.props.singleMode}
+        onDelete={()=>{
+          this.props.onBulkRemove(groupIds, tabs);
+          this.setSelection(side, new Set());
+        }}
+      />
+    );
+  }
+
+  // Ticks of this side, and "Move here" for the tabs ticked on the other side
+  getSelectionProps(side, otherSide) {
+    const {groups, singleMode} = this.props;
+    const selection = this.state[side + "Selection"];
+    const otherSelection = singleMode ? undefined : this.state[otherSide + "Selection"];
+    const findGroup = (groupId) => groups.find(g => g.id === groupId);
+
+    let props = {
+      onTabClick: this.props.onTabClick,
+      onGroupClick: this.props.onGroupClick,
+    };
+    if (selection !== undefined) {
+      props = {
+        liveSelection: true,
+        selectionFilter: toFilter(selection, groups),
+        onTabClick: (groupId, tabIndex) => this.setSelection(side, toggleTab(selection, findGroup(groupId), tabIndex)),
+        onGroupClick: (groupId, _, visibleTabs) => this.setSelection(side, toggleGroup(selection, findGroup(groupId), visibleTabs)),
+      };
+    }
+    if (otherSelection !== undefined && otherSelection.size > 0) {
+      props.getMoveHereCount = (group) => countMovable(otherSelection, groups, group);
+      props.onMoveHere = (groupId) => {
+        this.props.onBulkMoveTabs(summarize(otherSelection, groups).tabs, groupId);
+        this.setSelection(otherSide, new Set());
+      };
+    }
+    return props;
   }
 
   onSearchLeftChange(searchValue) {

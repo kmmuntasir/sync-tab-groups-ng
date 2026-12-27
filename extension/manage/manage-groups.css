@@ -185,3 +185,134 @@ body {
   font: 13.5px var(--ng-font);
 }
 
+
+/*** Bulk selection ***/
+.bulk-toggle.on {
+  color: var(--accent);
+}
+
+.bulk-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--border-strong);
+  background-color: var(--surface);
+}
+
+.bulk-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.bulk-bar button, .move-here {
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background-color: var(--not-checked);
+  color: var(--text);
+  font: 13px sans-serif;
+  cursor: pointer;
+}
+
+.bulk-bar button:hover, .move-here:hover {
+  background-color: var(--not-checked-hover);
+}
+
+.bulk-bar button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+.bulk-bar .bulk-delete.confirming {
+  border-color: transparent;
+  background-color: var(--dangerous-checked-hover);
+  color: var(--bg);
+}
+
+.move-here {
+  align-self: center;
+  height: 24px;
+  margin: 0 6px;
+}
+
+.selecting .group-list {
+  height: calc(100vh - 187px) !important;
+}
+
+:root[data-design="ng"] .group-action > .bulk-toggle.on {
+  background: var(--ng-accent-soft);
+  color: var(--ng-accent-strong);
+}
+
+:root[data-design="ng"] .bulk-bar {
+  margin: 0 2px;
+  padding: 0 6px 0 12px;
+  border: 1px solid var(--ng-border);
+  border-radius: var(--ng-radius);
+  background: var(--ng-surface);
+}
+
+:root[data-design="ng"] .bulk-text {
+  font-size: 13px;
+}
+
+:root[data-design="ng"] .bulk-bar button,
+:root[data-design="ng"] .move-here {
+  border: 1px solid var(--ng-border);
+  border-radius: 7px;
+  background: var(--ng-surface);
+  color: var(--ng-text);
+  font: 500 13px var(--ng-font);
+}
+
+:root[data-design="ng"] .bulk-bar button:not(:disabled):hover {
+  background: var(--ng-hover);
+}
+
+:root[data-design="ng"] .bulk-bar .bulk-delete:not(:disabled) {
+  color: var(--ng-danger);
+}
+
+:root[data-design="ng"] .bulk-bar .bulk-delete.confirming,
+:root[data-design="ng"] .bulk-bar .bulk-delete.confirming:hover {
+  border-color: transparent;
+  background: var(--ng-danger);
+  color: var(--ng-surface);
+}
+
+:root[data-design="ng"] .move-here {
+  border-color: transparent;
+  background: var(--ng-accent-soft);
+  color: var(--ng-accent-strong);
+}
+
+:root[data-design="ng"] .move-here:hover {
+  background: var(--ng-accent);
+  color: var(--ng-accent-text);
+}
+
+:root[data-design="ng"] .selecting .group-list {
+  height: calc(100vh - 226px) !important;
+}
+
+:root[data-design="ng"] .selecting .control__indicator {
+  box-sizing: border-box;
+  border: 1px solid var(--ng-muted);
+  border-radius: 5px;
+}
+
+:root[data-design="ng"] .selecting .control input:checked~.control__indicator,
+:root[data-design="ng"] .selecting .control input[indeterminate="true"]~.control__indicator {
+  border-width: 0;
+}
+
+/*** End bulk selection ***/

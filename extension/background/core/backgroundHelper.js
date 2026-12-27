@@ -161,6 +161,25 @@ BackgroundHelper.onMoveTabToGroup = async function({
   );
 };
 
+BackgroundHelper.onBulkRemove = async function({
+  groupIds,
+  tabs,
+}) {
+  // A pending close or remove would run later on a group that is gone
+  for (const groupId of groupIds) {
+    TaskManager.fromUI[TASKMANAGER_CONSTANTS.CLOSE_REFERENCE].remove(groupId);
+    TaskManager.fromUI[TASKMANAGER_CONSTANTS.REMOVE_REFERENCE].remove(groupId);
+  }
+  await TabManager.removeGroupsAndTabs(groupIds, tabs);
+};
+
+BackgroundHelper.onBulkMoveTabs = async function({
+  tabs,
+  targetGroupId,
+}) {
+  await TabManager.moveTabsToGroup(tabs, targetGroupId);
+};
+
 BackgroundHelper.onBookmarkSave = function() {
   ExtensionStorageManager.Bookmark.backUp(GroupManager.getCopy(), true);
 };

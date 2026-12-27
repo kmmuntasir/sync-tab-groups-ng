@@ -68,7 +68,7 @@ backup file of the old version in **Preferences > Groups > Import** and your gro
 - **One window per group.** Name your groups, switch between them, and close a group without
   losing its tabs. Pinned tabs can stay in their group.
 - **Groups Manager.** See every group and tab on one page. Move, reorder and rename them by drag
-  and drop, side by side in split view.
+  and drop, side by side in split view. Tick many groups or tabs to delete or move them at once.
 - **Search.** Find a group or a tab by title or address, or narrow it to a group with
   `g/<group>`.
 - **Keyboard shortcuts.** Open the menu, switch to the next or previous group, and move around the

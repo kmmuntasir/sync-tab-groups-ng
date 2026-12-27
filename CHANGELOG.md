@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+- Groups Manager: bulk delete. The checkbox button next to the search shows a checkbox on each group and tab; tick some, then Delete, and confirm. Works in both themes.
+- Groups Manager, split view: move many tabs at once. Tick them on one side, then click Move here on a group on the other side. They keep their order.
 - Firefox 140 or later: the same extension, built with `npm run release:firefox`. Chrome sync becomes Firefox Sync (turn on Add-ons in the Firefox sync settings); bookmarks sync works too, and syncs groups between Chrome and Firefox when a bookmark sync tool shares the bookmarks between them. Firefox has no folder sync. The default device name says Firefox, like "Firefox on Linux (bd71)". Releases attach a Firefox zip too.
 - Next Generation menu: set its height. Drag the bottom edge of the menu, or use Preferences > Appearance > Popup height (300 to 590 px).
 - Next Generation menu: when folder sync is paused because the browser wants the folder allowed again (often after a restart), a line in the menu says so, with an Allow button.
@@ -15,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Store screenshots: the fifth one shows the Next Generation theme.
 
 ### Fixed
+- Export: the export window, and the browser's save dialog with it, no longer closes by itself after 6 seconds. It closes once the file is saved, and stays open with its selection when the save is canceled.
 - Next Generation menu: renaming a group no longer scrolls the list back to the top.
 
 ## [0.11.0] - 2026-12-26

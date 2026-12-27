@@ -121,6 +121,15 @@ class GroupList extends React.Component {
                   ? this.props.selectionFilter[this.props.groups[index].id]
                   : undefined
               }
+              /*** Bulk selection (Groups Manager) ***/
+              liveSelection={this.props.liveSelection}
+              checkboxPrefix={this.props.id}
+              moveHereCount={
+                this.props.getMoveHereCount
+                  ? this.props.getMoveHereCount(this.props.groups[index])
+                  : 0
+              }
+              onMoveHere={this.props.onMoveHere}
               /*** Options ***/
               searchGroupResult= {this.state.searchGroupsResults?this.state.searchGroupsResults[index]:undefined}
               currentlySearching= {this.state.searchGroupsResults?true:false}
@@ -270,6 +279,9 @@ GroupList.propTypes = {
   allowClickSwitch: PropTypes.bool,
   stateless: PropTypes.bool,
   searchfilter: PropTypes.string,
+  liveSelection: PropTypes.bool,
+  getMoveHereCount: PropTypes.func,
+  onMoveHere: PropTypes.func,
 }
 
 export default GroupList

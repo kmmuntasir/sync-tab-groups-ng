@@ -68,7 +68,7 @@ class Tab extends React.Component {
       />
     );
 
-    const active = this.props.selected !== undefined
+    const active = this.props.selected !== undefined && !this.props.liveSelection
       ? false
       : this.props.tab.active;
 
@@ -101,7 +101,7 @@ class Tab extends React.Component {
             );
           }}
           label= {""}
-          id={"selected-tab-"+this.props.tab.id}
+          id={this.props.checkboxPrefix+"-selected-tab-"+this.props.group.id+"-"+this.props.tab.id}
           disabled={false}
         />
       )

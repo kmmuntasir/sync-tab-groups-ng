@@ -124,12 +124,26 @@ class Group extends React.Component {
     )
   }
 
+  // In the selector the groups are copies, not the ones of the windows
+  isCopy() {
+    return this.props.selectionFilter !== undefined && !this.props.liveSelection;
+  }
+
+  // During a tab search, only the tabs shown are ticked with the group
+  toggleSelection() {
+    this.props.onGroupClick(
+      this.props.group.id,
+      this.props.selectionFilter.selected,
+      this.props.searchGroupResult && this.props.searchGroupResult.searchTabsResults
+    );
+  }
+
   getGroupClasses() {
-    let groupInWindow = this.props.selectionFilter !== undefined
+    let groupInWindow = this.isCopy()
       ? false
       : (this.props.currentWindowId === this.props.group.windowId);
 
-    let isOpen = this.props.selectionFilter !== undefined
+    let isOpen = this.isCopy()
       ? this.props.selectionFilter.selected
       : (this.props.group.windowId > -1);
     return classNames({
@@ -209,10 +223,34 @@ class Group extends React.Component {
         allowClickSwitch={this.props.allowClickSwitch}
         hotkeysEnable={this.props.hotkeysEnable}
         selectionFilter={selectionFilter}
+        liveSelection={this.props.liveSelection}
+        checkboxPrefix={this.props.checkboxPrefix}
         hoverStyle={this.props.hoverStyle}
         controlsEnable={this.props.controlsEnable}
         draggable={this.props.draggable}
       />
+    );
+  }
+
+  // Tabs are ticked on the other side of the Groups Manager
+  getMoveHereButton() {
+    if (!this.props.moveHereCount || this.state.editing
+      || this.state.closing || this.state.removing) {
+      return null;
+    }
+    return (
+      <button
+        type="button"
+        className="move-here"
+        onMouseUp={(e)=>e.stopPropagation()}
+        onKeyDown={(e)=>{
+          // Else the group shortcuts take them
+          if (e.key === "Enter" || e.key === " ") e.stopPropagation();
+        }}
+        onClick={()=>this.props.onMoveHere(this.props.group.id)}
+      >
+        {browser.i18n.getMessage("bulk_move_here", [String(this.props.moveHereCount)])}
+      </button>
     );
   }
 
@@ -221,21 +259,18 @@ class Group extends React.Component {
       ? (
         <NiceCheckbox
           checked= {
-            this.props.selectionFilter.selected===this.props.group.tabs.length
-            && this.props.selectionFilter.selected > 0
+            this.props.liveSelection
+              ? this.props.selectionFilter.whole
+              : this.props.selectionFilter.selected===this.props.group.tabs.length
+                && this.props.selectionFilter.selected > 0
           }
-          onCheckChange= {()=>{
-            this.props.onGroupClick(
-              this.props.group.id,
-              this.props.selectionFilter.selected
-            );
-          }}
+          onCheckChange= {()=>this.toggleSelection()}
           label= {""}
           indeterminate={this.props.selectionFilter.selected>0
             && this.props.selectionFilter.selected
           !==this.props.group.tabs.length}
-          id={"selected-group-"+this.props.group.id}
-          disabled={this.props.group.tabs.length===0}
+          id={this.props.checkboxPrefix+"-selected-group-"+this.props.group.id}
+          disabled={!this.props.liveSelection && this.props.group.tabs.length===0}
         />
       )
       : null;
@@ -273,7 +308,7 @@ class Group extends React.Component {
       ) : null;
 
 
-    const openedIcon = (this.state.opened && this.props.selectionFilter == null)
+    const openedIcon = (this.state.opened && !this.isCopy())
       ? (
         <span className="window-open">
           OPEN
@@ -304,13 +339,15 @@ class Group extends React.Component {
           {openedIcon}
           {hasFocusIcon}
           {/* Not in the selector: its groups are copies */}
-          {this.props.selectionFilter === undefined && (
+          {!this.isCopy() && (
             <ColorDot color={this.props.group.color}
               onPick={color => Utils.sendMessage("Group:SetColor", {groupId: this.props.group.id,
                 color})}/>
           )}
           {this.getTitleElement()}
           {this.getGroupControls()}
+          {/* Last: the controls appear on hover and would push it away from the mouse */}
+          {this.getMoveHereButton()}
         </span>
 
         {tabList}
@@ -417,10 +454,7 @@ class Group extends React.Component {
       }
       window.close();
     } else if (event && event.button === 1 && this.props.selectionFilter) {
-      this.props.onGroupClick(
-        this.props.group.id,
-        this.props.selectionFilter.selected
-      );
+      this.toggleSelection();
     } else {
       this.handleGroupExpandClick();
     }
@@ -600,6 +634,9 @@ Group.propTypes = {
   onChangeExpand: PropTypes.func,
   allowClickSwitch: PropTypes.bool,
   stateless: PropTypes.bool,
+  liveSelection: PropTypes.bool,
+  moveHereCount: PropTypes.number,
+  onMoveHere: PropTypes.func,
 }
 
 export default Group
