@@ -142,26 +142,7 @@ The same zip works in every Chromium browser. Reuse the text, images and privacy
 - Opera add-ons: sign in at `https://addons.opera.com/developer/` and upload the zip. Opera users can also
   install from the Chrome Web Store with the **Install Chrome Extensions** add-on.
 
-### Firefox Add-ons (addons.mozilla.org)
-
-Run `npm run release:firefox` and upload `release-firefox/sync-tab-groups-firefox.zip` at
-`https://addons.mozilla.org/developer/` (**Submit a New Add-on**, **On this site**).
-
-- Add-on ID: `sync-tab-groups-ng@kmmuntasir.github.io`. It is permanent after the first upload.
-- Minimum version: Firefox 140. Not for Firefox for Android.
-- Data collection: none (`data_collection_permissions` in the manifest).
-- Source code: required, because webpack bundles and minifies the code. Upload a zip of the
-  repository at the release tag, with these build steps for the reviewer:
-
-  ```text
-  Node.js 22 and npm. Run: npm ci && npm run release:firefox
-  The add-on is built in release-firefox/build.
-  ```
-
-- Text, images and privacy policy: as above. In the description, Chrome sync is Firefox Sync, and
-  there is no folder storage.
-- `web-ext lint` (version 10) shows warnings, no errors: `offscreen` code that Firefox never runs,
-  and `Function` and `innerHTML` in the bundled libraries.
+Firefox has its own text: [listing-firefox.md](listing-firefox.md).
 
 ## Before you submit
 
