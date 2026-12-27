@@ -3,3 +3,5 @@ release
 node_modules
 .vscode/
 release-notes.md
+build-firefox
+release-firefox

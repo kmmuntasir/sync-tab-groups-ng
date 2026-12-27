@@ -9,6 +9,7 @@ import TextInput from '../../share/components/forms/textinput'
 import OPTION_CONSTANTS from '../../background/core/OPTION_CONSTANTS'
 import Utils from '../../background/utils/utils'
 import {getFolderHandle, setFolderHandle} from '../../share/folderHandle'
+import {IS_FIREFOX} from '../../share/browser'
 
 const msg = (key, ...subs) => browser.i18n.getMessage(key, subs);
 
@@ -127,7 +128,7 @@ class SyncSection extends React.Component {
     const backend = this.props.options.sync.backend;
     switch (backend) {
     case OPTION_CONSTANTS.SYNC_CHROME:
-      return <p>{msg("sync_chrome_help")}</p>;
+      return <p>{msg(IS_FIREFOX ? "sync_firefox_help" : "sync_chrome_help")}</p>;
     case OPTION_CONSTANTS.SYNC_BOOKMARKS:
       return <p>{msg("sync_bookmarks_help")}</p>;
     case OPTION_CONSTANTS.SYNC_FOLDER:
@@ -224,11 +225,11 @@ class SyncSection extends React.Component {
                 id="sync-backend"
                 choices={[
                   {value: OPTION_CONSTANTS.SYNC_CHROME,
-                    label: msg("sync_backend_chrome")},
+                    label: msg(IS_FIREFOX ? "sync_backend_firefox" : "sync_backend_chrome")},
                   {value: OPTION_CONSTANTS.SYNC_BOOKMARKS,
                     label: msg("sync_backend_bookmarks")},
-                  {value: OPTION_CONSTANTS.SYNC_FOLDER,
-                    label: msg("sync_backend_folder")},
+                  ...(IS_FIREFOX ? [] : [{value: OPTION_CONSTANTS.SYNC_FOLDER,
+                    label: msg("sync_backend_folder")}]),
                 ]}/>
               {this.getBackendHelp()}
               <TextInput

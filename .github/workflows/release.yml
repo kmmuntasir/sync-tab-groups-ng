@@ -1,7 +1,7 @@
 name: Release
 # Manual: Actions → Release → Run workflow. Bumps the version, updates
 # CHANGELOG.md from commit messages (feat:/fix:/other), tags, and publishes a
-# GitHub release with the extension zip attached.
+# GitHub release with the Chrome and Firefox zips attached.
 on:
   workflow_dispatch:
     inputs:
@@ -36,9 +36,11 @@ jobs:
           git tag "v$v"
           git push origin HEAD "v$v"
       - run: npm run release
+      - run: npm run release:firefox
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           v=$(node -p "require('./extension/manifest.json').version")
           cp release/sync-tab-groups.zip "sync-tab-groups-ng-$v.zip"
-          gh release create "v$v" "sync-tab-groups-ng-$v.zip" --title "v$v" --notes-file release-notes.md
+          cp release-firefox/sync-tab-groups-firefox.zip "sync-tab-groups-ng-firefox-$v.zip"
+          gh release create "v$v" "sync-tab-groups-ng-$v.zip" "sync-tab-groups-ng-firefox-$v.zip" --title "v$v" --notes-file release-notes.md

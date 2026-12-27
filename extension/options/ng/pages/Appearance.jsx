@@ -1,6 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import {Box, Flex, RadioCards, SegmentedControl, Select, Switch, Text} from '@radix-ui/themes'
+import {Box, Flex, RadioCards, SegmentedControl, Select, Slider, Switch, Text} from '@radix-ui/themes'
 import OPTION_CONSTANTS from '../../../background/core/OPTION_CONSTANTS'
 import {Section, Row, t} from '../parts'
 
@@ -22,6 +22,22 @@ function Preview({classic}) {
 }
 
 Preview.propTypes = {classic: PropTypes.bool};
+
+// Slider shows the value while dragging and saves on release
+function PopupHeight({value, onCommit}) {
+  const [v, setV] = React.useState(value);
+  React.useEffect(() => setV(value), [value]);
+  return (
+    <Flex align="center" gap="3" style={{width: 220}}>
+      <Slider min={OPTION_CONSTANTS.POPUP_HEIGHT_MIN} max={OPTION_CONSTANTS.POPUP_HEIGHT_MAX} step={10}
+        value={[v]} onValueChange={([x]) => setV(x)} onValueCommit={([x]) => onCommit(x)}
+        aria-label={t("ngo_popup_height")}/>
+      <Text size="2" color="gray" style={{minWidth: 48, textAlign: "right"}}>{v} px</Text>
+    </Flex>
+  );
+}
+
+PopupHeight.propTypes = {value: PropTypes.number, onCommit: PropTypes.func};
 
 export default function Appearance({options, onOptionChange: set}) {
   return (
@@ -75,6 +91,11 @@ export default function Appearance({options, onOptionChange: set}) {
         <Row label={t("ngo_show_search")} help={t("ngo_show_search_help")}>
           <Switch checked={options.popup.showSearchBar} onCheckedChange={v => set("popup-showSearchBar", v)}/>
         </Row>
+        {options.popup.design === OPTION_CONSTANTS.DESIGN_NG && (
+          <Row label={t("ngo_popup_height")} help={t("ngo_popup_height_help")}>
+            <PopupHeight value={options.popup.height} onCommit={v => set("popup-height", v)}/>
+          </Row>
+        )}
       </Section>
     </>
   );

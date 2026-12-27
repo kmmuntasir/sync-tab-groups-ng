@@ -70,7 +70,7 @@ export default class Shortcuts extends React.Component {
           title={t("ngo_browser_shortcuts")}
           description={t("ngo_browser_shortcuts_desc")}
           action={
-            <Button variant="soft" onClick={() => browser.tabs.create({url: "chrome://extensions/shortcuts"})}>
+            <Button variant="soft" onClick={() => browser.commands.openShortcutSettings ? browser.commands.openShortcutSettings() : browser.tabs.create({url: "chrome://extensions/shortcuts"})}>
               <Pencil1Icon/> {t("ngo_change_shortcuts")}
             </Button>
           }>

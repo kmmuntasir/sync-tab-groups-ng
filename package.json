@@ -4,11 +4,13 @@
   "description": "Sync Tab Groups NG: manage your tabs in groups (Manifest V3 browser extension).",
   "scripts": {
     "build": "rm -rf build && webpack --mode development",
+    "build:firefox": "rm -rf build-firefox && webpack --mode development --env firefox",
     "watch": "npm run build -- --watch",
     "build:prod": "rm -rf release/build && webpack --mode production",
     "release": "rm -rf release && npm run build:prod && npm run zip",
+    "release:firefox": "rm -rf release-firefox && webpack --mode production --env firefox && cd release-firefox/build && zip -r ../sync-tab-groups-firefox.zip * && cd ../../",
     "zip": "cd release/build && zip -r ../sync-tab-groups.zip * && cd ../../",
-    "clean": "rm -rf build release",
+    "clean": "rm -rf build release build-firefox release-firefox",
     "lint": "eslint extension --quiet",
     "test": "node --test test/*.test.mjs"
   },

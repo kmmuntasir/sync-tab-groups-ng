@@ -12,6 +12,9 @@ OPTION_CONSTANTS.THEME_LIGHT = 1;
 OPTION_CONSTANTS.THEME_DARK = 2;
 OPTION_CONSTANTS.DESIGN_CLASSIC = 0;
 OPTION_CONSTANTS.DESIGN_NG = 1;
+// Next Generation popup max height (px); Chrome caps popups at 600
+OPTION_CONSTANTS.POPUP_HEIGHT_MIN = 300;
+OPTION_CONSTANTS.POPUP_HEIGHT_MAX = 590;
 OPTION_CONSTANTS.SYNC_CHROME = 0;
 // 1 was Google Drive (removed): keep the other values stable
 OPTION_CONSTANTS.SYNC_BOOKMARKS = 2;
@@ -53,6 +56,7 @@ OPTION_CONSTANTS.TEMPLATE = function() {
       design: OPTION_CONSTANTS.DESIGN_CLASSIC,
       showTabsNumber: true,
       showSearchBar: true,
+      height: OPTION_CONSTANTS.POPUP_HEIGHT_MAX,
     },
     shortcuts: {
       allowGlobal: false,

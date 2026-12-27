@@ -1825,5 +1825,33 @@
   "sync_rename_taken": {
     "message": "Un profil nommé « $1 » existe déjà. Choisissez un autre nom, ou utilisez Synchroniser pour partager ses groupes.",
     "description": "$1: profile name"
+  },
+
+  "ngo_popup_height": {
+    "message": "Hauteur du menu"
+  },
+
+  "ngo_popup_height_help": {
+    "message": "Le menu grandit jusqu’à cette hauteur, puis défile. Vous pouvez aussi faire glisser le bord inférieur du menu."
+  },
+
+  "ng_resize": {
+    "message": "Faites glisser pour redimensionner"
+  },
+
+  "ng_folder_prompt": {
+    "message": "La synchronisation est en pause : autorisez à nouveau le dossier de synchronisation."
+  },
+
+  "ng_allow": {
+    "message": "Autoriser"
+  },
+
+  "sync_backend_firefox": {
+    "message": "Firefox Sync (jusqu’à 100 Ko)"
+  },
+
+  "sync_firefox_help": {
+    "message": "Utilise Firefox Sync : connectez-vous à Firefox et activez Modules complémentaires dans les paramètres de synchronisation. Sinon, les groupes restent sur cet appareil."
   }
 }

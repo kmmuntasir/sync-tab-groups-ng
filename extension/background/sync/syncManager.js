@@ -173,6 +173,7 @@ async function cycle() {
     "none": "Choose a folder in Preferences > Sync",
     "prompt": "Allow the access to the folder again in Preferences > Sync",
     "denied": "The access to the folder was denied",
+    "unsupported": "This browser has no folder sync: choose another storage in Preferences > Sync",
   }[avail.reason] || "The sync storage is not available");
 
   await trackLocalChanges();

@@ -6,6 +6,7 @@
  * restart: the options page has a button for it.
  */
 import Utils from '../../utils/utils'
+import {IS_FIREFOX} from '../../../share/browser'
 
 async function call(type, params={}) {
   await Utils.ensureOffscreen();
@@ -19,6 +20,7 @@ const FolderBackend = {
   id: "folder",
 
   async available() {
+    if (IS_FIREFOX) return {ok: false, reason: "unsupported"};
     const state = await call("folderState");
     return state === "granted" ? {ok: true} : {ok: false,
       reason: state}; // none | prompt | denied

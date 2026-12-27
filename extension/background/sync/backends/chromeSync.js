@@ -9,6 +9,8 @@
 import {compress, decompress} from '../codec'
 
 const PREFIX = "stg:";
+// Firefox has the same limits but no QUOTA_BYTES constant
+const QUOTA = chrome.storage.sync.QUOTA_BYTES || 102400;
 const CHUNK = 7900; // QUOTA_BYTES_PER_ITEM 8192 minus key and JSON quotes
 
 const key = (profile, ...rest) => PREFIX + [encodeURIComponent(profile), ...rest].join(":");
@@ -59,13 +61,13 @@ const ChromeSyncBackend = {
       .filter(k => k.startsWith(key(profile, "")) && !(k in items));
     const othersSize = await chrome.storage.sync.getBytesInUse(null) - await chrome.storage.sync.getBytesInUse(old)
       - await chrome.storage.sync.getBytesInUse(key(profile, "meta"));
-    if (othersSize + size > chrome.storage.sync.QUOTA_BYTES) {
+    if (othersSize + size > QUOTA) {
       throw new Error(`Too large for the browser sync storage: ${Math.ceil(size / 1024)} KB, `
-        + `${Math.floor((chrome.storage.sync.QUOTA_BYTES - othersSize) / 1024)} KB available. `
+        + `${Math.floor((QUOTA - othersSize) / 1024)} KB available. `
         + "Choose bookmarks or a folder instead.");
     }
     // Not enough room for old + new together: drop the old copy first
-    if (othersSize + size + await chrome.storage.sync.getBytesInUse(old) > chrome.storage.sync.QUOTA_BYTES) {
+    if (othersSize + size + await chrome.storage.sync.getBytesInUse(old) > QUOTA) {
       await chrome.storage.sync.remove(old);
       old.length = 0;
     }

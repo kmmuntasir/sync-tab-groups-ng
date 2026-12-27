@@ -13,8 +13,10 @@ import getGroupIndexSortedByPosition from '../../background/core/getGroupIndexSo
 import ActionCreators from '../../share/components/groups/wrapper/actionCreators'
 import {NATIVE_COLORS} from '../../share/ng/avatar'
 import ColorDot from '../../share/ng/ColorDot'
+import {getFolderHandle} from '../../share/folderHandle'
 
 const t = (key, subs) => browser.i18n.getMessage(key, subs);
+const {POPUP_HEIGHT_MIN: MIN_HEIGHT, POPUP_HEIGHT_MAX: MAX_HEIGHT} = OPTION_CONSTANTS;
 const {ASK, CANCEL, FORCE, CLOSE_REFERENCE, REMOVE_REFERENCE} = TASKMANAGER_CONSTANTS;
 
 function favicon(tab) {
@@ -42,18 +44,44 @@ class NgPopupStandalone extends React.Component {
     this.searchRef = React.createRef();
     this.listRef = React.createRef();
     this.onKeyDown = this.onKeyDown.bind(this);
+    this.onResizeStart = this.onResizeStart.bind(this);
   }
 
   componentDidMount() {
     document.addEventListener("keydown", this.onKeyDown);
     if (this.searchRef.current) this.searchRef.current.focus();
+    this.checkFolder();
+  }
+
+  // Folder sync: Chrome may ask to allow the folder again after a restart
+  async checkFolder() {
+    const {enable, backend} = this.props.options.sync;
+    if (!enable || backend !== OPTION_CONSTANTS.SYNC_FOLDER) return this.setState({folderPrompt: false});
+    const handle = await getFolderHandle();
+    const prompt = Boolean(handle) && await handle.queryPermission({mode: "readwrite"}) === "prompt";
+    this.setState({folderPrompt: prompt});
+  }
+
+  async allowFolder() {
+    try {
+      const handle = await getFolderHandle();
+      if (await handle.requestPermission({mode: "readwrite"}) !== "granted") return;
+      this.setState({folderPrompt: false});
+      Utils.sendMessage("Sync:Now", {});
+    } catch (e) {
+      // No prompt from the menu: the Sync page has the same button
+      Utils.openUrlOncePerWindow(browser.runtime.getURL("/options/option-page.html#sync")).then(closePopup);
+    }
   }
 
   componentWillUnmount() {
     document.removeEventListener("keydown", this.onKeyDown);
   }
 
-  componentDidUpdate() {
+  componentDidUpdate(prevProps, prevState) {
+    if (prevProps.options.sync !== this.props.options.sync) this.checkFolder();
+    // Only when the keyboard moves the cursor: other updates keep the scroll
+    if (prevState.cursor === this.state.cursor) return;
     const el = this.listRef.current && this.listRef.current.querySelector(".ng-cursor");
     if (el && el.scrollIntoView) el.scrollIntoView({block: "nearest"});
   }
@@ -101,9 +129,17 @@ class NgPopupStandalone extends React.Component {
     const current = groups.find(g => g.windowId === currentWindowId);
 
     return (
-      <div className={classNames("ng-popup", {"ng-kbd": this.state.kbd || this.state.search})}>
+      <div className={classNames("ng-popup", {"ng-kbd": this.state.kbd || this.state.search})}
+        style={{maxHeight: this.state.height || options.popup.height}}>
         {options.popup.showSearchBar && this.renderSearch()}
         {!current && this.renderUnsaved()}
+        {this.state.folderPrompt && (
+          <div className="ng-unsaved ng-folder-prompt">
+            <i className="fa fa-folder-open" aria-hidden="true"/>
+            <span>{t("ng_folder_prompt")}</span>
+            <button className="ng-link" onClick={() => this.allowFolder()}>{t("ng_allow")}</button>
+          </div>
+        )}
         <div className="ng-list" ref={this.listRef} role="listbox">
           {rows.length === 0 && this.renderEmpty()}
           {rows.map((row, n) => row.type === "group"
@@ -112,8 +148,27 @@ class NgPopupStandalone extends React.Component {
           {this.state.editing === "new" && this.renderEditor("ng_new_group_placeholder")}
         </div>
         {this.renderFooter()}
+        <div className="ng-resize" title={t("ng_resize")} onPointerDown={this.onResizeStart}/>
       </div>
     );
+  }
+
+  // Drag the bottom edge to set the max height; saved on release
+  onResizeStart(e) {
+    e.preventDefault();
+    const grip = e.currentTarget;
+    const startY = e.clientY;
+    const startH = grip.parentNode.getBoundingClientRect().height;
+    const height = y => Math.round(Math.min(MAX_HEIGHT, Math.max(MIN_HEIGHT, startH + y - startY)));
+    const move = ev => this.setState({height: height(ev.clientY)});
+    const up = ev => {
+      grip.removeEventListener("pointermove", move);
+      grip.removeEventListener("pointerup", up);
+      this.props.onOptionChange("popup-height", height(ev.clientY));
+    };
+    grip.setPointerCapture(e.pointerId);
+    grip.addEventListener("pointermove", move);
+    grip.addEventListener("pointerup", up);
   }
 
   renderSearch() {

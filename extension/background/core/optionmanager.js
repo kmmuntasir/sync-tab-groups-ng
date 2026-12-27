@@ -164,6 +164,11 @@ OptionManager.onSystemDarkChange = function(dark) {
 }
 
 OptionManager.initIconTheme = async function() {
+  if (typeof matchMedia === "function") { // Firefox background page
+    const dark = matchMedia("(prefers-color-scheme: dark)");
+    dark.addEventListener("change", e => OptionManager.onSystemDarkChange(e.matches));
+    return OptionManager.onSystemDarkChange(dark.matches);
+  }
   try {
     await Utils.ensureOffscreen();
     OptionManager.systemDark = await chrome.runtime.sendMessage({

@@ -1692,5 +1692,33 @@
   "sync_rename_taken": {
     "message": "已有名為「$1」的設定檔。請選擇其他名稱，或使用同步來共用其群組。",
     "description": "$1: profile name"
+  },
+
+  "ngo_popup_height": {
+    "message": "選單高度"
+  },
+
+  "ngo_popup_height_help": {
+    "message": "選單會長到這個高度，之後捲動。您也可以拖曳選單的下緣。"
+  },
+
+  "ng_resize": {
+    "message": "拖曳以調整大小"
+  },
+
+  "ng_folder_prompt": {
+    "message": "同步已暫停：請再次允許同步資料夾。"
+  },
+
+  "ng_allow": {
+    "message": "允許"
+  },
+
+  "sync_backend_firefox": {
+    "message": "Firefox Sync（最多 100 KB）"
+  },
+
+  "sync_firefox_help": {
+    "message": "使用 Firefox Sync：登入 Firefox，並在同步設定中開啟「附加元件」。否則群組只會留在這台裝置上。"
   }
 }

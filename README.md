@@ -13,6 +13,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href="extension/manifest.json"><img src="https://img.shields.io/badge/Manifest-V3-orange.svg" alt="Manifest V3"></a>
   <img src="https://img.shields.io/badge/Chrome-116%2B-4285F4.svg?logo=googlechrome&amp;logoColor=white" alt="Chrome 116+">
+  <img src="https://img.shields.io/badge/Firefox-140%2B-FF7139.svg?logo=firefoxbrowser&amp;logoColor=white" alt="Firefox 140+">
 </p>
 
 <p align="center">
@@ -30,7 +31,7 @@ saved for later.
 
 It is a fork of [Sync Tab Groups](https://github.com/Morikko/sync-tab-groups) by
 [Eric Masseran (Morikko)](https://github.com/Morikko), ported to Manifest V3 so it runs on current
-Chrome and other Chromium browsers (Brave, Edge, Vivaldi, Thorium...). The original is MV2, which
+Chrome and other Chromium browsers (Brave, Edge, Vivaldi, Thorium...), and on Firefox 140 or later. The original is MV2, which
 current Chrome no longer runs, and it is no longer maintained.
 
 **Huge respect to Eric: all credit for the idea and the design goes to him.** He built Sync Tab
@@ -101,6 +102,12 @@ Read the [user guide](https://kmmuntasir.github.io/sync-tab-groups-ng/) for the 
 
 **Chrome Web Store:** [Sync Tab Groups NG](https://chromewebstore.google.com/detail/nmknbpjenajlllicniihlakmlgfiileb).
 
+**Other Chromium browsers:** Brave and Vivaldi install it from the Chrome Web Store link above. Opera installs it
+from there after you add Opera's **Install Chrome Extensions** add-on. In Edge, turn on **Allow extensions from
+other stores** when Edge asks, then install it from the same link.
+The **Chrome sync** storage syncs only in browsers that sync extension data (Edge does, with a Microsoft account);
+elsewhere, use the bookmarks or folder storage.
+
 **From source:**
 
 ```bash
@@ -113,6 +120,10 @@ npm run release
 Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select
 `release/build`.
 
+**Firefox, from source:** run `npm run release:firefox`, open `about:debugging#/runtime/this-firefox`,
+click **Load Temporary Add-on** and select `release-firefox/build/manifest.json`. A temporary add-on
+is removed when Firefox closes.
+
 ## What changed from the original
 
 - **Manifest V3:** `action` and a service worker background. Listeners are registered at top level
@@ -120,8 +131,9 @@ Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** 
   (`storage.session`) and a keep-alive stops Chrome from unloading the in-memory state.
 - **Downloads** (export, backups, logs) create their file in an offscreen document, because service
   workers have no `URL.createObjectURL`.
-- **Chrome and Chromium only.** The Firefox code is removed: hidden tabs (`tabHide`), the group
-  name in the window title and the `sessions` window binding. On Firefox, use
+- **Firefox 140+** runs the same code, built with `npm run release:firefox`: an event page instead
+  of the service worker, and an add-on ID. The old Firefox-only features stay removed: hidden tabs
+  (`tabHide`), the group name in the window title and the `sessions` window binding. For those, use
   [Tabs Superpower](https://github.com/officialmmt/tabs-superpower), a Firefox fork of the original.
 - **Build:** webpack 5, dart-sass, Babel targeting Chrome 116, `webextension-polyfill` 0.12.
 - **Bug fixes** from the [tabs-superpower](https://github.com/officialmmt/tabs-superpower) fork by
@@ -134,8 +146,10 @@ closed copy named `<group> (conflict: <device>)`. Nothing is lost. See
 ## Known limits
 
 - A group open in windows on two devices at once is not merged: each window keeps its tabs.
-- Folder sync: after a browser restart, the browser may ask to allow the folder access again.
+- Folder sync: after a browser restart, the browser may ask to allow the folder access again. The Next Generation menu shows an Allow button for it.
 - A device on 0.10.0 or older syncs the tabs without their browser tab group.
+- Firefox has no folder sync (no folder access API). Firefox Sync carries the groups only when
+  **Add-ons** is on in the Firefox sync settings.
 
 ## Development
 
@@ -144,9 +158,11 @@ closed copy named `<group> (conflict: <device>)`. Nothing is lost. See
 | `npm run build` | Development build in `build/` |
 | `npm run watch` | Development build, rebuilt on change |
 | `npm run release` | Production build in `release/build` and `release/sync-tab-groups.zip` |
+| `npm run build:firefox` | Firefox development build in `build-firefox/` |
+| `npm run release:firefox` | Firefox production build in `release-firefox/build` and `release-firefox/sync-tab-groups-firefox.zip` |
 | `npm run lint` | ESLint, errors only |
 | `npm test` | Sync merge tests (`node --test`) |
-| `npm run clean` | Remove `build/` and `release/` |
+| `npm run clean` | Remove the builds |
 
 The source is in `extension/` (background service worker, popup, options, Groups Manager). The
 guide website is in `docs/` and served by GitHub Pages.

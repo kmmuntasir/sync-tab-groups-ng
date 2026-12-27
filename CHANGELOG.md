@@ -3,6 +3,20 @@
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Firefox 140 or later: the same extension, built with `npm run release:firefox`. Chrome sync becomes Firefox Sync (turn on Add-ons in the Firefox sync settings); bookmarks sync works too, and syncs groups between Chrome and Firefox when a bookmark sync tool shares the bookmarks between them. Firefox has no folder sync. The default device name says Firefox, like "Firefox on Linux (bd71)". Releases attach a Firefox zip too.
+- Next Generation menu: set its height. Drag the bottom edge of the menu, or use Preferences > Appearance > Popup height (300 to 590 px).
+- Next Generation menu: when folder sync is paused because the browser wants the folder allowed again (often after a restart), a line in the menu says so, with an Allow button.
+
+### Changed
+- Next Generation menu: compact rows like the Classic menu, so more groups fit, with the same text and icon size.
+- Store screenshots: the fifth one shows the Next Generation theme.
+
+### Fixed
+- Next Generation menu: renaming a group no longer scrolls the list back to the top.
+
 ## [0.11.0] - 2026-12-26
 
 ### Added

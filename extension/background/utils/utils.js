@@ -174,8 +174,9 @@ Utils.extractTabUrl = function(url="") {
   if (new_url.includes(Utils.PRIV_PAGE_URL)) {
     new_url = Utils.getParameterByName('url', new_url)
   }
-  // If new_url failed return a new tab
-  return new_url===""?TAB_CONSTANTS.NEW_TAB:new_url;
+  // Firefox new tab, and failed: stored as the one new tab URL
+  if (new_url === "" || new_url === "about:newtab" || new_url === "about:home") return TAB_CONSTANTS.NEW_TAB;
+  return new_url;
 }
 
 Utils.extractLazyUrl = function(url="") {

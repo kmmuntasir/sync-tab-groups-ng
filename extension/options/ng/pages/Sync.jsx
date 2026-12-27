@@ -5,6 +5,7 @@ import {ExclamationTriangleIcon, InfoCircledIcon, ReloadIcon, UpdateIcon, Link2I
 import OPTION_CONSTANTS from '../../../background/core/OPTION_CONSTANTS'
 import Utils from '../../../background/utils/utils'
 import {getFolderHandle, setFolderHandle} from '../../../share/folderHandle'
+import {IS_FIREFOX} from '../../../share/browser'
 import {Section, Row, CommitField, ConfirmButton, t, timeAgo} from '../parts'
 
 // Rename the profile this device syncs (the device name is a good default)
@@ -52,7 +53,10 @@ const PERMISSION = {
   [OPTION_CONSTANTS.SYNC_BOOKMARKS]: "bookmarks",
 };
 
-const BACKENDS = [
+const BACKENDS = IS_FIREFOX ? [
+  [OPTION_CONSTANTS.SYNC_CHROME, "sync_backend_firefox", "sync_firefox_help"],
+  [OPTION_CONSTANTS.SYNC_BOOKMARKS, "sync_backend_bookmarks", "sync_bookmarks_help"],
+] : [
   [OPTION_CONSTANTS.SYNC_CHROME, "sync_backend_chrome", "sync_chrome_help"],
   [OPTION_CONSTANTS.SYNC_BOOKMARKS, "sync_backend_bookmarks", "sync_bookmarks_help"],
   [OPTION_CONSTANTS.SYNC_FOLDER, "sync_backend_folder", "sync_folder_help"],

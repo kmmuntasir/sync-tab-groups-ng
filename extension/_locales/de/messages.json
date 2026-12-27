@@ -2007,5 +2007,33 @@
   "sync_rename_taken": {
     "message": "Ein Profil namens „$1“ gibt es schon. Wähle einen anderen Namen oder nutze Synchronisieren, um seine Gruppen zu teilen.",
     "description": "$1: profile name"
+  },
+
+  "ngo_popup_height": {
+    "message": "Menühöhe"
+  },
+
+  "ngo_popup_height_help": {
+    "message": "Das Menü wächst bis zu dieser Höhe und scrollt dann. Sie können auch den unteren Rand des Menüs ziehen."
+  },
+
+  "ng_resize": {
+    "message": "Ziehen, um die Größe zu ändern"
+  },
+
+  "ng_folder_prompt": {
+    "message": "Die Synchronisierung ist pausiert: Erlauben Sie den Sync-Ordner erneut."
+  },
+
+  "ng_allow": {
+    "message": "Erlauben"
+  },
+
+  "sync_backend_firefox": {
+    "message": "Firefox Sync (bis zu 100 KB)"
+  },
+
+  "sync_firefox_help": {
+    "message": "Verwendet Firefox Sync: Melden Sie sich in Firefox an und aktivieren Sie Add-ons in den Sync-Einstellungen. Sonst bleiben die Gruppen auf diesem Gerät."
   }
 }

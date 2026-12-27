@@ -1252,5 +1252,33 @@
   "sync_rename_taken": {
     "message": "Er bestaat al een profiel met de naam ‘$1’. Kies een andere naam, of gebruik Synchroniseren om de groepen te delen.",
     "description": "$1: profile name"
+  },
+
+  "ngo_popup_height": {
+    "message": "Menuhoogte"
+  },
+
+  "ngo_popup_height_help": {
+    "message": "Het menu groeit tot deze hoogte en scrolt dan. U kunt ook de onderrand van het menu slepen."
+  },
+
+  "ng_resize": {
+    "message": "Sleep om het formaat te wijzigen"
+  },
+
+  "ng_folder_prompt": {
+    "message": "Synchronisatie is gepauzeerd: sta de synchronisatiemap opnieuw toe."
+  },
+
+  "ng_allow": {
+    "message": "Toestaan"
+  },
+
+  "sync_backend_firefox": {
+    "message": "Firefox Sync (tot 100 KB)"
+  },
+
+  "sync_firefox_help": {
+    "message": "Gebruikt Firefox Sync: meld u aan bij Firefox en schakel Add-ons in bij de synchronisatie-instellingen. Anders blijven de groepen op dit apparaat."
   }
 }

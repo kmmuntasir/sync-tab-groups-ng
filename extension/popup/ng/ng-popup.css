@@ -26,9 +26,9 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 12px 12px 0;
+  margin: 8px 8px 0;
   padding: 0 6px 0 12px;
-  height: 38px;
+  height: 32px;
   border: 1px solid var(--ng-border);
   border-radius: var(--ng-radius);
   background: var(--ng-surface);
@@ -64,7 +64,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 8px 12px 0;
+  margin: 6px 8px 0;
   color: var(--ng-muted);
   font-size: 12px;
 }
@@ -98,7 +98,7 @@
   overflow-y: auto;
   /* The slim scrollbar has its space even when hidden: the width never jumps */
   scrollbar-gutter: stable;
-  padding: 10px 8px 10px 12px;
+  padding: 6px 4px 6px 8px;
 }
 
 .ng-list::-webkit-scrollbar {
@@ -122,7 +122,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
+  min-height: 30px;
   padding: 0 6px 0 4px;
   border-radius: 8px;
   cursor: pointer;
@@ -145,12 +145,12 @@
 
 /* Groups are cards, so they stand out from the background */
 .ng-group {
-  min-height: 38px;
-  margin-top: 6px;
+  min-height: 30px;
+  margin-top: 3px;
   padding-left: 12px;
   border: 1px solid var(--ng-border);
   background: var(--ng-surface);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: -.005em;
 }
@@ -198,7 +198,7 @@
   justify-content: center;
   flex: none;
   width: 20px;
-  height: 28px;
+  height: 24px;
   padding: 0;
   border: 0;
   border-radius: 6px;
@@ -254,11 +254,10 @@
 
 /* Tabs */
 .ng-tab {
-  min-height: 28px;
-  margin-top: 2px;
+  min-height: 26px;
   padding-left: 26px;
   color: var(--ng-muted);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .ng-tab:hover,
@@ -328,13 +327,13 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 4px 0;
+  margin: 2px 0;
 }
 
 .ng-editor input {
   flex: 1;
   min-width: 0;
-  height: 30px;
+  height: 26px;
   padding: 0 10px;
   border: 1px solid var(--ng-accent);
   border-radius: 8px;
@@ -370,7 +369,7 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 6px 8px;
+  padding: 3px 6px;
   border-top: 1px solid var(--ng-border);
 }
 
@@ -387,4 +386,28 @@
 
 .ng-new.ng-drop {
   box-shadow: var(--ng-focus);
+}
+
+/* Bottom edge: drag to set the popup height */
+.ng-popup {
+  position: relative;
+}
+
+.ng-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.ng-resize:hover {
+  background: color-mix(in srgb, var(--ng-accent) 35%, transparent);
+}
+
+/* Folder sync waits for the access again */
+.ng-folder-prompt .fa {
+  color: var(--ng-accent);
 }
