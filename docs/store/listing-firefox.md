@@ -86,7 +86,7 @@ No account is needed. Click the toolbar icon to open the menu, create a group, a
 Build steps: Node.js 22 and npm. Run: npm ci && npm run release:firefox
 The add-on is built in release-firefox/build.
 
-The code shared with the Chrome version calls the offscreen API only when it exists. Firefox never runs it.
+The code is shared with the Chrome version. The offscreen API calls are for the Chrome service worker only: Firefox never runs them.
 ```
 
 ## After the submission
