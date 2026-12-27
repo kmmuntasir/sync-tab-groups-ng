@@ -3,12 +3,14 @@
  */
 import GroupManager from '../core/groupmanager'
 import Utils from '../utils/utils'
+import waitDownload from '../utils/waitDownload'
 import LogManager from '../error/logmanager'
 import TabManager from '../core/tabmanager/tabManager'
 
 const FileStorage = {};
 
 FileStorage.downloadGroups = async function(groups) {
+  let url;
   try {
     let export_groups = GroupManager.getGroupsWithoutPrivate(groups);
 
@@ -19,7 +21,7 @@ FileStorage.downloadGroups = async function(groups) {
     });
 
     let d = new Date();
-    let url = await Utils.createGroupsJsonFile(export_groups, {prettify: true});
+    url = await Utils.createGroupsJsonFile(export_groups, {prettify: true});
     let filename = "syncTabGroups-manual-" + d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + "-" + ("0" + d.getHours()).slice(-2) + ("0" + d.getMinutes()).slice(-2) + ("0" + d.getSeconds()).slice(-2) + ".json";
 
     let id = await browser.downloads.download({
@@ -28,14 +30,14 @@ FileStorage.downloadGroups = async function(groups) {
       saveAs: true,
     });
 
-    await Utils.waitDownload(id);
-
-    Utils.revokeFileUrl(url);
-    return true;
+    // Not saved: the export window stays open, with its selection
+    return await waitDownload(id);
 
   } catch (e) {
     LogManager.error(e, {args: arguments});
     return false;
+  } finally {
+    if (url) Utils.revokeFileUrl(url);
   }
 }
 

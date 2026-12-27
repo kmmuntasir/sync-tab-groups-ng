@@ -494,19 +494,6 @@ Utils.revokeFileUrl = function(url) {
   });
 }
 
-/**
- * Wait download with downloadId to complete or fail within waitingTime seconds
- */
-Utils.waitDownload = async function(downloadId, waitingTime=6) {
-  for (let i=0; i<waitingTime*4; i++) {
-    const download = await browser.downloads.search({id: downloadId})
-    if (download && download.length > 0 && download[0].state !== "in_progress") {
-      break;
-    }
-    await Utils.wait(250);
-  }
-}
-
 /*
  * Return true if the windowId is in an opened window
  */

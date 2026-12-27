@@ -2,6 +2,7 @@
  * Everything related to do automatic/manual backup
  */
 import Utils from '../utils/utils'
+import waitDownload from '../utils/waitDownload'
 import LogManager from '../error/logmanager'
 import OptionManager from '../core/optionmanager'
 import GroupManager from '../core/groupmanager'
@@ -84,7 +85,7 @@ BackupStorage.backup = async function(time, groups=GroupManager.groups) {
     });
 
     // Wait complete download for Chrome
-    await Utils.waitDownload(id);
+    await waitDownload(id);
 
     await browser.downloads.erase({
       id: id,

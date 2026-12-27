@@ -1,4 +1,5 @@
 import Utils from '../utils/utils'
+import waitDownload from '../utils/waitDownload'
 import BackgroundHelper from '../core/backgroundHelper'
 import OptionManager from '../core/optionmanager'
 
@@ -198,7 +199,7 @@ LogManager.downloadLog = async function downloadLog(logs=LogManager.logs) {
       saveAs: true,
     });
 
-    await Utils.waitDownload(id);
+    await waitDownload(id);
 
     Utils.revokeFileUrl(url);
     return true;
