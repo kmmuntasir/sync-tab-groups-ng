@@ -1,4 +1,5 @@
 import TAB_CONSTANTS from '../core/TAB_CONSTANTS'
+import loadableIcon from './loadableIcon'
 
 //const browser.windows.WINDOW_ID_NONE = browser.windows.WINDOW_ID_NONE;
 const Utils = {};
@@ -191,7 +192,7 @@ Utils.getPrivilegedURL = function(title, url, favIconUrl) {
   return browser.runtime.getURL(Utils.PRIV_PAGE_URL) + "?" +
     "title=" + encodeURIComponent(title|| "") +
     "&url=" + encodeURIComponent(url) +
-    "&favIconUrl=" + encodeURIComponent(favIconUrl|| "");
+    "&favIconUrl=" + encodeURIComponent(loadableIcon(favIconUrl));
 }
 
 Utils.getDiscardedURL = function(title, url, favIconUrl) {
@@ -201,14 +202,16 @@ Utils.getDiscardedURL = function(title, url, favIconUrl) {
     return browser.runtime.getURL(Utils.LAZY_PAGE_URL) + "?" +
       "title=" + encodeURIComponent(title|| "") +
       "&url=" + encodeURIComponent(url) +
-      "&favIconUrl=" + encodeURIComponent(favIconUrl|| "");
+      "&favIconUrl=" + encodeURIComponent(loadableIcon(favIconUrl));
   }
 }
 
 /**
  * Return true if the url is privileged
  * Privileged url: chrome: URLs, javascript: URLs,
-                    data: URLs, file: URLs, about: URLs
+                    data: URLs, file: URLs, about: URLs,
+                    settings pages of the other browsers, and the extension
+                    pages of another browser (groups synced or imported)
  * Non-privileged URLs: about:blank, about:newtab ( should be
  * replaced by null ), all the other ones
  * @param {string} url
@@ -225,6 +228,12 @@ Utils.isPrivilegedURL = function(url) {
     url.startsWith("file:") ||
     url.startsWith("about:"))
     return true;
+
+  if (/^(edge|brave|vivaldi|opera):/i.test(url)) return true;
+
+  if (/^(chrome|moz)-extension:/i.test(url)) {
+    return !url.startsWith(browser.runtime.getURL("").split("//")[0]);
+  }
 
   return false;
 }

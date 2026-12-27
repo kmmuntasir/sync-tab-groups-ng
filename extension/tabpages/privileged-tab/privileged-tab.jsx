@@ -3,6 +3,7 @@ import '../../share/theme'
   /tabpages/privileged-tab/privileged-tab.html?title=Extensions&url=chrome%3A%2F%2Fextensions%2F&favIconUrl=undefined
  */
 import React from 'react'
+import loadableIcon from '../../background/utils/loadableIcon'
 import {createRoot} from 'react-dom/client'
 
 function handleCopyClipBoard() {
@@ -21,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let params = new URLSearchParams(window.location.search),
     url = params.get('url') || 'about:blank',
     title = params.get('title') || 'New tab',
-    favIconUrl = params.get('favIconUrl'),
+    favIconUrl = loadableIcon(params.get('favIconUrl')),
     tab_information = "Current Tab Information",
     tab_title = ("Title")+ ": " + title,
     tab_url = ("URL")+ ": " + url,

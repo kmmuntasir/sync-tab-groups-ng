@@ -203,9 +203,14 @@ WindowManager.closeWindowFromGroupId = async function(groupId) {
       groupId
     );
 
+    // The tab events of a closing window must not change the group
+    WindowManager.WINDOW_CURRENTLY_CLOSING[windowId] = true;
     try {
       await browser.windows.remove(windowId);
     } finally {
+      setTimeout(() => {
+        delete WindowManager.WINDOW_CURRENTLY_CLOSING[windowId];
+      }, 5000);
       await GroupManager.detachWindow(windowId);
     }
 
@@ -561,7 +566,15 @@ WindowManager.integrateWindow = async function(windowId, {
       return -1;
     }
 
-    let id = await WindowManager.integrateWindowWithTabsComparaison(
+    // Already a group: only the name is new
+    if (title && GroupManager.isWindowAlreadyRegistered(windowId)) {
+      const groupId = GroupManager.getGroupIdInWindow(windowId);
+      GroupManager.renameGroup(GroupManager.getGroupIndexFromGroupId(groupId), title);
+      return groupId;
+    }
+
+    // The user typed a name: always a new group, not one with the same tabs
+    let id = title ? -1 : await WindowManager.integrateWindowWithTabsComparaison(
       windowId,
       {even_new_one}
     );
@@ -585,7 +598,8 @@ WindowManager.integrateWindow = async function(windowId, {
 }
 
 WindowManager.isErrorWindowNotExists = function(err, windowId) {
-  if (err.message.includes("No window with id")) {
+  // Chrome: "No window with id: 1", Firefox: "Invalid window ID: 1"
+  if (/No window with id|Invalid window ID/i.test(err.message)) {
     LogManager.warning("The window to integrate doesn't exist any more.",
       {windowId}
     );

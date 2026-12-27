@@ -18,6 +18,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 - Export: the export window, and the browser's save dialog with it, no longer closes by itself after 6 seconds. It closes once the file is saved, and stays open with its selection when the save is canceled.
+- Tabs whose icon can't be shown, like the new tab page, have a globe instead of a broken image, in the menus and the Groups Manager.
+- Chrome: tabs without a saved icon (synced or imported groups) no longer log "Not allowed to load local resource: chrome://branding/content/icon32.png".
+- Tabs waiting to load keep their saved icon when the browser can't fetch it (offline, site down).
+- Firefox: closing a group in another window could save it with no tabs.
+- Saving a window as a group with a name always makes a new group. It could link the window to an existing empty group and drop the name.
+- Firefox: groups with addresses of another browser (extension pages, `edge://` settings) open them on the page that shows the address, like Chrome.
+- Firefox: a window closed right after it opens no longer reports an error.
+- Firefox: the Classic menu has a sans-serif font, and the Next Generation menu a slim scrollbar, like Chrome.
+- A page opened right after the theme is changed no longer mixes the two themes.
+- Preferences: the advice to load waiting tabs before the extension is disabled is no longer marked Chrome only. Firefox closes these tabs too.
 - Next Generation menu: renaming a group no longer scrolls the list back to the top.
 
 ## [0.11.0] - 2026-12-26

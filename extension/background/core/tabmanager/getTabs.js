@@ -1,4 +1,5 @@
 import Utils from '../../utils/utils'
+import loadableIcon from '../../utils/loadableIcon'
 import OptionManager from '../../core/optionmanager'
 import LogManager from '../../error/logmanager'
 import GroupManager from '../../core/groupmanager'
@@ -49,6 +50,12 @@ async function getTabsInWindowId(windowId, {
   // Remove fancy pages
   if (withoutRealUrl) {
     tabs.forEach((tab) => {
+      // Tab waiting to load: the browser drops an icon it can't fetch (offline,
+      // site down). Keep the saved one, it is in the placeholder address.
+      if (!tab.favIconUrl
+        && (tab.url.includes(Utils.LAZY_PAGE_URL) || tab.url.includes(Utils.PRIV_PAGE_URL))) {
+        tab.favIconUrl = loadableIcon(Utils.getParameterByName("favIconUrl", tab.url)) || undefined;
+      }
       tab.url = Utils.extractTabUrl(tab.url);
     });
   }
@@ -104,6 +111,11 @@ async function updateTabsInGroup(windowId) {
     // In case of delay
     if (WindowManager.WINDOW_CURRENTLY_CLOSING[windowId]) {
       return "Doesn't update the groups as the window is going to close."
+    }
+
+    // A window always has a tab: without any, it is closing and its group keeps the saved ones
+    if (tabs.length === 0 && (await browser.tabs.query({windowId})).length === 0) {
+      return "Doesn't update the groups as the window has no tab left.";
     }
 
     GroupManager.setTabsInGroupId(groupId, tabs);

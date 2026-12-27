@@ -818,11 +818,11 @@
     "description": ""
   },
   "options_behaviors_tabsopening_recommendation": {
-    "message": "Recommandations pour Chrome",
+    "message": "Recommandations",
     "description": ""
   },
   "options_behaviors_tabsopening_recommendation_state": {
-    "message": "Tous les onglets en veille sont fermés quand l'extension est désactivée, désinstallée ou mise à jour. (s'applique uniquement à Chrome)",
+    "message": "Tous les onglets en veille sont fermés quand l'extension est désactivée, désinstallée ou mise à jour.",
     "description": ""
   },
   "options_behaviors_tabsopening_recommendation_button": {
@@ -836,7 +836,7 @@
     }
   },
   "options_behaviors_tabsopening_recommendation_update": {
-    "message": "Le chargement des onglets est effectué automatiquement avant une mise à jour de l'extension. (s'applique uniquement à Chrome)",
+    "message": "Le chargement des onglets est effectué automatiquement avant une mise à jour de l'extension.",
     "description": ""
   },
   "options_behaviors_tabsopening_reload": {

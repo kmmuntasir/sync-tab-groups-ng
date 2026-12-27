@@ -39,13 +39,17 @@ applyTheme({
   design: Number(localStorage.getItem("design")),
 });
 
+// A message from the background is newer than the saved options
+let live = false;
+
 chrome.storage.local.get("options").then(({options}) => {
-  if (options && options.popup) applyTheme(options.popup, options.groups || {});
+  if (!live && options && options.popup) applyTheme(options.popup, options.groups || {});
 });
 
 // Live update when changed in the preferences
 chrome.runtime.onMessage.addListener((message) => {
   if (message && message.task === "Option:Changed") {
+    live = true;
     applyTheme(message.params.options.popup, message.params.options.groups || {});
   }
 });

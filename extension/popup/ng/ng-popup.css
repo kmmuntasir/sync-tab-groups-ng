@@ -118,6 +118,15 @@
   background: var(--ng-muted);
 }
 
+/* Firefox has no ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  .ng-list {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ng-border) transparent;
+    padding-right: 8px;
+  }
+}
+
 .ng-row {
   display: flex;
   align-items: center;

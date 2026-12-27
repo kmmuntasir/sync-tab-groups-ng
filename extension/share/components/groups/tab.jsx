@@ -4,6 +4,7 @@ import PropTypes from 'prop-types'
 import Utils from '../../../background/utils/utils'
 
 import TabControls from './tabcontrols'
+import TabIcon from './TabIcon'
 import NiceCheckbox from '../forms/nicecheckbox'
 import sharedVariable from './sharedVariable'
 import {
@@ -49,23 +50,9 @@ class Tab extends React.Component {
     }
   }
 
-  getfavIconUrl(favIconUrl) {
-    if (!favIconUrl) {
-      return "";
-    }
-    if (Utils.isPrivilegedURL(favIconUrl)) {
-      return "";
-    }
-    return favIconUrl;
-  }
-
   render() {
     let favicon = (
-      <img
-        alt=""
-        className="tab-icon"
-        src={this.getfavIconUrl(this.props.tab.favIconUrl)}
-      />
+      <TabIcon className="tab-icon" url={this.props.tab.favIconUrl}/>
     );
 
     const active = this.props.selected !== undefined && !this.props.liveSelection

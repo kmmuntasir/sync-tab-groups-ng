@@ -1021,12 +1021,12 @@
   },
 
   "options_behaviors_tabsopening_recommendation": {
-    "message": "Chrome Recommendation",
+    "message": "Recommendation",
     "description": ""
   },
 
   "options_behaviors_tabsopening_recommendation_state": {
-    "message": "All tabs unloaded are closed when the extension is disabled, uninstalled or updated. (Chrome only)",
+    "message": "All tabs unloaded are closed when the extension is disabled, uninstalled or updated.",
     "description": ""
   },
 
@@ -1042,7 +1042,7 @@
   },
 
   "options_behaviors_tabsopening_recommendation_update": {
-    "message": "The loading tabs action is done automatically before an automatic update of the extension. (Chrome only)",
+    "message": "The loading tabs action is done automatically before an automatic update of the extension.",
     "description": ""
   },
 

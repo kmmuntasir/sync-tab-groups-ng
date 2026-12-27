@@ -12,17 +12,13 @@ import TASKMANAGER_CONSTANTS from '../../background/utils/TASKMANAGER_CONSTANTS'
 import getGroupIndexSortedByPosition from '../../background/core/getGroupIndexSortedByPosition'
 import ActionCreators from '../../share/components/groups/wrapper/actionCreators'
 import {NATIVE_COLORS} from '../../share/ng/avatar'
+import TabIcon from '../../share/components/groups/TabIcon'
 import ColorDot from '../../share/ng/ColorDot'
 import {getFolderHandle} from '../../share/folderHandle'
 
 const t = (key, subs) => browser.i18n.getMessage(key, subs);
 const {POPUP_HEIGHT_MIN: MIN_HEIGHT, POPUP_HEIGHT_MAX: MAX_HEIGHT} = OPTION_CONSTANTS;
 const {ASK, CANCEL, FORCE, CLOSE_REFERENCE, REMOVE_REFERENCE} = TASKMANAGER_CONSTANTS;
-
-function favicon(tab) {
-  const url = tab.favIconUrl;
-  return url && !Utils.isPrivilegedURL(url) ? url : "";
-}
 
 function closePopup() {
   // Let the message leave before the page dies
@@ -320,7 +316,7 @@ class NgPopupStandalone extends React.Component {
         title={tab.title + "\n" + Utils.extractTabUrl(tab.url)}>
         {native && <span className="ng-native" style={{background: NATIVE_COLORS[native.color]}} title={native.title}/>}
         <span className="ng-favicon">
-          {favicon(tab) ? <img src={favicon(tab)} alt=""/> : <i className="fa fa-globe"/>}
+          <TabIcon url={tab.favIconUrl}/>
         </span>
         <span className="ng-title">{tab.title}</span>
         {tab.pinned && <i className="fa fa-thumb-tack ng-pinned" title={t("ng_pinned")}/>}

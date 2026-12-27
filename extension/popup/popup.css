@@ -9,6 +9,14 @@ body {
   margin: 0;
 }
 
+/* Chrome gives this font to the extension pages, Firefox uses a serif one */
+@supports (-moz-appearance: none) {
+  body {
+    font-family: system-ui, sans-serif;
+    font-size: 75%;
+  }
+}
+
 .menu-minimized {
   width: 450px;
 }

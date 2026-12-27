@@ -818,11 +818,11 @@
     "description": ""
   },
   "options_behaviors_tabsopening_recommendation": {
-    "message": "Recomendación de Chrome",
+    "message": "Recomendación",
     "description": ""
   },
   "options_behaviors_tabsopening_recommendation_state": {
-    "message": "Todas las pestañas que no fueron cargadas son cerradas cuando la extensión se desactiva, se desinstala o se actualiza (solamente en Chrome).",
+    "message": "Todas las pestañas que no fueron cargadas son cerradas cuando la extensión se desactiva, se desinstala o se actualiza.",
     "description": ""
   },
   "options_behaviors_tabsopening_recommendation_button": {
@@ -836,7 +836,7 @@
     }
   },
   "options_behaviors_tabsopening_recommendation_update": {
-    "message": "La acción de cargar las pestañas se realiza automáticamente antes de una actualización automática de la extensión (solamente en Chrome)",
+    "message": "La acción de cargar las pestañas se realiza automáticamente antes de una actualización automática de la extensión.",
     "description": ""
   },
   "options_behaviors_tabsopening_reload": {

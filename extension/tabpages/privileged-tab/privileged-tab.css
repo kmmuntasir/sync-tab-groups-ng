@@ -4,6 +4,13 @@ body {
   font-size: 1.1em;
 }
 
+/* Chrome gives this font to the extension pages, Firefox uses a serif one */
+@supports (-moz-appearance: none) {
+  body {
+    font-family: system-ui, sans-serif;
+  }
+}
+
 #content {
   max-width: 800px;
   margin: auto;
