@@ -13,7 +13,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href="extension/manifest.json"><img src="https://img.shields.io/badge/Manifest-V3-orange.svg" alt="Manifest V3"></a>
   <img src="https://img.shields.io/badge/Chrome-116%2B-4285F4.svg?logo=googlechrome&amp;logoColor=white" alt="Chrome 116+">
-  <img src="https://img.shields.io/badge/Firefox-140%2B-FF7139.svg?logo=firefoxbrowser&amp;logoColor=white" alt="Firefox 140+">
+  <a href="https://addons.mozilla.org/addon/sync-tab-groups-ng/"><img src="https://img.shields.io/badge/Firefox-140%2B-FF7139.svg?logo=firefoxbrowser&amp;logoColor=white" alt="Firefox 140+"></a>
 </p>
 
 <p align="center">
@@ -101,6 +101,8 @@ Read the [user guide](https://kmmuntasir.github.io/sync-tab-groups-ng/) for the 
 ## Install
 
 **Chrome Web Store:** [Sync Tab Groups NG](https://chromewebstore.google.com/detail/nmknbpjenajlllicniihlakmlgfiileb).
+
+**Firefox Add-ons:** [Sync Tab Groups NG](https://addons.mozilla.org/addon/sync-tab-groups-ng/) (Firefox 140 or later).
 
 **Other Chromium browsers:** Brave and Vivaldi install it from the Chrome Web Store link above. Opera installs it
 from there after you add Opera's **Install Chrome Extensions** add-on. In Edge, turn on **Allow extensions from
