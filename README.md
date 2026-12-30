@@ -12,7 +12,7 @@
   <a href="https://github.com/kmmuntasir/sync-tab-groups-ng/actions/workflows/ci.yml"><img src="https://github.com/kmmuntasir/sync-tab-groups-ng/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href="extension/manifest.json"><img src="https://img.shields.io/badge/Manifest-V3-orange.svg" alt="Manifest V3"></a>
-  <img src="https://img.shields.io/badge/Chrome-116%2B-4285F4.svg?logo=googlechrome&amp;logoColor=white" alt="Chrome 116+">
+  <a href="https://chromewebstore.google.com/detail/nmknbpjenajlllicniihlakmlgfiileb"><img src="https://img.shields.io/badge/Chrome-116%2B-4285F4.svg?logo=googlechrome&amp;logoColor=white" alt="Chrome 116+"></a>
   <a href="https://addons.mozilla.org/addon/sync-tab-groups-ng/"><img src="https://img.shields.io/badge/Firefox-140%2B-FF7139.svg?logo=firefoxbrowser&amp;logoColor=white" alt="Firefox 140+"></a>
 </p>
 
