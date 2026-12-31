@@ -23,6 +23,19 @@
   <a href="PRIVACY.md"><b>Privacy</b></a>
 </p>
 
+<table align="center">
+  <tr>
+    <td align="center">
+      <a href="https://chromewebstore.google.com/detail/nmknbpjenajlllicniihlakmlgfiileb"><img src="docs/img/chrome-128.png" alt="Chrome" width="96"></a><br>
+      <a href="https://chromewebstore.google.com/detail/nmknbpjenajlllicniihlakmlgfiileb"><img src="https://img.shields.io/badge/Get_from-Chrome_Web_Store-4285F4?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Get from Chrome Web Store"></a>
+    </td>
+    <td align="center">
+      <a href="https://addons.mozilla.org/addon/sync-tab-groups-ng/"><img src="docs/img/firefox-128.png" alt="Firefox" width="96"></a><br>
+      <a href="https://addons.mozilla.org/addon/sync-tab-groups-ng/"><img src="https://img.shields.io/badge/Get_from-Mozilla_Add--ons-FF7139?style=for-the-badge&amp;logo=firefoxbrowser&amp;logoColor=white" alt="Get from Mozilla Add-ons"></a>
+    </td>
+  </tr>
+</table>
+
 ---
 
 **Sync Tab Groups Next Generation** (Sync Tab Groups NG) ties each browser window to a named group
